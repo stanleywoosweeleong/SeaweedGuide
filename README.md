@@ -1,0 +1,14 @@
+# 海藻精通 · Seaweed Extract Guide · Panduan Ekstrak Rumpai Laut
+
+An offline guide for farmers on seaweed extract: which growth stage to use it in (durian first, plus oil palm, other fruit trees, vegetables and paddy), when to pause or skip it, how much to put in each tank (过山泵, knapsack or drone), what not to mix it with, how to read a label (SeaAmino example), and where seaweed comes from and how extracts are made. 中文 (default) / English / Malay. Every claim links to its source.
+
+Live: https://stanleywoosweeleong.github.io/SeaweedGuide/
+
+## Files
+- `index.html` – the whole app (text, drawings, logic)
+- `sw.js` – offline cache that updates itself
+- `manifest.webmanifest`, `icons/`, `og.png` – install icon and WhatsApp preview picture
+- `2026-1214_seaweed-guide.html` – dated copy of this version
+
+## After every change
+Just push. There is no version number to bump. GitHub Pages takes a minute or two to publish; installed copies open instantly from the saved version and show a "new version is ready" bar with a Refresh button once the new `index.html` has been downloaded.
