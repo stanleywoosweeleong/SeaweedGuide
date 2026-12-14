@@ -94,9 +94,12 @@ function keep(e, key, res){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.put(key, res); }).catch(function(){}));
 }
 
+/* after a full re-check: record the time if every file came back; if any
+   failed, forget the time so the next check tries them all again */
 function markFull(ok){
-  if (!ok) return;
-  return caches.open(CACHE).then(function(c){ return c.put(STAMP, new Response(String(Date.now()))); });
+  return caches.open(CACHE).then(function(c){
+    return ok ? c.put(STAMP, new Response(String(Date.now()))) : c.delete(STAMP);
+  }).catch(function(){});
 }
 
 /* Small page shown when another page of this folder is opened offline and
@@ -180,7 +183,7 @@ self.addEventListener("fetch", function(e){
         return fetch(req).then(function(res){
           if (res.ok) keep(e, INDEX, res.clone());
           return res;
-        });
+        }).catch(offlinePage);
       })
     );
     return;

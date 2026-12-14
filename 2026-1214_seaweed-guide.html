@@ -1026,9 +1026,11 @@ function calcOut(){
   var out=$('#calcOut'); if(!out) return;
   var r=calcResult(C), u=unitP();
   var bad=['tank','rate','water','dose','bei','n'].some(function(k){ return document.getElementById(k+'In') && unreadable(C[k]); });
-  if (bad){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
+  var jarNow=function(){ var j=document.getElementById('jarDose'); if (j) j.innerHTML=jarText(); };
+  if (bad){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; jarNow(); return; }
   if (!C.method || !C.prod || !r){
     out.innerHTML='<div class="card result empty"><p>'+T('在上面选好方法、喷雾器、药桶和用量，这里会算出每桶要加多少。','Pick the method, sprayer, tank and amount above, and the amount per tank shows here.','Pilih kaedah, penyembur, tangki dan jumlah di atas, dan jumlah setangki akan dipaparkan di sini.')+'</p></div>';
+    jarNow();
     return;
   }
   var drone=(C.method==='foliar' && C.sprayer==='drone');
@@ -1073,7 +1075,8 @@ function calcOut(){
   }
   s+='</div>';
   if (drone) s+='<div class="note"><p>'+T('无人机每英亩喷的水很少，所以药水比背负式浓得多；要看的是“每英亩用量”。先确认你的产品标签允许无人机或低容量喷施。','A drone sprays little water per acre, so its mix is much stronger than a knapsack mix; what counts is the amount per acre. Check that your product label allows drone or low-volume spraying.','Dron menyembur sedikit air seekar, jadi campurannya jauh lebih pekat daripada penyembur galas; yang penting ialah jumlah seekar. Pastikan label produk anda membenarkan semburan dron atau isipadu rendah.')+'</p></div>';
-  s+='<p class="small">'+T('先装半桶水开搅拌，再加海藻精，最后补满水。混好当天喷完。','Fill half the tank and start stirring, add the seaweed, then top up. Spray the same day.','Isi separuh tangki dan mula kacau, masukkan rumpai laut, kemudian penuhkan. Sembur pada hari yang sama.')+'</p>';
+  if (r.strong) s+='<p class="small">'+T('浓度这么高时，请按产品标签上的混配顺序做，并确认产品加水的总量不超过药桶。混好当天喷完。','At this strength, follow the mixing order on your product label, and make sure the product plus water does not go over the tank size. Spray the same day.','Pada kekuatan ini, ikut turutan campuran pada label produk anda, dan pastikan produk dan air tidak melebihi saiz tangki. Sembur pada hari yang sama.')+'</p>';
+  else s+='<p class="small">'+T('先装半桶水开搅拌，再加海藻精，最后补满水。混好当天喷完。','Fill half the tank and start stirring, add the seaweed, then top up. Spray the same day.','Isi separuh tangki dan mula kacau, masukkan rumpai laut, kemudian penuhkan. Sembur pada hari yang sama.')+'</p>';
   out.innerHTML=s;
   var jt=document.getElementById('jarDose'); if (jt) jt.innerHTML=jarText();
 }
@@ -1081,7 +1084,8 @@ function calcOut(){
 /* ---------- MIXING ---------- */
 function jarText(){
   var r=calcResult(C);
-  if (!r || !C.prod || r.impossible) return T('在“计算”里填好用量，这里会告诉你1升水该放多少。','Fill in the amount under Dose, and this shows how much goes in the 1 L bottle.','Isi jumlah di bahagian Dos, dan ini menunjukkan berapa masuk ke botol 1 L.');
+  var badIn=['tank','rate','water','dose','bei'].some(function(k){ return document.getElementById(k+'In') && unreadable(C[k]); });
+  if (!r || !C.prod || r.impossible || badIn) return T('在“计算”里填好用量，这里会告诉你1升水该放多少。','Fill in the amount under Dose, and this shows how much goes in the 1 L bottle.','Isi jumlah di bahagian Dos, dan ini menunjukkan berapa masuk ke botol 1 L.');
   if (C.method==='foliar' && C.sprayer==='drone')
     return T('无人机药水：先在瓶里放','For a drone mix: first put','Untuk campuran dron: masukkan dahulu')+' <b>'+qfmt(r.perL)+' '+unitP()+'</b> '+T('海藻精（其他产品也按同样比例），再加水补满到1升混好的药水。','seaweed in the bottle (and the other products in the same proportion), then top up with water to 1 L of finished mix.','rumpai laut ke dalam botol (dan produk lain mengikut nisbah yang sama), kemudian tambah air hingga 1 L campuran siap.');
   return T('照你在“计算”里的设定：1升水里放','With your Dose settings: put','Ikut tetapan Dos anda: masukkan')+' <b>'+qfmt(r.perL)+' '+unitP()+'</b> '+T('海藻精，其他产品也按每升用量放。','seaweed in the 1 L bottle, and the other products at their rate per litre too.','rumpai laut ke dalam botol 1 L, dan produk lain juga ikut kadar seliter.');
@@ -1097,11 +1101,12 @@ function renderMix(){
   s+='<h2>'+T('混配顺序','Mixing order','Turutan campuran')+'</h2><ol class="steps">';
   ORDER.forEach(function(o){ s+='<li><span>'+L(o)+'</span></li>'; });
   s+='</ol>'+srcBox([13,14]);
-  s+='<h2>'+T('瓶测：15分钟看清楚','Jar test: 15 minutes to be sure','Ujian balang: 15 minit untuk pasti')+'</h2>';
+  s+='<h2>'+T('瓶测：检查物理混配相容性','Jar test: check physical compatibility','Ujian balang: semak keserasian fizikal')+'</h2>';
   s+='<div class="row" style="gap:.6rem">'+IC.gel.replace('aria-hidden="true"','aria-hidden="true" style="width:70px;height:70px"')+IC.jarok.replace('aria-hidden="true"','aria-hidden="true" style="width:70px;height:70px"')+'</div>';
   s+='<ol class="steps">';
   JAR.forEach(function(o){ s+='<li><span>'+L(o)+'</span></li>'; });
-  s+='</ol><div class="note"><p id="jarDose">'+jarText()+'</p>'+srcBox([15,14])+'</div>';
+  s+='</ol><p>'+T('瓶测只能看出分层、结块、胶状这类看得见的问题。瓶里看起来正常，不代表对作物一定安全，也不代表各产品的效果不受影响。','A jar test only shows problems you can see, such as layers, lumps or jelly. A clean jar does not prove the mix is safe for the crop, or that each product still works as it should.','Ujian balang hanya menunjukkan masalah yang boleh dilihat, seperti berlapis, berketul atau jeli. Balang yang nampak baik tidak membuktikan campuran itu selamat untuk tanaman, atau setiap produk masih berkesan.')+'</p>';
+  s+='<div class="note"><p id="jarDose">'+jarText()+'</p>'+srcBox([15,14])+'</div>';
   $('#tab-mix').innerHTML=s;
 }
 
@@ -1118,8 +1123,8 @@ function labelAnalysis(v, c){
     if (pep>0){
       line+=T('，标签写','; the label says','; label menyatakan')+' '+qfmt(pep)+T('克/升',' g/L',' g/L');
       line+=(pep>=cp*0.75 && pep<=cp*1.25)
-        ? T('，大致吻合。',', roughly consistent.',', lebih kurang sepadan.')
-        : T('，两者相差很大。可以问供应商用的是什么检测方法。',', and the two differ a lot. You could ask the supplier which test method they used.',', dan kedua-duanya jauh berbeza. Anda boleh tanya pembekal kaedah ujian apa yang digunakan.');
+        ? T('，大致吻合（相差在约25%以内，这只是粗略的筛查标准）。',', roughly consistent (within about 25%, which is only a rough screening guide).',', lebih kurang sepadan (beza dalam lingkungan 25%, iaitu panduan saringan kasar sahaja).')
+        : T('，两者相差超过约25%（粗略的筛查标准）。可以问供应商用的是什么检测方法。',', and the two differ by more than about 25% (a rough screening guide). You could ask the supplier which test method they used.',', dan kedua-duanya berbeza lebih kira-kira 25% (panduan saringan kasar). Anda boleh tanya pembekal kaedah ujian apa yang digunakan.');
     } else line+=T('。','.','.');
     line+=' '+T('6.25 是一般蛋白的换算系数，用在海藻精、氨基酸和水解蛋白上只是近似。','6.25 is the usual factor for protein, so for seaweed extracts, amino acids and hydrolysed protein it is only an approximation.','6.25 ialah faktor biasa untuk protein, jadi bagi ekstrak rumpai laut, asid amino dan protein terhidrolisis ia hanya anggaran.');
     out.push(line);
@@ -1127,7 +1132,7 @@ function labelAnalysis(v, c){
   if (g('om')>0 && g('pep')>0 && g('om')<g('pep')) out.push(T('注意：有机质','Note: organic matter','Perhatian: bahan organik')+' '+fmt(g('om'),0)+' '+T('比蛋白多肽','is lower than protein peptide','lebih rendah daripada peptida protein')+' '+fmt(g('pep'),0)+T('还低，看起来不太合理，可能是用不同方法测的。可以问供应商用的是什么方法。','. That looks odd and may come from different test methods; you could ask the supplier which method they used.','. Ini kelihatan pelik dan mungkin daripada kaedah ujian berbeza; anda boleh tanya pembekal kaedah apa yang digunakan.'));
   if (isFinite(perL)){
     ['mn','zn'].forEach(function(k){ if (g(k)>0) out.push((k==='mn'?T('锰','Manganese','Mangan'):T('锌','Zinc','Zink'))+colon()+qfmt(g(k)*perL)+' '+T('毫克/升喷液','mg per litre of spray','mg seliter semburan')+T('（按你“计算”里的',' (at your Dose setting of',' (pada tetapan Dos')+' '+qfmt(perL)+' mL/L'+T('）',')',')')); });
-    if (g('on')>0 && tank>0) out.push(T('每桶带入有机氮约','Each tank carries about','Setiap tangki membawa kira-kira')+' '+qfmt(g('on')*perL*tank/1000)+' '+T('克。这是氮，所以催花前一个月起停用。','g of organic nitrogen. That is nitrogen, so stop this product from a month before flower induction.','g nitrogen organik. Itu nitrogen, jadi hentikan produk ini mulai sebulan sebelum aruhan bunga.'));
+    if (g('on')>0 && tank>0) out.push(T('每桶带入有机氮约','Each tank carries about','Setiap tangki membawa kira-kira')+' '+qfmt(g('on')*perL*tank/1000)+' '+T('克。榴莲在计划催花前约一个月，应避免过量施氮，以免抽出新梢。一个月只是参考，要按树势、叶片老熟程度和你的催花安排调整。','g of organic nitrogen. For durian, avoid too much nitrogen from about a month before planned flower induction, so the tree does not push new shoots. Treat one month as a guide and adjust it to tree vigour, leaf maturity and your flowering plan.','g nitrogen organik. Bagi durian, elakkan nitrogen berlebihan kira-kira sebulan sebelum aruhan bunga yang dirancang, supaya pokok tidak mengeluarkan pucuk baharu. Anggap sebulan sebagai panduan, dan laraskan mengikut kecergasan pokok, kematangan daun dan rancangan pembungaan anda.'));
   }
   return out;
 }
