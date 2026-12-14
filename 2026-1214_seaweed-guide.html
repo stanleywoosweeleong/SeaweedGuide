@@ -111,6 +111,9 @@ details.srcd>summary::after{font-size:1.05rem;margin-left:.3rem}
 details.srcd ol{margin:.2rem 0 .3rem;padding-left:1.6rem;font-size:.9rem;font-weight:500}
 details.srcd li{margin:.25rem 0;word-break:break-word}
 .verdict h3{color:var(--ink)}
+.srow{display:flex;gap:.65rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.srow>svg{width:46px;height:46px;flex:none}
+.srow .vtag{margin:.2rem .3rem 0 0}
 </style>
 </head>
 
@@ -297,10 +300,7 @@ var U = {
   updated: X('本版本日期','This copy dated','Tarikh versi ini'),
   v: { go:X('可以用','Use','Guna'), reduce:X('减量 · 只用纯海藻','Reduce · plain seaweed only','Kurangkan · rumpai laut sahaja'), pause:X('暂停','Pause','Henti dulu'), skip:X('不用','Skip','Tak perlu') },
   doL: X('怎么做','What to do','Apa perlu buat'),
-  whyL: X('为什么','Why','Kenapa'),
-  pickCrop: X('选作物','Pick your crop','Pilih tanaman'),
-  pickStage: X('榴莲现在处在哪个时期？','Where is your durian now?','Durian anda di peringkat mana sekarang?'),
-  quick: X('今天能不能喷？','Can I spray today?','Boleh sembur hari ini?')
+  whyL: X('为什么','Why','Kenapa')
 };
 
 var CROPS = [
@@ -316,7 +316,7 @@ var DSTAGE = [
  {id:'recover', icon:'recover', v:'go',
   name:X('收果后恢复','After harvest: recovery','Pemulihan selepas tuai'),
   when:X('收完果、修枝后，树要恢复叶片和根。','Fruit is picked and pruning is done; the tree rebuilds leaves and roots.','Buah sudah dituai dan cantasan selesai; pokok membina semula daun dan akar.'),
-  doo:X('叶面喷施，每10–14天一次；可加淋根。含氮的氨基酸海藻产品（如 SeaAmino）此时最合适。','Foliar spray every 10–14 days; a root drench can be added. Amino-seaweed blends that carry nitrogen (such as SeaAmino) fit best now.','Sembur daun setiap 10–14 hari; boleh tambah siram akar. Campuran amino-rumpai laut yang ada nitrogen (seperti SeaAmino) paling sesuai sekarang.'),
+  doo:X('叶面喷施，每10–14天一次；可加淋根。含氮的氨基酸海藻混配产品此时最合适。','Foliar spray every 10–14 days; a root drench can be added. Amino-seaweed blends that carry nitrogen fit best now.','Sembur daun setiap 10–14 hari; boleh tambah siram akar. Campuran amino-rumpai laut yang ada nitrogen paling sesuai sekarang.'),
   why:X('产品标签把“收果后”列为施用时机；综述指出每10–14天施用效果最好；收果后树需要均衡养分恢复树冠。','Labels list post-harvest as a use time; a review found 10–14 day intervals work best; after harvest the tree needs balanced nutrition to rebuild its canopy.','Label menyenaraikan selepas tuai sebagai masa guna; kajian ulasan mendapati selang 10–14 hari paling baik; selepas tuai pokok perlu nutrien seimbang untuk membina semula kanopi.'),
   src:[12,1,11]},
  {id:'flush', icon:'flush', v:'go',
@@ -424,7 +424,7 @@ var MIX = [
  {c:'red', icon:'acid', name:X('磷酸、强酸性产品','Phosphoric acid and strongly acidic products','Asid fosforik dan produk berasid kuat'),
   t:X('海藻精偏碱性，遇强酸海藻胶会析出沉淀；pH低于6时会起泡。','Seaweed extract is alkaline; strong acid makes the alginate drop out, and below pH 6 it foams.','Ekstrak rumpai laut beralkali; asid kuat menyebabkan alginat termendak, dan bawah pH 6 ia berbuih.'), src:[13]},
  {c:'red', icon:'copper', name:X('铜制剂杀菌剂；高浓度锌、锰、铁等金属盐','Copper fungicides; strong zinc, manganese, iron and other metal salts','Racun kulat tembaga; garam logam kuat seperti zink, mangan, besi'),
-  t:X('铜、锰、锌离子会和海藻胶交联成“蛋盒”结构；微量元素超过标签浓度会沉淀。默认分开喷，除非瓶测完全没问题。SeaAmino 本身已含锰和锌，同桶不要再加。','Copper, manganese and zinc ions cross-link alginate into an “egg-box” gel, and trace elements above label rates can precipitate. Default: spray separately unless a jar test is fully clear. SeaAmino already contains Mn and Zn, so don’t add more in the same tank.','Ion tembaga, mangan dan zink memaut silang alginat menjadi gel “kotak telur”, dan unsur surih melebihi kadar label boleh termendak. Lalai: sembur berasingan kecuali ujian balang jelas. SeaAmino sudah ada Mn dan Zn, jadi jangan tambah lagi dalam tangki sama.'), src:[16,13]},
+  t:X('铜、锰、锌离子会和海藻胶交联成“蛋盒”结构；微量元素超过标签浓度会沉淀。默认分开喷，除非瓶测完全没问题。如果你的海藻产品是已加了锰或锌的混配产品，同桶不要再加。','Copper, manganese and zinc ions cross-link alginate into an “egg-box” gel, and trace elements above label rates can precipitate. Default: spray separately unless a jar test is fully clear. If your seaweed product is a blend that already contains Mn or Zn, don’t add more in the same tank.','Ion tembaga, mangan dan zink memaut silang alginat menjadi gel “kotak telur”, dan unsur surih melebihi kadar label boleh termendak. Lalai: sembur berasingan kecuali ujian balang jelas. Jika produk rumpai laut anda campuran yang sudah ada Mn atau Zn, jangan tambah lagi dalam tangki sama.'), src:[16,13]},
  {c:'amber', icon:'gel', name:X('硝酸钙','Calcium nitrate','Kalsium nitrat'),
   t:X('只有在水量大、先把海藻精完全搅匀再加钙、混好马上喷、一直搅拌时才行。','Only with plenty of water, seaweed fully mixed in before the calcium, sprayed right away, with constant stirring.','Hanya dengan air yang banyak, rumpai laut dicampur sepenuhnya sebelum kalsium, disembur segera, dengan kacauan berterusan.'), src:[13,12]},
  {c:'amber', icon:'emulsion', name:X('乳油（EC）农药','EC (emulsifiable concentrate) pesticides','Racun perosak EC (pekatan teremulsi)'),
@@ -479,7 +479,7 @@ var MAKE = [
  {name:X('磨粉','Mill','Kisar'), t:X('干海藻磨成粉，方便提取。','Dried seaweed is milled into meal for extraction.','Rumpai laut kering dikisar menjadi serbuk untuk pengekstrakan.'), src:[2]},
  {name:X('提取（关键一步）','Extract (the key step)','Ekstrak (langkah utama)'), t:X('碱法：氢氧化钠或氢氧化钾，70–100°C，是泡叶藻最常用的工业方法，把大分子多糖打成小片段，但部分激素会被破坏。酸法：硫酸或盐酸，40–50°C约30分钟。水提：干粉加水泡后过滤。细胞破碎法：用压力打破细胞，不加热。另外还有酶解、微波、超声波和发酵。','Alkaline: sodium or potassium hydroxide at 70–100°C, the most common industrial method for rockweed; it breaks large sugars into small pieces, but some hormones are lost. Acid: sulphuric or hydrochloric acid at 40–50°C for about 30 minutes. Water: dried meal soaked and filtered. Cell-burst: pressure breaks the cells, without heat. Also enzymes, microwave, ultrasound and fermentation.','Alkali: natrium atau kalium hidroksida pada 70–100°C, kaedah industri paling biasa untuk Ascophyllum; ia memecahkan gula besar kepada cebisan kecil, tetapi sebahagian hormon hilang. Asid: asid sulfurik atau hidroklorik pada 40–50°C kira-kira 30 minit. Air: serbuk direndam dan ditapis. Pecah sel: tekanan memecahkan sel tanpa haba. Juga enzim, gelombang mikro, ultrabunyi dan penapaian.'), src:[2,1,3,4]},
  {name:X('过滤、浓缩','Filter and concentrate','Tapis dan pekatkan'), t:X('例如过滤到150微米，才能顺利通过一般喷头和滤网。','For example, filtered to 150 microns so it passes common nozzles and filters.','Contohnya ditapis hingga 150 mikron supaya boleh melalui muncung dan penapis biasa.'), src:[13]},
- {name:X('调配、包装','Adjust and pack','Laraskan dan bungkus'), t:X('碱法产品常用氢氧化钾，所以标签上会有钾（如 0-0-5）。做成液体、可溶粉或片，或和氨基酸混配（如 SeaAmino）。','Alkaline products often use potassium hydroxide, so potassium shows on the label (such as 0-0-5). Sold as liquid, soluble powder or flakes, or blended with amino acids (such as SeaAmino).','Produk alkali selalunya guna kalium hidroksida, jadi kalium tertera pada label (seperti 0-0-5). Dijual sebagai cecair, serbuk larut atau kepingan, atau dicampur dengan asid amino (seperti SeaAmino).'), src:[12,6]}
+ {name:X('调配、包装','Adjust and pack','Laraskan dan bungkus'), t:X('碱法产品常用氢氧化钾，所以标签上会有钾（如 0-0-5）。做成液体、可溶粉或片，或加入氨基酸、多肽、微量元素等做成混配产品。','Alkaline products often use potassium hydroxide, so potassium shows on the label (such as 0-0-5). Sold as liquid, soluble powder or flakes, or blended with amino acids, peptides or trace elements.','Produk alkali selalunya guna kalium hidroksida, jadi kalium tertera pada label (seperti 0-0-5). Dijual sebagai cecair, serbuk larut atau kepingan, atau dicampur dengan asid amino, peptida atau unsur surih.'), src:[12,6]}
 ];
 
 var WHYMETHOD = X('为什么制法重要：碱法产品本身偏碱，会影响混药的 pH；加热和化学处理会破坏部分激素；把海藻烧成灰后就没有效果了，说明起作用的是有机成分，不是矿物质。不同产品成分差别很大，先在几棵树上试。',
@@ -500,19 +500,19 @@ var PARTS = [
 var FORMS = [
  X('液体浓缩液：最常见，方便稀释。','Liquid concentrate: the most common, easy to dilute.','Pekatan cecair: paling biasa, mudah dicairkan.'),
  X('可溶粉、片：先用少量水完全溶解再倒进桶。','Soluble powder or flakes: dissolve fully in a little water before adding to the tank.','Serbuk atau kepingan larut: larutkan sepenuhnya dalam sedikit air sebelum masuk tangki.'),
- X('氨基酸＋海藻混配（如 SeaAmino）：多了氮和氨基酸，恢复期好用，催花前要停。','Amino acid + seaweed blends (such as SeaAmino): extra nitrogen and amino acids; good for recovery, stop before flower induction.','Campuran asid amino + rumpai laut (seperti SeaAmino): nitrogen dan asid amino tambahan; baik untuk pemulihan, henti sebelum aruhan bunga.'),
+ X('氨基酸＋海藻混配：多了氮和氨基酸，恢复期好用，催花前要停。','Amino acid + seaweed blends: extra nitrogen and amino acids; good for recovery, stop before flower induction.','Campuran asid amino + rumpai laut: nitrogen dan asid amino tambahan; baik untuk pemulihan, henti sebelum aruhan bunga.'),
  X('新鲜藻汁（卡帕藻、马尾藻）：研究中用2.5–10%，浓度和瓶装浓缩液完全不同。','Fresh seaweed sap (Kappaphycus, Sargassum): studies used 2.5–10%; that strength is completely different from bottled concentrate.','Jus rumpai laut segar (Kappaphycus, Sargassum): kajian guna 2.5–10%; kekuatan itu sangat berbeza daripada pekatan botol.')
 ];
 
 var LABEL = [
- {k:'sw', name:X('海藻提取物','Seaweed extract','Ekstrak rumpai laut'), ex:100, t:X('真正的海藻部分。100克/升 = 10%。','The actual seaweed part. 100 g/L = 10%.','Bahagian rumpai laut sebenar. 100 g/L = 10%.')},
- {k:'taa', name:X('总氨基酸','Total amino acids','Jumlah asid amino'), ex:500, t:X('包括游离的和结合在多肽里的。','Includes free amino acids and those bound in peptides.','Termasuk asid amino bebas dan yang terikat dalam peptida.')},
- {k:'faa', name:X('游离氨基酸','Free amino acids','Asid amino bebas'), ex:100, t:X('能直接吸收的那部分。过量会伤叶，别超量。','The part plants can take up directly. Too much can harm leaves, so don’t overdose.','Bahagian yang boleh diserap terus. Terlalu banyak boleh merosakkan daun, jadi jangan berlebihan.')},
- {k:'pep', name:X('总蛋白多肽','Total protein peptide','Jumlah peptida protein'), ex:600, t:X('氨基酸链。小分子多肽活性较高。','Chains of amino acids; small peptides are more active.','Rantai asid amino; peptida kecil lebih aktif.')},
- {k:'on', name:X('有机氮','Organic nitrogen','Nitrogen organik'), ex:100, t:X('这就是“含氮”的来源——所以催花前要停用。','This is the nitrogen — the reason to stop before flower induction.','Inilah nitrogen — sebab untuk berhenti sebelum aruhan bunga.')},
- {k:'om', name:X('有机质','Organic matter','Bahan organik'), ex:320, t:X('全部有机成分的量。','The total organic content.','Jumlah kandungan organik.')},
- {k:'mn', name:X('锰 Mn','Manganese (Mn)','Mangan (Mn)'), ex:12, t:X('微量元素。同桶不要再加锰。','Trace element; don’t add more Mn in the same tank.','Unsur surih; jangan tambah Mn dalam tangki yang sama.')},
- {k:'zn', name:X('锌 Zn','Zinc (Zn)','Zink (Zn)'), ex:12, t:X('微量元素。同桶不要再加锌。','Trace element; don’t add more Zn in the same tank.','Unsur surih; jangan tambah Zn dalam tangki yang sama.')}
+ {k:'sw', name:X('海藻提取物','Seaweed extract','Ekstrak rumpai laut'), t:X('真正的海藻部分。100克/升 = 10%。','The actual seaweed part. 100 g/L = 10%.','Bahagian rumpai laut sebenar. 100 g/L = 10%.')},
+ {k:'taa', name:X('总氨基酸','Total amino acids','Jumlah asid amino'), t:X('包括游离的和结合在多肽里的。','Includes free amino acids and those bound in peptides.','Termasuk asid amino bebas dan yang terikat dalam peptida.')},
+ {k:'faa', name:X('游离氨基酸','Free amino acids','Asid amino bebas'), t:X('能直接吸收的那部分。过量会伤叶，别超量。','The part plants can take up directly. Too much can harm leaves, so don’t overdose.','Bahagian yang boleh diserap terus. Terlalu banyak boleh merosakkan daun, jadi jangan berlebihan.')},
+ {k:'pep', name:X('总蛋白多肽','Total protein peptide','Jumlah peptida protein'), t:X('氨基酸链。小分子多肽活性较高。','Chains of amino acids; small peptides are more active.','Rantai asid amino; peptida kecil lebih aktif.')},
+ {k:'on', name:X('有机氮','Organic nitrogen','Nitrogen organik'), t:X('这就是“含氮”的来源——所以催花前要停用。','This is the nitrogen — the reason to stop before flower induction.','Inilah nitrogen — sebab untuk berhenti sebelum aruhan bunga.')},
+ {k:'om', name:X('有机质','Organic matter','Bahan organik'), t:X('全部有机成分的量。','The total organic content.','Jumlah kandungan organik.')},
+ {k:'mn', name:X('锰 Mn','Manganese (Mn)','Mangan (Mn)'), t:X('微量元素。同桶不要再加锰。','Trace element; don’t add more Mn in the same tank.','Unsur surih; jangan tambah Mn dalam tangki yang sama.')},
+ {k:'zn', name:X('锌 Zn','Zinc (Zn)','Zink (Zn)'), t:X('微量元素。同桶不要再加锌。','Trace element; don’t add more Zn in the same tank.','Unsur surih; jangan tambah Zn dalam tangki yang sama.')}
 ];
 
 var STORE = [
@@ -521,6 +521,37 @@ var STORE = [
  {t:X('有些产品不含防腐剂：开瓶后尽快用完，在当季用完。','Some products have no preservative: once opened, use soon and within the season.','Sesetengah produk tiada pengawet: selepas dibuka, guna segera dan dalam musim yang sama.'), src:[12]},
  {t:X('保质期以瓶上标示为准。混好的药水当天喷完。','Follow the expiry date on your bottle. Spray a mixed tank the same day.','Ikut tarikh luput pada botol anda. Sembur tangki bercampur pada hari yang sama.'), src:[13]},
  {t:X('洒出来很滑，小心滑倒；放在小孩拿不到的地方。','Spills are very slippery; keep out of children’s reach.','Tumpahan sangat licin; jauhkan daripada kanak-kanak.'), src:[12]}
+];
+
+/* one-line summary per durian stage (shown in the closed list) */
+var DSHORT = {
+ recover:X('每10–14天喷一次','Spray every 10–14 days','Sembur setiap 10–14 hari'),
+ flush:X('每10–14天喷一次，用标签低量','Every 10–14 days, at the label’s low rate','Setiap 10–14 hari, kadar rendah label'),
+ mature:X('只用纯海藻精，停用含氮产品','Plain seaweed only; stop nitrogen products','Rumpai laut tulen sahaja; henti produk bernitrogen'),
+ induce:X('全部暂停，等看到花蕾','Pause everything until buds show','Henti semua sehingga putik kelihatan'),
+ buds:X('花前喷一次，低量','One low-rate spray before bloom','Satu semburan kadar rendah sebelum kembang'),
+ bloom:X('开花时不喷','Don’t spray open flowers','Jangan sembur bunga yang kembang'),
+ set:X('每2–4周一次','Every 2–4 weeks','Setiap 2–4 minggu'),
+ grow:X('每2–4周，以纯海藻精为主','Every 2–4 weeks, mainly plain seaweed','Setiap 2–4 minggu, kebanyakannya rumpai laut tulen'),
+ preharv:X('不必喷，收果后再开始','No need; restart after harvest','Tak perlu; mula semula selepas tuai')
+};
+
+/* reading the label of a seaweed blend (seaweed + amino acids / peptides / trace elements) */
+var BLEND = [
+ {name:X('海藻提取物含量','Seaweed extract content','Kandungan ekstrak rumpai laut'),
+  t:X('这一行才是真正的海藻部分。混配产品里，它可能只占一小部分，其余是加进去的氨基酸、多肽或微量元素。','This line is the actual seaweed. In a blend it may be only a small share; the rest is added amino acids, peptides or trace elements.','Baris ini ialah rumpai laut sebenar. Dalam campuran ia mungkin sebahagian kecil sahaja; selebihnya asid amino, peptida atau unsur surih yang ditambah.'), src:[]},
+ {name:X('氨基酸、多肽','Amino acids and peptides','Asid amino dan peptida'),
+  t:X('这部分属于“蛋白水解物”。游离氨基酸可直接吸收；研究发现动物来源的水解物用量过高时，会因吸收过多游离氨基酸而抑制果菜生长。照标签用量，不要加大。','This part is a “protein hydrolysate”. Free amino acids are taken up directly; studies found animal-derived hydrolysates at high doses held back fruiting crops through too much free amino acid uptake. Use the label rate and don’t raise it.','Bahagian ini ialah “hidrolisat protein”. Asid amino bebas diserap terus; kajian mendapati hidrolisat asal haiwan pada dos tinggi menyekat tanaman berbuah kerana terlalu banyak asid amino bebas diserap. Guna kadar label dan jangan naikkan.'), src:[18]},
+ {name:X('有机氮','Organic nitrogen','Nitrogen organik'),
+  t:X('有氮就会推新梢。榴莲在收果后恢复和抽梢时用；催花前约一个月起停用，改用纯海藻精或不喷。','Nitrogen pushes new shoots. For durian, use it during recovery and flushing; stop about a month before flower induction and switch to plain seaweed or no spray.','Nitrogen menolak pucuk baharu. Untuk durian, guna semasa pemulihan dan pucuk; henti kira-kira sebulan sebelum aruhan bunga dan tukar kepada rumpai laut tulen atau tidak sembur.'), src:[11]},
+ {name:X('微量元素（锰、锌、铁、铜）','Trace elements (Mn, Zn, Fe, Cu)','Unsur surih (Mn, Zn, Fe, Cu)'),
+  t:X('不要再和微量元素叶面肥叠加。金属离子会和海藻胶结合，同桶混别的产品前先做瓶测。','Don’t stack them with a trace-element foliar feed. Metal ions bind seaweed alginate, so jar-test before adding other products to the same tank.','Jangan tindih dengan baja daun unsur surih. Ion logam mengikat alginat rumpai laut, jadi buat ujian balang sebelum menambah produk lain dalam tangki sama.'), src:[16,13]},
+ {name:X('钾','Potassium','Kalium'),
+  t:X('碱法海藻精常用氢氧化钾提取，所以标签上常有钾。','Alkaline seaweed extracts are often made with potassium hydroxide, so potassium often shows on the label.','Ekstrak rumpai laut alkali selalunya dibuat dengan kalium hidroksida, jadi kalium selalu tertera pada label.'), src:[12]},
+ {name:X('用量','Dose','Dos'),
+  t:X('混配产品的标签用量已经包括里面的海藻；不要再另外加一份纯海藻精，除非标签这样写。','A blend’s label rate already covers the seaweed inside it; don’t add a separate dose of plain seaweed unless the label says so.','Kadar label campuran sudah meliputi rumpai laut di dalamnya; jangan tambah dos rumpai laut tulen berasingan kecuali label menyatakannya.'), src:[]},
+ {name:X('成分差别大','Products differ','Produk berbeza'),
+  t:X('海藻品种和制法不同，成分就不同。先在几棵树上试，再全园用。','Species and process change what’s inside. Try a product on a few trees before the whole farm.','Spesies dan proses mengubah kandungan. Cuba produk pada beberapa pokok dahulu sebelum seluruh ladang.'), src:[22]}
 ];
 
 /* ---------- App logic ---------- */
@@ -556,7 +587,7 @@ function verdictCard(v, title, when, doo, why, src){
 function colon(){ return LANG==='zh'?'：':': '; }
 
 /* ---------- state ---------- */
-var S = { tab: store.get('tab') || 'home', crop: store.get('crop') || '', dstage: store.get('dstage') || '' };
+var S = { tab: store.get('tab') || 'home' };
 var C = {};
 try { C = JSON.parse(store.get('calc') || '{}') || {}; } catch(e){ C = {}; }
 function saveC(){ store.set('calc', JSON.stringify(C)); }
@@ -569,34 +600,46 @@ function chip(group, val, label, on, extra){
 
 /* ---------- HOME ---------- */
 function renderHome(){
-  var s='<p class="lead">'+T('海藻精怎么用、什么时期用、什么时候不能用、和什么不能混——给马来西亚的农友，离线也能看。',
-    'How to use seaweed extract, at which stage, when not to, and what not to mix it with, for Malaysian farmers. Works offline.',
-    'Cara guna ekstrak rumpai laut, pada peringkat mana, bila tidak boleh, dan apa yang tidak boleh dicampur, untuk petani Malaysia. Boleh guna luar talian.')+'</p>';
-  s+='<div class="card settings"><h2 style="margin-top:.2rem">'+L(U.quick)+'</h2><span class="lbl">'+L(U.pickCrop)+'</span><div class="chips">';
-  for (var i=0;i<CROPS.length;i++){ var c=CROPS[i]; s+=chip('crop',c.id,IC[c.icon]+L(c.name),S.crop===c.id); }
+  var s='<p class="lead">'+T('海藻精是什么、在榴莲哪个时期用、什么时候不要用、和什么不能混——给马来西亚的农友，离线也能看。',
+    'What seaweed extract is, when to use it through the durian year, when not to, and what not to mix it with, for Malaysian farmers. Works offline.',
+    'Apa itu ekstrak rumpai laut, bila menggunakannya sepanjang tahun durian, bila tidak, dan apa yang tidak boleh dicampur, untuk petani Malaysia. Boleh guna luar talian.')+'</p>';
+  /* 1. what it is */
+  s+='<h2>'+T('海藻精是什么','What seaweed extract is','Apa itu ekstrak rumpai laut')+'</h2>';
+  s+='<p>'+T('海藻精是从海藻（大多是褐藻）提取的“生物刺激素”。它不是靠养分含量起作用，而是刺激植物本身：帮助吸收养分，抗旱、抗热、抗盐，提高品质。',
+    'Seaweed extract is a “biostimulant” made from seaweed, mostly brown seaweed. It works not through its nutrient content but by stimulating the plant itself: better nutrient uptake, better tolerance of drought, heat and salt, and better crop quality.',
+    'Ekstrak rumpai laut ialah “biostimulan” daripada rumpai laut, kebanyakannya alga perang. Ia bukan bekerja melalui kandungan nutrien tetapi dengan merangsang pokok itu sendiri: penyerapan nutrien lebih baik, lebih tahan kemarau, haba dan garam, dan kualiti hasil lebih baik.')+'</p>';
+  s+='<ul class="clean"><li>'+T('它<b>不是肥料</b>：照常施肥。','It is <b>not a fertiliser</b>: keep your normal fertiliser.','Ia <b>bukan baja</b>: teruskan baja biasa.')+'</li><li>'+
+    T('它<b>不是杀菌剂</b>：不能治病，照常防治。','It is <b>not a fungicide</b>: it does not cure disease, so keep your normal crop protection.','Ia <b>bukan racun kulat</b>: ia tidak menyembuhkan penyakit, jadi teruskan kawalan biasa.')+'</li><li>'+
+    T('不同产品差别很大：先在几棵树上试。海藻从哪里来、怎么做，在“认识”里。','Products differ a lot: try one on a few trees first. Where seaweed comes from and how extract is made are under Learn.','Produk sangat berbeza: cuba pada beberapa pokok dahulu. Asal rumpai laut dan cara ekstrak dibuat ada di bahagian Belajar.')+'</li></ul>'+srcBox([22,1]);
+  /* 2. durian year */
+  s+='<h2>'+T('榴莲一年：什么时候用、什么时候不用','The durian year: when to use it and when not to','Tahun durian: bila guna dan bila tidak')+'</h2>';
+  s+=durianWheel();
+  s+='<div class="chips" style="gap:.6rem">';
+  ['go','reduce','pause','skip'].forEach(function(v){ s+='<span class="vtag t-'+v+'">'+L(U.v[v])+'</span>'; });
   s+='</div>';
-  if (S.crop==='durian'){
-    s+='<span class="lbl">'+L(U.pickStage)+'</span><div class="chips">';
-    for (var j=0;j<DSTAGE.length;j++){ var d=DSTAGE[j]; s+=chip('dstage',d.id,IC[d.icon]+(j+1)+'. '+L(d.name),S.dstage===d.id,' small'); }
-    s+='</div>';
+  for (var i=0;i<DSTAGE.length;i++){
+    var d=DSTAGE[i];
+    s+='<div class="srow">'+IC[d.icon]+'<div><b>'+(i+1)+'. '+L(d.name)+'</b><br><span class="vtag t-'+d.v+'">'+L(U.v[d.v])+'</span> '+L(DSHORT[d.id])+'</div></div>';
   }
-  s+='</div>';
-  if (S.crop==='durian' && S.dstage){
-    var st=null, n=0; for (var k=0;k<DSTAGE.length;k++) if (DSTAGE[k].id===S.dstage){ st=DSTAGE[k]; n=k+1; }
-    if (st) s+=verdictCard(st.v, n+'. '+L(st.name), L(st.when), L(st.doo), L(st.why), st.src);
-  } else if (S.crop && S.crop!=='durian'){
-    var o=OTHER[S.crop], cn=''; for (var q=0;q<CROPS.length;q++) if (CROPS[q].id===S.crop) cn=L(CROPS[q].name);
-    s+=verdictCard(o.v, cn, '', L(o.t), '', o.src);
-  }
-  s+='<p class="note">'+T('你的 SeaAmino 是“氨基酸＋海藻”混配产品，含有机氮、锰和锌。用法和普通海藻精不完全一样：看“认识”里的标签解读。',
-    'SeaAmino is an amino acid + seaweed blend with organic nitrogen, manganese and zinc. It is used a little differently from plain seaweed: see the label reader under Learn.',
-    'SeaAmino ialah campuran asid amino + rumpai laut dengan nitrogen organik, mangan dan zink. Cara gunanya sedikit berbeza daripada rumpai laut tulen: lihat pembaca label di bahagian Belajar.')+'</p>';
-  s+='<h2>'+T('六条铁则','Six rules to remember','Enam peraturan utama')+'</h2>';
-  for (var r=0;r<RULES.length;r++){
-    var ru=RULES[r];
-    s+='<div class="mix m-green" style="border-color:var(--line);background:var(--card)">'+IC[ru.icon].replace('viewBox="0 0 120 60"','viewBox="0 0 120 60" style="width:52px;height:26px"')+'<div><p style="margin:0">'+L(ru.t)+'</p>'+srcBox(ru.src)+'</div></div>';
-  }
-  s+=IC.clock.replace('aria-hidden="true"','aria-hidden="true" class="fig" style="max-width:320px"');
+  s+='<p class="small">'+T('每个时期的原因和做法在“时期”里；油棕、果树、蔬菜和稻也在那里。看树，不看日历。',
+    'The reasons and steps for each stage are under Stages, with oil palm, fruit trees, vegetables and paddy. Go by the tree, not the calendar.',
+    'Sebab dan langkah setiap peringkat ada di bahagian Peringkat, bersama sawit, pokok buah, sayur dan padi. Ikut pokok, bukan kalendar.')+'</p>';
+  /* 3. when not to spray */
+  s+='<h2>'+T('什么时候不要喷','When not to spray','Bila jangan sembur')+'</h2><ul class="clean">';
+  s+='<li>'+T('中午太阳大、超过29°C时；改在清晨或傍晚。','In the midday heat, above 29°C; spray early morning or late afternoon instead.','Waktu tengah hari yang panas, melebihi 29°C; sembur awal pagi atau lewat petang.')+'</li>';
+  s+='<li>'+L(RULES[2].t)+'</li>';
+  s+='<li>'+T('榴莲催花的干旱期和开花时；见到花蕾再开始。','During durian’s dry-spell flower induction and at full bloom; restart when buds show.','Semasa musim kering aruhan bunga durian dan ketika berbunga; mula semula bila putik kelihatan.')+'</li>';
+  s+='<li>'+T('用量不要超过标签：量多不一定好。','Above the label rate: more is not better.','Melebihi kadar label: lebih banyak tidak semestinya lebih baik.')+'</li></ul>'+srcBox([12,9,17]);
+  /* 4. what not to mix */
+  s+='<h2>'+T('不要同桶混','Don’t put these in the same tank','Jangan campur dalam tangki yang sama')+'</h2>';
+  MIX.forEach(function(m){ if (m.c!=='red') return;
+    s+='<div class="mix m-red">'+IC[m.icon]+'<div><b>'+L(m.name)+'</b></div></div>'; });
+  s+='<p class="small">'+T('其他农药和肥料大多可以，但先做瓶测。混配顺序和瓶测步骤在“混配”里。',
+    'Most other pesticides and fertilisers are fine, but jar-test first. The mixing order and jar test steps are under Mixing.',
+    'Kebanyakan racun dan baja lain boleh, tetapi uji balang dahulu. Turutan campuran dan langkah ujian balang ada di bahagian Campuran.')+'</p>'+srcBox([13,16]);
+  s+='<p class="note">'+T('有些产品是海藻精再加氨基酸、多肽或微量元素的混配品。它们带氮或金属，用法不一样：看“认识”里的“怎么读混配产品的标签”。',
+    'Some products are seaweed extract with added amino acids, peptides or trace elements. They carry nitrogen or metals, so they are used differently: see “Reading a seaweed blend label” under Learn.',
+    'Sesetengah produk ialah ekstrak rumpai laut dengan asid amino, peptida atau unsur surih tambahan. Ia membawa nitrogen atau logam, jadi cara gunanya berbeza: lihat “Membaca label campuran rumpai laut” di bahagian Belajar.')+'</p>';
   s+='<p class="small">'+T('品牌名称只作例子，不代表推荐；不同产品成分不同，先读你自己那瓶的标签。',
     'Brand names are examples only, not a recommendation; products differ, so read your own bottle’s label first.',
     'Nama jenama hanya contoh, bukan cadangan; produk berbeza, jadi baca label botol anda dahulu.')+'</p>';
@@ -606,10 +649,7 @@ function renderHome(){
 /* ---------- STAGES ---------- */
 function renderStage(){
   var s='<h2 style="margin-top:.3rem">'+T('榴莲一年九个时期','Durian: nine stages through the year','Durian: sembilan peringkat sepanjang tahun')+'</h2>';
-  s+=durianWheel();
-  s+='<div class="chips" style="gap:.6rem">';
-  ['go','reduce','pause','skip'].forEach(function(v){ s+='<span class="vtag t-'+v+'">'+L(U.v[v])+'</span>'; });
-  s+='</div>';
+  s+='<p class="small">'+T('点开每个时期看做法和原因。','Open each stage for what to do and why.','Buka setiap peringkat untuk apa yang perlu dibuat dan sebabnya.')+'</p>';
   for (var i=0;i<DSTAGE.length;i++){
     var d=DSTAGE[i];
     s+='<details><summary>'+IC[d.icon]+'<span>'+(i+1)+'. '+L(d.name)+'<br><span class="vtag t-'+d.v+'" style="margin:0">'+L(U.v[d.v])+'</span></span></summary><div class="in">'+
@@ -792,14 +832,10 @@ function renderLabelOut(){
   var el=$('#labelOut'); if(!el) return;
   var a=labelAnalysis(labelVals(), C);
   el.innerHTML = a.length ? '<ul class="clean">'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+srcBox([18]) :
-    '<p>'+T('把瓶上的数字填进去（克/升），或点上面的按钮载入 SeaAmino 例子。','Type in the numbers from your bottle (g/L), or tap the button above to load the SeaAmino example.','Masukkan nombor dari botol anda (g/L), atau tekan butang di atas untuk muatkan contoh SeaAmino.')+'</p>';
+    '<p>'+T('填了数字，这里会算出含量和每桶带入多少氮、锰、锌。','Once you type numbers, this shows what they mean and how much nitrogen, manganese and zinc each tank carries.','Selepas anda masukkan nombor, ini menunjukkan maksudnya dan berapa nitrogen, mangan dan zink dalam setiap tangki.')+'</p>';
 }
 function renderLearn(){
-  var s='<h2 style="margin-top:.3rem">'+T('海藻精是什么','What seaweed extract is','Apa itu ekstrak rumpai laut')+'</h2>';
-  s+='<p>'+T('海藻精是“生物刺激素”：它不是靠养分含量起作用，而是刺激植物本身，帮助吸收养分、抗旱抗热抗盐、提高品质。它不是肥料，也不能治病。不同产品差别很大，先在几棵树上试。',
-    'Seaweed extract is a “biostimulant”: it works not through its nutrient content but by stimulating the plant itself, helping nutrient uptake, tolerance of drought, heat and salt, and crop quality. It is not a fertiliser and it does not cure disease. Products differ a lot, so try one on a few trees first.',
-    'Ekstrak rumpai laut ialah “biostimulan”: ia bukan bekerja melalui kandungan nutrien tetapi dengan merangsang pokok itu sendiri, membantu penyerapan nutrien, ketahanan kemarau, haba dan garam, serta kualiti hasil. Ia bukan baja dan tidak menyembuhkan penyakit. Produk sangat berbeza, jadi cuba pada beberapa pokok dahulu.')+'</p>'+srcBox([22,1]);
-  s+='<h2>'+T('海藻从哪里来、是什么','Where seaweed comes from and what it is','Dari mana rumpai laut dan apa ia')+'</h2>';
+  var s='<h2 style="margin-top:.3rem">'+T('海藻从哪里来、是什么','Where seaweed comes from and what it is','Dari mana rumpai laut dan apa ia')+'</h2>';
   s+='<p>'+T('海藻是藻类，不是陆地植物，没有真正的根、茎、叶。农用海藻精主要来自三大类：','Seaweeds are algae, not land plants; they have no true roots, stems or leaves. Farm extracts come mainly from three groups:','Rumpai laut ialah alga, bukan tumbuhan darat; ia tiada akar, batang atau daun sebenar. Ekstrak ladang datang terutama daripada tiga kumpulan:')+'</p>';
   s+='<div class="chips" style="gap:.8rem">';
   [['brown',T('褐藻','Brown algae','Alga perang')],['red',T('红藻','Red algae','Alga merah')],['green',T('绿藻','Green algae','Alga hijau')]].forEach(function(g){
@@ -819,8 +855,11 @@ function renderLearn(){
   s+='</ul>'+srcBox([12,21,23,18])+'</div></details>';
   /* label reader */
   var v=labelVals();
-  s+='<h2>'+T('标签解读','Label reader','Pembaca label')+'</h2><div class="card settings"><p>'+T('照瓶上的“克/升”数字填。','Type the g/L numbers from your bottle.','Masukkan nombor g/L dari botol anda.')+'</p>'+
-    '<button type="button" class="btn" id="labelEx">'+IC.label.replace('aria-hidden="true"','aria-hidden="true" style="width:26px;height:26px;vertical-align:middle"')+' '+T('载入 SeaAmino 例子','Load the SeaAmino example','Muatkan contoh SeaAmino')+'</button> '+
+  s+='<h2>'+T('怎么读混配产品的标签','Reading a seaweed blend label','Membaca label campuran rumpai laut')+'</h2>';
+  s+='<p>'+T('很多产品不是纯海藻精，而是海藻精加氨基酸、多肽或微量元素。看标签时注意：','Many products are not plain seaweed extract but seaweed with added amino acids, peptides or trace elements. On the label, look for:','Banyak produk bukan ekstrak rumpai laut tulen tetapi rumpai laut dengan asid amino, peptida atau unsur surih tambahan. Pada label, lihat:')+'</p><ul class="clean">';
+  BLEND.forEach(function(b){ s+='<li><b>'+L(b.name)+'</b>'+colon()+L(b.t)+(b.src.length?srcBox(b.src):'')+'</li>'; });
+  s+='</ul>';
+  s+='<div class="card settings"><p>'+T('想算一算？照瓶上的“克/升”数字填，没有的空着。','Want to work it out? Type the g/L numbers from your bottle and leave the rest blank.','Mahu kira? Masukkan nombor g/L dari botol anda dan biarkan yang lain kosong.')+'</p>'+
     '<button type="button" class="chip small" id="labelClr">'+T('清空','Clear','Kosongkan')+'</button>'+
     '<table class="lab"><tbody>';
   LABEL.forEach(function(l){ s+='<tr><td><b>'+L(l.name)+'</b><br><span class="small">'+L(l.t)+'</span></td><td style="white-space:nowrap"><input type="text" inputmode="decimal" data-lab="'+l.k+'" aria-label="'+esc(L(l.name))+'" value="'+(isFinite(num(v[l.k]))?esc(v[l.k]):'')+'"> g/L</td></tr>'; });
@@ -841,7 +880,6 @@ function renderLearn(){
   $('#tab-learn').innerHTML=s;
   var ins=document.querySelectorAll('#tab-learn input[data-lab]');
   for (var j=0;j<ins.length;j++) ins[j].oninput=function(){ var vv=labelVals(); vv[this.getAttribute('data-lab')]=this.value; store.set('label',JSON.stringify(vv)); renderLabelOut(); };
-  $('#labelEx').onclick=function(){ var vv={}; LABEL.forEach(function(l){ vv[l.k]=String(l.ex); }); store.set('label',JSON.stringify(vv)); renderLearnKeepScroll(); };
   $('#labelClr').onclick=function(){ store.set('label','{}'); renderLearnKeepScroll(); };
   $('#shareWa').onclick=function(){ window.open('https://wa.me/?text='+encodeURIComponent($('#shareTxt').value),'_blank'); };
   renderLabelOut();
@@ -887,8 +925,6 @@ function applyFs(){ var f=num(store.get('fs')); if(!(f>=0&&f<=2)) f=0; document.
 function onChip(e){
   var b=e.target.closest ? e.target.closest('.chip[data-g]') : null; if(!b) return;
   var g=b.getAttribute('data-g'), v=b.getAttribute('data-v');
-  if (g==='crop'){ S.crop=v; store.set('crop',v); renderHome(); return; }
-  if (g==='dstage'){ S.dstage=v; store.set('dstage',v); renderHome(); var vc=document.querySelector('#tab-home .verdict'); if (vc && vc.scrollIntoView) vc.scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
   if (g==='method'){ if (C.method!==v){ C.method=v; C.tank=''; C.dose=''; if (v!=='foliar') C.sprayer=''; } }
   else if (g==='sprayer'){ if (C.sprayer!==v){ C.sprayer=v; C.tank=''; } }
   else if (g==='prod'){ if (C.prod!==v){ C.prod=v; C.dose=''; } }

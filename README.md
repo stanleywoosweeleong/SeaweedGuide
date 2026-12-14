@@ -1,6 +1,6 @@
 # 海藻精通 · Seaweed Extract Guide · Panduan Ekstrak Rumpai Laut
 
-An offline guide for farmers on seaweed extract: which growth stage to use it in (durian first, plus oil palm, other fruit trees, vegetables and paddy), when to pause or skip it, how much to put in each tank (过山泵, knapsack or drone), what not to mix it with, how to read a label (SeaAmino example), and where seaweed comes from and how extracts are made. 中文 (default) / English / Malay. Every claim links to its source.
+An offline guide for farmers on seaweed extract: which growth stage to use it in (durian first, plus oil palm, other fruit trees, vegetables and paddy), when to pause or skip it, how much to put in each tank (过山泵, knapsack or drone), what not to mix it with, how to read the label of a seaweed blend (seaweed with added amino acids or trace elements), and where seaweed comes from and how extracts are made. 中文 (default) / English / Malay. Every claim links to its source.
 
 Live: https://stanleywoosweeleong.github.io/SeaweedGuide/
 
