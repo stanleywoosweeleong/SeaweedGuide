@@ -56,7 +56,37 @@ function refresh(url){
 }
 
 var OTHERS = SHELL.filter(function(u){ return u !== INDEX; });
-function refreshOthers(){ return Promise.all(OTHERS.map(refresh)); }
+/* refresh every other shell file; resolves true only if none failed */
+function refreshOthers(){
+  return Promise.all(OTHERS.map(refresh)).then(function(st){ return st.indexOf("fail") < 0; });
+}
+
+/* When the other files were last all re-checked, kept as a tiny entry in our
+   own cache (a service worker has no localStorage). Icons, the manifest and
+   og.png can change without index.html changing, so they are re-checked about
+   once a day as well. */
+var DAY = 24 * 60 * 60 * 1000;
+var STAMP = new URL("./__last-full-check", self.registration.scope).href;
+function lastFull(){
+  return caches.open(CACHE).then(function(c){ return c.match(STAMP); })
+    .then(function(r){ return r ? r.text().then(Number) : 0; }).catch(function(){ return 0; });
+}
+function markFull(ok){
+  if (!ok) return;
+  return caches.open(CACHE).then(function(c){ return c.put(STAMP, new Response(String(Date.now()))); });
+}
+
+/* Small page shown when another page of this folder is opened offline and
+   was never saved, instead of silently showing the app in its place. */
+function offlinePage(){
+  var html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Offline</title></head><body style="font:20px/1.5 system-ui,sans-serif;background:#FBF8F1;color:#161616;padding:1.5rem;max-width:32rem;margin:auto">' +
+    '<p><b>这个页面没有存在手机里，要上网才能打开。</b></p>' +
+    '<p><b>This page isn’t saved on this phone. Connect to the internet to open it.</b></p>' +
+    '<p><b>Halaman ini tidak disimpan dalam telefon ini. Sambung ke internet untuk membukanya.</b></p>' +
+    '<p><a href="./" style="color:#14696E">海藻精指南 · Seaweed Guide · Panduan Rumpai Laut</a></p></body></html>';
+  return new Response(html, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
 /* only files not yet in the cache (e.g. after an install that lost one) */
 function fillMissing(){
   return caches.open(CACHE).then(function(c){
@@ -72,7 +102,7 @@ self.addEventListener("install", function(e){
   e.waitUntil(
     refresh(INDEX).then(function(st){
       if (st === "fail") return fromCache(INDEX).then(function(hit){ if (!hit) throw new Error("index.html not cached"); });
-    }).then(refreshOthers).then(function(){ return self.skipWaiting(); })
+    }).then(refreshOthers).then(markFull).then(function(){ return self.skipWaiting(); })
   );
 });
 
@@ -106,8 +136,19 @@ self.addEventListener("fetch", function(e){
   /* the app itself: the root of this folder and index.html */
   var appPage = (req.url.split(/[?#]/)[0] === SCOPE || req.url.split(/[?#]/)[0] === SCOPE + "index.html");
   if (req.mode === "navigate" && !appPage){
-    /* any other page in this folder (e.g. the dated copy): network, then its own saved copy */
-    e.respondWith(fetch(req).catch(function(){ return fromCache(req).then(function(hit){ return hit || fromCache(INDEX); }); }));
+    /* any other page in this folder (e.g. the dated copy): network (saving a
+       good copy), then its own saved copy, then a short offline message */
+    e.respondWith(
+      fetch(req).then(function(res){
+        if (res && res.ok && res.type === "basic"){
+          var copy = res.clone();
+          caches.open(CACHE).then(function(c){ c.put(req.url.split(/[?#]/)[0], copy); });
+        }
+        return res;
+      }).catch(function(){
+        return fromCache(req.url.split(/[?#]/)[0]).then(function(hit){ return hit || offlinePage(); });
+      })
+    );
     return;
   }
   if (req.mode === "navigate"){
@@ -142,17 +183,29 @@ self.addEventListener("fetch", function(e){
 
 /* "check" from a page: fetch only index.html. If it changed, refresh the
    other shell files too (a new deploy) and tell every open window so each can
-   offer a reload; otherwise just fill in any file missing from the cache. */
-self.addEventListener("message", function(e){
-  if (e.data !== "check") return;
-  e.waitUntil(
-    refresh(INDEX).then(function(st){
-      if (st !== "changed") return fillMissing();
-      return refreshOthers().then(function(){
+   offer a reload. Otherwise re-check the other files if that hasn't been done
+   for a day, or else just fill in any file missing from the cache.
+   Several open windows can ask at once; they all share one run. */
+var running = null;
+function check(){
+  return refresh(INDEX).then(function(st){
+    if (st === "changed"){
+      return refreshOthers().then(markFull).then(function(){
         return self.clients.matchAll({ type: "window" }).then(function(list){
           list.forEach(function(c){ c.postMessage("updated"); });
         });
       });
-    })
-  );
+    }
+    return lastFull().then(function(t){
+      if (Date.now() - t > DAY) return refreshOthers().then(markFull);
+      return fillMissing();
+    });
+  });
+}
+self.addEventListener("message", function(e){
+  if (e.data !== "check") return;
+  if (!running){
+    running = check().then(function(){ running = null; }, function(){ running = null; });
+  }
+  e.waitUntil(running);
 });
