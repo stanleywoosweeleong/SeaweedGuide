@@ -77,8 +77,8 @@ ul.clean{padding-left:1.2rem;margin:.3rem 0}ul.clean li{margin:.25rem 0}
 ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:.4rem 0}
 ol.steps>li{counter-increment:s;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.6rem;align-items:start;margin:.55rem 0}
 ol.steps>li::before{content:counter(s);width:2rem;height:2rem;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.mix{display:grid;grid-template-columns:48px minmax(0,1fr);gap:.6rem;align-items:start;padding:.65rem;border-radius:8px;margin:.45rem 0;border:2px solid}
-.mix svg{width:48px;height:48px}
+.mix{display:grid;grid-template-columns:58px minmax(0,1fr);gap:.6rem;align-items:start;padding:.65rem;border-radius:8px;margin:.45rem 0;border:2px solid}
+.mix svg{width:58px;height:58px}
 .m-red{border-color:var(--stop);background:var(--stopbg)}.m-amber{border-color:var(--warn);background:var(--warnbg)}.m-green{border-color:var(--go);background:var(--gobg)}
 .fig{display:block;width:100%;height:auto;margin:.4rem 0}
 .wheel{max-width:26rem;margin:.4rem auto}.wsl{cursor:pointer;outline:none}.wsl:focus-visible path{stroke:#14696E;stroke-width:5}
@@ -120,6 +120,7 @@ nav button[aria-current="page"]{color:var(--sea2);background:#E3F0EF}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem}
 .pcard{border:2px solid var(--line);border-radius:10px;background:#fff;padding:.7rem;text-align:center}
 .pcard svg{width:64px;height:76px;display:block;margin:0 auto .3rem}.pcard p{margin:.3rem 0 0}
+.act{font-weight:800;font-size:1.12rem;line-height:1.4;margin:.2rem 0 .5rem;padding:.45rem .6rem;background:#fff;border-radius:6px}
 .btn.ghost{background:#fff;color:var(--sea);border:2px solid var(--sea)}
 .note{border-left:6px solid var(--warn);background:var(--warnbg);padding:.6rem .8rem;border-radius:6px;margin:.6rem 0}
 .foot{margin-top:1.5rem;font-size:.95rem}
@@ -316,6 +317,19 @@ function heroFig(){
   return svgw('0 0 320 92', s, 'fig');
 }
 
+/* mixing-list pictures */
+function chemJug(fill, label, labCol, extra){
+  return svgw('0 0 64 64','<rect x="24" y="4" width="14" height="7" rx="2" fill="#3B3B3B"/><path d="M18 12h26l6 10v34a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V22z" fill="'+fill+'" stroke="#2E2E2E" stroke-width="3"/><rect x="16" y="28" width="30" height="20" rx="3" fill="#fff"/><text x="31" y="44" font-size="16" font-weight="900" text-anchor="middle" fill="'+labCol+'" font-family="system-ui,sans-serif">'+label+'</text>'+(extra||''));
+}
+IC.mxCa = chemJug('#E8EEF2','Ca','#14696E','<g fill="#7A5320"><circle cx="52" cy="52" r="7"/><circle cx="58" cy="42" r="4.5"/><circle cx="46" cy="60" r="3.5"/></g>');
+IC.mxAcid = chemJug('#FFE7A3','pH','#A3201B','<path d="M48 44l6 8 6-8" fill="none" stroke="#A3201B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 30v22" stroke="#A3201B" stroke-width="4" stroke-linecap="round"/>');
+IC.mxCu = chemJug('#4FA3C7','Cu','#B5541C');
+IC.mxEC = chemJug('#F3D98A','EC','#6B4A22','<g fill="#E0A800" stroke="#8A5A00" stroke-width="1.5"><circle cx="24" cy="54" r="3"/><circle cx="36" cy="55" r="2.5"/></g>');
+IC.mxCaN = svgw('0 0 64 64','<path d="M20 10h24l-4 8c8 4 12 14 12 24 0 10-8 16-20 16S12 52 12 42c0-10 4-20 12-24z" fill="#F2F2F2" stroke="#6B6B6B" stroke-width="3"/><path d="M22 18h20" stroke="#6B6B6B" stroke-width="3"/><text x="32" y="44" font-size="15" font-weight="900" text-anchor="middle" fill="#14696E" font-family="system-ui,sans-serif">Ca N</text>');
+IC.mxWell = svgw('0 0 64 64','<path d="M10 24h30v8H10z" fill="#9E9E9E"/><path d="M40 22h8a6 6 0 0 1 6 6v6h-8v-4h-6z" fill="#9E9E9E"/><rect x="18" y="16" width="8" height="8" fill="#6B6B6B"/><path d="M14 14h20" stroke="#6B6B6B" stroke-width="4" stroke-linecap="round"/><path d="M50 38s-6 8-6 12a6 6 0 0 0 12 0c0-4-6-12-6-12z" fill="#1E88E5"/><g fill="#fff" stroke="#9E9E9E" stroke-width="1.5"><circle cx="20" cy="52" r="4"/><circle cx="30" cy="56" r="3"/><circle cx="26" cy="46" r="2.5"/></g>');
+IC.mxOk = svgw('0 0 64 64','<rect x="14" y="4" width="14" height="6" rx="2" fill="#3B3B3B"/><path d="M10 12h22l4 8v36a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V20z" fill="#DDEFD9" stroke="#2E2E2E" stroke-width="3"/><circle cx="46" cy="44" r="15" fill="#1B6E2A"/><path d="M39 44l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>');
+IC.mxSpread = svgw('0 0 64 64','<path d="M6 46C20 20 44 14 60 18 52 36 32 52 6 46z" fill="#3C8A3A"/><path d="M8 45C26 36 42 28 58 19" stroke="#2A6A28" stroke-width="2" fill="none"/><path d="M20 22s-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9z" fill="#1E88E5"/><ellipse cx="38" cy="34" rx="12" ry="3.5" fill="#64B5F6" opacity=".9" transform="rotate(-18 38 34)"/><path d="M20 38l-6 2M56 26l5-2" stroke="#64B5F6" stroke-width="3" stroke-linecap="round"/>');
+
 /* ---------- Content (every claim tied to a numbered source in REFS) ---------- */
 function X(z,e,m){ return {zh:z,en:e,ms:m}; }
 
@@ -359,6 +373,8 @@ var U = {
   updated: X('本版本日期','This copy dated','Tarikh versi ini'),
   v: { go:X('可以用','Use','Guna'), reduce:X('减量 · 只用纯海藻','Reduce · plain seaweed only','Kurangkan · rumpai laut sahaja'), pause:X('暂停','Pause','Henti dulu'), skip:X('不用','Skip','Tak perlu') },
   doL: X('怎么做','What to do','Apa perlu buat'),
+  share: X('分享这个时期','Share this stage','Kongsi peringkat ini'),
+  thisWeek: X('这时要做','Do now','Buat sekarang'),
   whyL: X('为什么','Why','Kenapa')
 };
 
@@ -373,54 +389,63 @@ var CROPS = [
 /* Durian stages: v = go | reduce | pause | skip */
 var DSTAGE = [
  {id:'recover', icon:'recover', v:'go',
+  act:X('每10–14天叶面喷一次，可加淋根。','Spray the leaves every 10–14 days; a root drench can be added.','Sembur daun setiap 10–14 hari; boleh tambah siram akar.'),
   name:X('收果后恢复','After harvest: recovery','Pemulihan selepas tuai'),
   when:X('收完果、修枝后，树要恢复叶片和根。','Fruit is picked and pruning is done; the tree rebuilds leaves and roots.','Buah sudah dituai dan cantasan selesai; pokok membina semula daun dan akar.'),
   doo:X('叶面喷施，每10–14天一次；可加淋根。含氮的氨基酸海藻混配产品此时最合适，除非下一次干旱期已经很近（见下面“一年两季的果园”）。','Foliar spray every 10–14 days; a root drench can be added. Amino-seaweed blends that carry nitrogen fit best now, unless the next dry spell is near (see “Orchards with two seasons a year” below).','Sembur daun setiap 10–14 hari; boleh tambah siram akar. Campuran amino-rumpai laut yang ada nitrogen paling sesuai sekarang, kecuali musim kering seterusnya sudah dekat (lihat “Kebun dua musim setahun” di bawah).'),
   why:X('产品标签把“收果后”列为施用时机；综述指出每10–14天施用效果最好；收果后树需要均衡养分恢复树冠。','Labels list post-harvest as a use time; a review found 10–14 day intervals work best; after harvest the tree needs balanced nutrition to rebuild its canopy.','Label menyenaraikan selepas tuai sebagai masa guna; kajian ulasan mendapati selang 10–14 hari paling baik; selepas tuai pokok perlu nutrien seimbang untuk membina semula kanopi.'),
   src:[12,1,11]},
  {id:'flush', icon:'flush', v:'go',
+  act:X('每10–14天叶面喷一次，用标签低量。','Spray every 10–14 days at the label’s low rate.','Sembur setiap 10–14 hari pada kadar rendah label.'),
   name:X('抽新梢','New leaf flush','Pucuk baharu'),
   when:X('新叶淡绿、柔软。','New leaves are pale green and soft.','Daun baharu hijau muda dan lembut.'),
   doo:X('继续每10–14天叶面喷施一次，用标签低量。','Keep spraying every 10–14 days at the label’s low rate.','Teruskan sembur setiap 10–14 hari pada kadar rendah label.'),
   why:X('多数研究显示海藻精能提高叶绿素和生长；其中的甜菜碱能减缓叶绿素分解。','Most studies show seaweed extract raises chlorophyll and growth; its betaines slow chlorophyll breakdown.','Kebanyakan kajian menunjukkan ekstrak rumpai laut meningkatkan klorofil dan pertumbuhan; betainnya melambatkan pemecahan klorofil.'),
   src:[1]},
  {id:'mature', icon:'mature', v:'reduce',
+  act:X('只用纯海藻精、低量；停用含氮的混配品。','Plain seaweed only, low rate; stop nitrogen-carrying blends.','Rumpai laut tulen sahaja, kadar rendah; hentikan campuran yang ada nitrogen.'),
   name:X('叶片老熟（催花前约1个月）','Leaves hardening (about 1 month before flowering)','Daun matang (kira-kira 1 bulan sebelum berbunga)'),
   when:X('最后一批新叶转深绿变硬，准备迎接旱季。','The last flush turns dark green and firm, ready for the dry spell.','Pucuk terakhir menjadi hijau tua dan keras, sedia untuk musim kering.'),
   doo:X('只用纯海藻精、低量；停用含氮的氨基酸海藻产品和尿素类叶面肥。','Use plain seaweed only, at the low rate. Stop nitrogen-carrying amino-seaweed blends and urea foliar feeds.','Guna rumpai laut tulen sahaja, kadar rendah. Hentikan campuran amino-rumpai laut yang ada nitrogen dan baja daun urea.'),
   why:X('开花前要把养分转向磷钾、降低氮，以免新梢和花争养分。','Before flowering, nutrition should shift to P and K with less N, so new shoots don’t compete with flowers.','Sebelum berbunga, nutrien patut beralih kepada P dan K dengan kurang N, supaya pucuk baharu tidak bersaing dengan bunga.'),
   src:[11]},
  {id:'induce', icon:'induce', v:'pause',
+  act:X('暂停所有喷施和淋根，看见花蕾再开始。','Stop all sprays and drenches until you see flower buds.','Hentikan semua semburan dan siraman sehingga putik bunga kelihatan.'),
   name:X('干旱催花期','Dry spell: flower induction','Musim kering: aruhan bunga'),
   when:X('连续少雨约两周，树在“憋花”。','About two weeks of little rain; the tree is setting up flower buds.','Kira-kira dua minggu kurang hujan; pokok sedang membentuk putik bunga.'),
   doo:X('暂停所有海藻精喷施和淋根，直到看见花蕾。也不要为了“催花”刻意盖膜制造极端干旱。','Pause all seaweed sprays and drenches until you see flower buds. Don’t force extreme drought with plastic covers either.','Hentikan semua semburan dan siraman rumpai laut sehingga putik bunga kelihatan. Jangan juga paksa kemarau melampau dengan tutupan plastik.'),
   why:X('柔佛的研究发现：15天平均日雨量低于1毫米就诱导榴莲花芽，约50天后盛花。淋根等于加水，会打断干旱；氮和促生长成分可能引出新梢与花争夺。泰国研究则发现盖膜造成的强烈干旱反而抑制开花。目前没有研究专门测试催花期喷海藻精，这是谨慎做法。','A Johor study found that when the 15-day average rain fell below 1 mm a day, durian flower buds were induced, with peak flowering about 50 days later. A drench adds water and breaks the dry spell; nitrogen and growth-promoting compounds may push new shoots that compete with flowers. A Thai study found that strong drought under plastic mulch blocked flowering. No study has tested seaweed on durian at induction, so this is a cautious rule.','Kajian di Johor mendapati apabila purata hujan 15 hari jatuh bawah 1 mm sehari, putik bunga durian teraruh, dengan bunga paling banyak kira-kira 50 hari kemudian. Siraman menambah air dan memutuskan musim kering; nitrogen dan bahan perangsang tumbesaran boleh menolak pucuk baharu yang bersaing dengan bunga. Kajian di Thailand mendapati kemarau kuat di bawah sungkupan plastik menyekat pembungaan. Belum ada kajian menguji rumpai laut pada durian semasa aruhan, jadi ini langkah berhati-hati.'),
   src:[9,11,1,10]},
  {id:'buds', icon:'buds', v:'reduce',
+  act:X('可以喷一次低量纯海藻精；钙硼分开喷。','One low-rate plain seaweed spray; spray calcium–boron separately.','Satu semburan rumpai laut tulen kadar rendah; sembur kalsium–boron berasingan.'),
   name:X('花蕾出现','Flower buds visible','Putik bunga kelihatan'),
   when:X('枝条上冒出成簇小圆花蕾。','Clusters of small round buds appear on the branches.','Gugusan putik bulat kecil muncul pada dahan.'),
   doo:X('可恢复一次低量纯海藻精叶面喷施（花前）。若同时喷钙硼，分开喷，或先做瓶测。','You can restart with one low-rate plain seaweed foliar spray (pre-bloom). If you also spray calcium–boron, spray it separately or jar-test first.','Boleh mula semula dengan satu semburan daun rumpai laut tulen kadar rendah (sebelum kembang). Jika anda juga sembur kalsium–boron, sembur berasingan atau buat ujian balang dahulu.'),
   why:X('果树标签把“开花前”列为施用时机；高浓度液体钙会让海藻胶凝结成团。','Fruit-tree labels list pre-bloom as a use time; concentrated liquid calcium makes seaweed alginate set into a gel.','Label pokok buah menyenaraikan sebelum kembang sebagai masa guna; kalsium cecair pekat menyebabkan alginat rumpai laut menjadi gel.'),
   src:[12,13]},
  {id:'bloom', icon:'bloom', v:'skip',
+  act:X('花开时不喷，谢花后再喷。','Don’t spray while flowers are open; spray again after petal fall.','Jangan sembur semasa bunga kembang; sembur semula selepas kelopak gugur.'),
   name:X('盛花期','Full bloom','Bunga kembang penuh'),
   when:X('花朵正在开放。','Flowers are open.','Bunga sedang kembang.'),
   doo:X('花开期间不喷，谢花后再喷。','Don’t spray while flowers are open; spray again after the petals fall.','Jangan sembur semasa bunga kembang; sembur semula selepas kelopak gugur.'),
   why:X('果树标签列的时机是“花前”和“谢花后”，没有列盛花期。','Fruit-tree labels list pre-bloom and petal fall, not full bloom.','Label pokok buah menyenaraikan sebelum kembang dan selepas kelopak gugur, bukan semasa kembang penuh.'),
   src:[12]},
  {id:'set', icon:'set', v:'go',
+  act:X('每2–4周叶面喷一次，低至中量。','Spray every 2–4 weeks at a low to middle rate.','Sembur setiap 2–4 minggu pada kadar rendah hingga sederhana.'),
   name:X('坐果、幼果期','Fruit set & young fruit','Putik buah & buah muda'),
   when:X('谢花后，小果长出来。','Petals have fallen and small fruits form.','Kelopak gugur dan buah kecil terbentuk.'),
   doo:X('每2–4周叶面喷施一次，低至中量。','Foliar spray every 2–4 weeks at a low to middle rate.','Sembur daun setiap 2–4 minggu pada kadar rendah hingga sederhana.'),
   why:X('标签把“坐果”列为施用时机，之后每2–4周重复。印度荔枝试验中，0.1%和0.5%海藻精减少落果，每株产量约36.5公斤，对照29.7公斤（约多23%）。','Labels list fruit set, then repeats every 2–4 weeks. In an Indian litchi trial, 0.1% and 0.5% seaweed extract cut fruit drop and gave about 36.5 kg per tree versus 29.7 kg untreated (about 23% more).','Label menyenaraikan putik buah, kemudian ulang setiap 2–4 minggu. Dalam ujian laici di India, ekstrak rumpai laut 0.1% dan 0.5% mengurangkan buah gugur dan memberi kira-kira 36.5 kg sepokok berbanding 29.7 kg tanpa rawatan (kira-kira 23% lebih).'),
   src:[12,19]},
  {id:'grow', icon:'grow', v:'go',
+  act:X('每2–4周喷一次，以纯海藻精为主。','Spray every 2–4 weeks, mainly plain seaweed.','Sembur setiap 2–4 minggu, kebanyakannya rumpai laut tulen.'),
   name:X('果实膨大期','Fruit growing','Buah membesar'),
   when:X('果实一天天长大。','Fruits are getting bigger week by week.','Buah semakin besar setiap minggu.'),
   doo:X('每2–4周一次，以纯海藻精为主；含氮的氨基酸产品不要加量。','Every 2–4 weeks, mainly plain seaweed; don’t raise nitrogen-carrying amino products.','Setiap 2–4 minggu, kebanyakannya rumpai laut tulen; jangan tambah produk amino yang ada nitrogen.'),
   why:X('果实期的重点是高钾，以减少落果。','At this stage the focus is high potassium to reduce fruit drop.','Pada peringkat ini fokusnya kalium tinggi untuk mengurangkan buah gugur.'),
   src:[11,12]},
  {id:'preharv', icon:'preharv', v:'skip',
+  act:X('不用喷，收果后再开始。','No need to spray; start again after harvest.','Tak perlu sembur; mula semula selepas tuai.'),
   name:X('收果前一个月','Last month before harvest','Sebulan sebelum tuai'),
   when:X('果实接近成熟。','Fruits are close to ripe.','Buah hampir masak.'),
   doo:X('不必再喷，把钱省下来。收果后再开始。','No need to spray; save the money and start again after harvest.','Tak perlu sembur; jimatkan wang dan mula semula selepas tuai.'),
@@ -486,21 +511,21 @@ var RULES = [
 
 /* Mixing table: c = red | amber | green */
 var MIX = [
- {c:'red', icon:'gel', name:X('浓缩液体钙（如氯化钙液、高浓度钙肥）','Concentrated liquid calcium (calcium chloride liquids, strong calcium feeds)','Kalsium cecair pekat (cecair kalsium klorida, baja kalsium kuat)'),
+ {c:'red', icon:'mxCa', name:X('浓缩液体钙（如氯化钙液、高浓度钙肥）','Concentrated liquid calcium (calcium chloride liquids, strong calcium feeds)','Kalsium cecair pekat (cecair kalsium klorida, baja kalsium kuat)'),
   t:X('海藻胶（褐藻酸）遇钙会凝结成胶团，堵喷头。分开喷。','Seaweed alginate meets calcium and sets into gel lumps that block nozzles. Spray separately.','Alginat rumpai laut bertemu kalsium dan menjadi ketulan gel yang menyumbat muncung. Sembur berasingan.'), src:[13]},
- {c:'red', icon:'acid', name:X('磷酸、强酸性产品','Phosphoric acid and strongly acidic products','Asid fosforik dan produk berasid kuat'),
+ {c:'red', icon:'mxAcid', name:X('磷酸、强酸性产品','Phosphoric acid and strongly acidic products','Asid fosforik dan produk berasid kuat'),
   t:X('海藻精偏碱性，遇强酸海藻胶会析出沉淀；pH低于6时会起泡。','Seaweed extract is alkaline; strong acid makes the alginate drop out, and below pH 6 it foams.','Ekstrak rumpai laut beralkali; asid kuat menyebabkan alginat termendak, dan bawah pH 6 ia berbuih.'), src:[13]},
- {c:'red', icon:'copper', name:X('铜制剂杀菌剂；高浓度锌、锰、铁等金属盐','Copper fungicides; strong zinc, manganese, iron and other metal salts','Racun kulat tembaga; garam logam kuat seperti zink, mangan, besi'),
+ {c:'red', icon:'mxCu', name:X('铜制剂杀菌剂；高浓度锌、锰、铁等金属盐','Copper fungicides; strong zinc, manganese, iron and other metal salts','Racun kulat tembaga; garam logam kuat seperti zink, mangan, besi'),
   t:X('铜、锰、锌离子会和海藻胶交联成“蛋盒”结构；微量元素超过标签浓度会沉淀。默认分开喷，除非瓶测完全没问题。如果你的海藻产品是已加了锰或锌的混配产品，同桶不要再加。','Copper, manganese and zinc ions cross-link alginate into an “egg-box” gel, and trace elements above label rates can precipitate. Default: spray separately unless a jar test is fully clear. If your seaweed product is a blend that already contains Mn or Zn, don’t add more in the same tank.','Ion tembaga, mangan dan zink memaut silang alginat menjadi gel “kotak telur”, dan unsur surih melebihi kadar label boleh termendak. Lalai: sembur berasingan kecuali ujian balang jelas. Jika produk rumpai laut anda campuran yang sudah ada Mn atau Zn, jangan tambah lagi dalam tangki sama.'), src:[16,13]},
- {c:'amber', icon:'gel', name:X('硝酸钙','Calcium nitrate','Kalsium nitrat'),
+ {c:'amber', icon:'mxCaN', name:X('硝酸钙','Calcium nitrate','Kalsium nitrat'),
   t:X('只有在水量大、先把海藻精完全搅匀再加钙、混好马上喷、一直搅拌时才行。','Only with plenty of water, seaweed fully mixed in before the calcium, sprayed right away, with constant stirring.','Hanya dengan air yang banyak, rumpai laut dicampur sepenuhnya sebelum kalsium, disembur segera, dengan kacauan berterusan.'), src:[13,12]},
- {c:'amber', icon:'emulsion', name:X('乳油（EC）农药','EC (emulsifiable concentrate) pesticides','Racun perosak EC (pekatan teremulsi)'),
+ {c:'amber', icon:'mxEC', name:X('乳油（EC）农药','EC (emulsifiable concentrate) pesticides','Racun perosak EC (pekatan teremulsi)'),
   t:X('高浓度海藻精可能破坏乳化，药剂分层；喷在果实上要特别小心。先瓶测。','Strong seaweed can break the emulsion so the pesticide separates; take extra care when spraying fruit. Jar-test first.','Rumpai laut pekat boleh memecahkan emulsi sehingga racun terpisah; lebih berhati-hati bila menyembur buah. Buat ujian balang dahulu.'), src:[13]},
- {c:'amber', icon:'water', name:X('需要酸性水的农药；井水、硬水','Pesticides that need acidic water; well water or hard water','Racun yang perlukan air berasid; air perigi atau air liat'),
+ {c:'amber', icon:'mxWell', name:X('需要酸性水的农药；井水、硬水','Pesticides that need acidic water; well water or hard water','Racun yang perlukan air berasid; air perigi atau air liat'),
   t:X('海藻精会把桶里的 pH 推高。硬水也可能造成不相容。看农药标签的 pH 要求并瓶测。','Seaweed pushes tank pH up, and hard water can cause incompatibility. Check the pesticide label’s pH needs and jar-test.','Rumpai laut menaikkan pH tangki, dan air liat boleh menyebabkan ketidakserasian. Semak keperluan pH pada label racun dan buat ujian balang.'), src:[13,15]},
- {c:'green', icon:'ok', name:X('大多数杀虫剂、杀菌剂和肥料','Most insecticides, fungicides and fertilisers','Kebanyakan racun serangga, racun kulat dan baja'),
+ {c:'green', icon:'mxOk', name:X('大多数杀虫剂、杀菌剂和肥料','Most insecticides, fungicides and fertilisers','Kebanyakan racun serangga, racun kulat dan baja'),
   t:X('标签说和大多数产品相容，但不确定时一定先瓶测。混好当天喷完，不要隔夜。','Labels say it mixes with most products, but jar-test whenever unsure. Spray the same day; don’t keep a mixed tank overnight.','Label menyatakan ia serasi dengan kebanyakan produk, tetapi buat ujian balang bila tidak pasti. Sembur pada hari yang sama; jangan simpan tangki bercampur semalaman.'), src:[12,13]},
- {c:'green', icon:'ok', name:X('非离子展着剂','Non-ionic spreader (surfactant)','Bahan perata bukan ionik'),
+ {c:'green', icon:'mxSpread', name:X('非离子展着剂','Non-ionic spreader (surfactant)','Bahan perata bukan ionik'),
   t:X('最后才加，减少起泡；按标签用量。','Add it last to reduce foaming, at the label rate.','Masukkan paling akhir untuk kurangkan buih, ikut kadar label.'), src:[13,12]}
 ];
 
@@ -664,9 +689,9 @@ function srcBox(arr){
   for (var i=0;i<arr.length;i++){ var r=REFS[arr[i]]; s+='<li value="'+arr[i]+'">'+esc(r[0])+' <a href="'+r[1]+'" target="_blank" rel="noopener">'+T('打开','Open','Buka')+'</a></li>'; }
   return s+'</ol></details>';
 }
-function verdictCard(v, title, when, doo, why, src){
+function verdictCard(v, title, when, doo, why, src, act){
   return '<div class="verdict v-'+v+'">'+IC[v]+'<div><span class="vtag t-'+v+'">'+L(U.v[v])+'</span>'+
-    '<h3 style="margin:.15rem 0 .3rem">'+title+'</h3>'+(when?'<p>'+when+'</p>':'')+
+    '<h3 style="margin:.15rem 0 .3rem">'+title+'</h3>'+(act?'<p class="act">'+act+'</p>':'')+(when?'<p>'+when+'</p>':'')+
     '<p><b>'+L(U.doL)+colon()+'</b>'+doo+'</p>'+
     (why?'<p><b>'+L(U.whyL)+colon()+'</b>'+why+'</p>':'')+srcBox(src)+'</div></div>';
 }
@@ -736,10 +761,94 @@ function renderHome(){
 /* ---------- STAGES ---------- */
 function stageCard(i){
   var d=DSTAGE[i], p=(i+8)%9, n=(i+1)%9;
-  return '<div id="stageBody">'+verdictCard(d.v, (i+1)+'. '+L(d.name), L(d.when), L(d.doo), L(d.why), d.src)+'</div>'+
+  return '<div id="stageBody">'+verdictCard(d.v, (i+1)+'. '+L(d.name), L(d.when), L(d.doo), L(d.why), d.src, L(d.act))+
+    '<p><button type="button" class="btn wa" data-share="'+i+'">'+L(U.share)+'</button></p></div>'+
     '<div class="stnav"><button type="button" class="btn ghost" data-stgo="'+p+'">‹ '+T('时期 ','Stage ','Peringkat ')+(p+1)+'</button>'+
     '<span class="stpos">'+(i+1)+' / 9</span>'+
     '<button type="button" class="btn ghost" data-stgo="'+n+'">'+T('时期 ','Stage ','Peringkat ')+(n+1)+' ›</button></div>';
+}
+/* share one stage as a picture (falls back to text + link) */
+function wrapLines(ctx, text, maxW){
+  var toks = LANG==='zh' ? text.split('') : text.split(/(\s+)/), lines=[], cur='';
+  for (var i=0;i<toks.length;i++){
+    var t=cur+toks[i];
+    if (ctx.measureText(t).width>maxW && cur.trim()){ lines.push(cur.trim()); cur=toks[i].trim()?toks[i]:''; }
+    else cur=t;
+  }
+  if (cur.trim()) lines.push(cur.trim());
+  return lines;
+}
+function svgImg(svg){
+  return new Promise(function(res){
+    var im=new Image(); im.onload=function(){ res(im); }; im.onerror=function(){ res(null); };
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg width="200" height="200" '));
+  });
+}
+function stageText(i){
+  var d=DSTAGE[i];
+  return T('海藻精通','Seaweed Extract Guide','Panduan Ekstrak Rumpai Laut')+' · '+T('榴莲','Durian','Durian')+' '+(i+1)+'. '+L(d.name)+'\n'+
+    L(U.v[d.v])+': '+L(d.act)+'\n'+L(U.doL)+colon()+L(d.doo)+'\n'+APPURL;
+}
+function stagePng(i){
+  var d=DSTAGE[i], W=1080, P=64, cols={go:['#1B6E2A','#E3F2E1'],reduce:['#8A5A00','#FFF1CC'],pause:['#A3201B','#FBE1DE'],skip:['#3B3B3B','#ECE8E0']}[d.v];
+  var c, x;
+  function fresh(){ c=document.createElement('canvas'); x=c.getContext && c.getContext('2d'); return !!(x && c.toBlob); }
+  if (!fresh()) return Promise.resolve(null);
+  var F='system-ui,-apple-system,"PingFang SC","Noto Sans",sans-serif';
+  function plan(draw){
+    var y=0;
+    if (draw){ x.fillStyle='#14696E'; x.fillRect(0,0,W,120);
+      x.fillStyle='#fff'; x.font='800 48px '+F; x.fillText(T('海藻精通','Seaweed Extract Guide','Panduan Ekstrak Rumpai Laut'),P,80); }
+    y=170;
+    var boxTop=y;
+    y+=40; /* inside card */
+    var tx=P+40+170, tw=W-tx-P-40;
+    x.font='800 34px '+F; var tag=L(U.v[d.v]); var tagW=x.measureText(tag).width+40;
+    if (draw){ x.fillStyle=cols[0]; x.fillRect(tx,y,tagW,56); x.fillStyle='#fff'; x.fillText(tag,tx+20,y+40); }
+    y+=56+24+50;
+    x.font='800 52px '+F; var tl=wrapLines(x,(i+1)+'. '+L(d.name),tw);
+    tl.forEach(function(l){ if(draw){ x.fillStyle='#161616'; x.fillText(l,tx,y); } y+=66; });
+    y=Math.max(y, boxTop+40+200)+20;
+    x.font='800 46px '+F; var al=wrapLines(x,L(d.act),W-2*P-80);
+    al.forEach(function(l){ if(draw){ x.fillStyle=cols[0]; x.fillText(l,P+40,y+40); } y+=62; });
+    y+=24;
+    x.font='500 38px '+F; var dl=wrapLines(x,L(U.doL)+colon()+L(d.doo),W-2*P-80);
+    dl.forEach(function(l){ if(draw){ x.fillStyle='#161616'; x.fillText(l,P+40,y+36); } y+=54; });
+    y+=40;
+    var boxBot=y;
+    if (draw){ x.lineWidth=8; x.strokeStyle=cols[0]; x.strokeRect(P,boxTop,W-2*P,boxBot-boxTop); }
+    y+=70;
+    x.font='700 34px '+F; if (draw){ x.fillStyle='#14696E'; x.fillText(APPURL.replace('https://',''),P,y); }
+    return {h:y+60, top:boxTop, bot:boxBot};
+  }
+  c.width=W; c.height=2000; var m=plan(false);
+  function paint(im){
+    fresh(); c.width=W; c.height=m.h;
+    x.fillStyle='#FBF8F1'; x.fillRect(0,0,W,m.h);
+    x.fillStyle=cols[1]; x.fillRect(P,m.top,W-2*P,m.bot-m.top);
+    plan(true);
+    if (im) x.drawImage(im, P+40, 170+40, 170, 170);
+  }
+  return svgImg(IC[d.icon]).then(function(im){
+    paint(im);
+    /* some browsers block reading a canvas that holds an SVG picture: then draw it without the icon */
+    if (im){ try { x.getImageData(0,0,1,1); } catch(e){ paint(null); } }
+    return new Promise(function(res){ c.toBlob(function(b){ res(b); }, 'image/png'); });
+  });
+}
+function shareStage(i){
+  var text=stageText(i);
+  var textOnly=function(){
+    if (navigator.share) return navigator.share({text:text}).catch(function(){});
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  };
+  stagePng(i).then(function(b){
+    if (b && window.File && navigator.canShare){
+      var f=new File([b], 'seaweed-durian-stage-'+(i+1)+'.png', {type:'image/png'});
+      if (navigator.canShare({files:[f]})) return navigator.share({files:[f], text:text}).catch(function(e){ if (!e || e.name!=='AbortError') textOnly(); });
+    }
+    return textOnly();
+  }).catch(textOnly);
 }
 function curStage(){ var n=num(store.get('dstage')); return (n>=0&&n<=8)?n:0; }
 function pinStageNav(){ var b=document.querySelector('.stnav'), nv=$('#nav'); if (b&&nv) b.style.bottom=(nv.offsetHeight||0)+'px'; }
@@ -1059,6 +1168,7 @@ function init(){
   window.addEventListener('resize', pinStageNav);
   document.addEventListener('click', onChip);
   document.addEventListener('click', function(e){
+    var sh=e.target.closest ? e.target.closest('[data-share]') : null; if (sh){ shareStage(num(sh.getAttribute('data-share'))); return; }
     var g=e.target.closest ? e.target.closest('[data-st],[data-stgo]') : null; if(!g) return;
     var go=g.getAttribute('data-stgo'); pickStage(num(go!==null?go:g.getAttribute('data-st')));
   });
