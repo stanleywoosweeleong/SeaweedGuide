@@ -267,6 +267,19 @@ function durianWheel(){
   return svgw('0 0 340 340', s, 'fig');
 }
 
+/* seaweed + amino acids = blend bottle */
+function blendFig(){
+  var inner=function(svg){ return svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''); };
+  var s='<g transform="translate(6,8) scale(1.15)">'+inner(IC.brown)+'</g>';
+  s+='<path d="M96 46h22M107 35v22" stroke="#2E2E2E" stroke-width="5" stroke-linecap="round"/>';
+  s+='<g transform="translate(128,8) scale(1.4)">'+inner(IC.molecule)+'</g>';
+  s+='<path d="M212 40h22M212 52h22" stroke="#2E2E2E" stroke-width="5" stroke-linecap="round"/>';
+  /* blend bottle: seaweed-brown liquid with green leaf mark */
+  s+='<rect x="268" y="6" width="26" height="9" rx="2" fill="#3B3B3B"/><path d="M262 18h38l6 12v52a4 4 0 0 1-4 4h-42a4 4 0 0 1-4-4V30z" fill="#FFFDF8" stroke="#2E2E2E" stroke-width="3"/>';
+  s+='<path d="M259 52h46v30a4 4 0 0 1-4 4h-38a4 4 0 0 1-4-4z" fill="#7A5320"/><circle cx="273" cy="66" r="4" fill="#9BD36A"/><circle cx="289" cy="72" r="3.5" fill="#B7E27F"/><circle cx="283" cy="60" r="3" fill="#14696E"/>';
+  return svgw('0 0 320 92', s, 'fig');
+}
+
 /* ---------- Content (every claim tied to a numbered source in REFS) ---------- */
 function X(z,e,m){ return {zh:z,en:e,ms:m}; }
 
@@ -323,7 +336,7 @@ var DSTAGE = [
  {id:'recover', icon:'recover', v:'go',
   name:X('收果后恢复','After harvest: recovery','Pemulihan selepas tuai'),
   when:X('收完果、修枝后，树要恢复叶片和根。','Fruit is picked and pruning is done; the tree rebuilds leaves and roots.','Buah sudah dituai dan cantasan selesai; pokok membina semula daun dan akar.'),
-  doo:X('叶面喷施，每10–14天一次；可加淋根。含氮的氨基酸海藻混配产品此时最合适。','Foliar spray every 10–14 days; a root drench can be added. Amino-seaweed blends that carry nitrogen fit best now.','Sembur daun setiap 10–14 hari; boleh tambah siram akar. Campuran amino-rumpai laut yang ada nitrogen paling sesuai sekarang.'),
+  doo:X('叶面喷施，每10–14天一次；可加淋根。含氮的氨基酸海藻混配产品此时最合适，除非下一次干旱期已经很近（见下面“一年两季的果园”）。','Foliar spray every 10–14 days; a root drench can be added. Amino-seaweed blends that carry nitrogen fit best now, unless the next dry spell is near (see “Orchards with two seasons a year” below).','Sembur daun setiap 10–14 hari; boleh tambah siram akar. Campuran amino-rumpai laut yang ada nitrogen paling sesuai sekarang, kecuali musim kering seterusnya sudah dekat (lihat “Kebun dua musim setahun” di bawah).'),
   why:X('产品标签把“收果后”列为施用时机；综述指出每10–14天施用效果最好；收果后树需要均衡养分恢复树冠。','Labels list post-harvest as a use time; a review found 10–14 day intervals work best; after harvest the tree needs balanced nutrition to rebuild its canopy.','Label menyenaraikan selepas tuai sebagai masa guna; kajian ulasan mendapati selang 10–14 hari paling baik; selepas tuai pokok perlu nutrien seimbang untuk membina semula kanopi.'),
   src:[12,1,11]},
  {id:'flush', icon:'flush', v:'go',
@@ -375,6 +388,17 @@ var DSTAGE = [
   why:X('没有找到榴莲收果前喷海藻精有好处的研究；这时期的叶面建议是钾。','We found no study showing a benefit from seaweed on durian just before harvest; the foliar advice at this stage is potassium.','Kami tidak menemui kajian yang menunjukkan manfaat rumpai laut pada durian sejurus sebelum tuai; nasihat semburan daun pada peringkat ini ialah kalium.'),
   src:[11]}
 ];
+
+/* Two seasons a year */
+var TWICE = X('这九个时期是一季的周期。马来西亚半岛的榴莲多在5–8月和11–12月收果，很多果园一年走两轮。榴莲一年也可能开几次花，但不是每次开花都会结果。',
+ 'These nine stages are one crop cycle. In Peninsular Malaysia durian is harvested from May to August and from November to December, so many orchards go round the cycle twice a year. Trees can also flower several times a year, and not every flowering gives a crop.',
+ 'Sembilan peringkat ini ialah satu kitaran musim. Di Semenanjung Malaysia durian dituai dari Mei hingga Ogos dan dari November hingga Disember, jadi banyak kebun melalui kitaran ini dua kali setahun. Pokok juga boleh berbunga beberapa kali setahun, dan bukan setiap pembungaan menjadi buah.');
+var SECOND = {
+ h: X('一年两季的果园','Orchards with two seasons a year','Kebun dua musim setahun'),
+ t: X('一年两季的果园，收果后离下一次干旱催花可能不远。如果收果后很快又要进入干旱期，就不要再用含氮的氨基酸海藻产品去推新梢，以免新梢和花争养分：收果后直接按第3期做，只用纯海藻精、低量；到干旱催花期照样暂停，看见花蕾再开始。',
+   'In a two-season orchard, the next dry spell can come soon after harvest. If a dry spell is near after harvest, don’t push a new flush with nitrogen-carrying amino-seaweed blends, so new shoots don’t compete with flowers: after harvest go straight to stage 3, plain seaweed only at the low rate, then pause at the dry spell as usual and restart when buds show.',
+   'Di kebun dua musim, musim kering seterusnya boleh tiba tidak lama selepas tuai. Jika musim kering sudah dekat selepas tuai, jangan tolak pucuk baharu dengan campuran amino-rumpai laut yang ada nitrogen, supaya pucuk tidak bersaing dengan bunga: selepas tuai terus ikut peringkat 3, rumpai laut tulen sahaja pada kadar rendah, kemudian berhenti semasa musim kering seperti biasa dan mula semula bila putik kelihatan.')
+};
 
 /* Stress situations */
 var STRESS = [
@@ -550,7 +574,7 @@ var BLEND = [
  {name:X('氨基酸、多肽','Amino acids and peptides','Asid amino dan peptida'),
   t:X('这部分属于“蛋白水解物”。游离氨基酸可直接吸收；研究发现动物来源的水解物用量过高时，会因吸收过多游离氨基酸而抑制果菜生长。照标签用量，不要加大。','This part is a “protein hydrolysate”. Free amino acids are taken up directly; studies found animal-derived hydrolysates at high doses held back fruiting crops through too much free amino acid uptake. Use the label rate and don’t raise it.','Bahagian ini ialah “hidrolisat protein”. Asid amino bebas diserap terus; kajian mendapati hidrolisat asal haiwan pada dos tinggi menyekat tanaman berbuah kerana terlalu banyak asid amino bebas diserap. Guna kadar label dan jangan naikkan.'), src:[18]},
  {name:X('有机氮','Organic nitrogen','Nitrogen organik'),
-  t:X('有氮就会推新梢。榴莲在收果后恢复和抽梢时用；催花前约一个月起停用，改用纯海藻精或不喷。','Nitrogen pushes new shoots. For durian, use it during recovery and flushing; stop about a month before flower induction and switch to plain seaweed or no spray.','Nitrogen menolak pucuk baharu. Untuk durian, guna semasa pemulihan dan pucuk; henti kira-kira sebulan sebelum aruhan bunga dan tukar kepada rumpai laut tulen atau tidak sembur.'), src:[11]},
+  t:X('有氮就会推新梢；榴莲什么时候能用，看上面的“榴莲要注意”。','Nitrogen pushes new shoots; for when durian can take it, see “For durian” above.','Nitrogen menolak pucuk baharu; untuk bila durian boleh menerimanya, lihat “Untuk durian” di atas.'), src:[]},
  {name:X('微量元素（锰、锌、铁、铜）','Trace elements (Mn, Zn, Fe, Cu)','Unsur surih (Mn, Zn, Fe, Cu)'),
   t:X('不要再和微量元素叶面肥叠加。金属离子会和海藻胶结合，同桶混别的产品前先做瓶测。','Don’t stack them with a trace-element foliar feed. Metal ions bind seaweed alginate, so jar-test before adding other products to the same tank.','Jangan tindih dengan baja daun unsur surih. Ion logam mengikat alginat rumpai laut, jadi buat ujian balang sebelum menambah produk lain dalam tangki sama.'), src:[16,13]},
  {name:X('钾','Potassium','Kalium'),
@@ -560,6 +584,25 @@ var BLEND = [
  {name:X('成分差别大','Products differ','Produk berbeza'),
   t:X('海藻品种和制法不同，成分就不同。先在几棵树上试，再全园用。','Species and process change what’s inside. Try a product on a few trees before the whole farm.','Spesies dan proses mengubah kandungan. Cuba produk pada beberapa pokok dahulu sebelum seluruh ladang.'), src:[22]}
 ];
+
+/* why seaweed is often blended with amino acids and peptides */
+var WHYBLEND = [
+ {icon:'flush', name:X('补上海藻缺的氮','Adding the nitrogen seaweed lacks','Menambah nitrogen yang kurang dalam rumpai laut'),
+  t:X('海藻精本身几乎不含氮（例如一款泡叶藻液体的标签只写0.1%氮）。氨基酸和多肽带有机氮，能促进作物吸收和利用氮，叶子转绿，农友看得到。海藻的作用在别处：抗逆、根系和产量。',
+      'Seaweed extract carries very little nitrogen (one rockweed liquid label lists just 0.1% N). Amino acids and peptides carry organic nitrogen and help the crop take up and use nitrogen, so leaves green up in a way farmers can see. Seaweed does a different job: stress tolerance, roots and yield.',
+      'Ekstrak rumpai laut membawa sangat sedikit nitrogen (satu label cecair Ascophyllum hanya menyatakan 0.1% N). Asid amino dan peptida membawa nitrogen organik dan membantu tanaman menyerap dan menggunakan nitrogen, jadi daun menjadi lebih hijau dan petani boleh melihatnya. Rumpai laut membuat kerja lain: ketahanan tekanan, akar dan hasil.'), src:[12,18,1]},
+ {icon:'molecule', name:X('帮微量元素进入作物','Helping trace elements into the crop','Membantu unsur surih masuk ke tanaman'),
+  t:X('氨基酸和多肽能和金属养分结合（络合），提高叶片和根对微量元素的吸收。所以混配产品里如果也有锰、锌，氨基酸能帮忙带进去。',
+      'Amino acids and peptides bind metal nutrients (complexing), which improves how leaves and roots take up trace elements. So when a blend also carries manganese or zinc, the amino acids help carry them in.',
+      'Asid amino dan peptida mengikat nutrien logam (pengkompleksan), yang meningkatkan penyerapan unsur surih oleh daun dan akar. Jadi bila campuran juga membawa mangan atau zink, asid amino membantu membawanya masuk.'), src:[18]},
+ {icon:'factory', name:X('原料来自蛋白副产品','Made from protein by-products','Dibuat daripada hasil sampingan protein'),
+  t:X('氨基酸和多肽是把植物或动物来源的蛋白质副产品水解得来的，例如豆类种子、苜蓿和蔬菜加工剩下的副产品。',
+      'The amino acids and peptides are made by breaking down protein by-products of plant or animal origin, such as legume seeds, alfalfa and leftovers from vegetable processing.',
+      'Asid amino dan peptida dibuat dengan memecahkan hasil sampingan protein daripada tumbuhan atau haiwan, seperti biji kekacang, alfalfa dan sisa pemprosesan sayur.'), src:[18]}
+];
+var BLENDDURIAN = X('榴莲要注意：混配产品带氮，可能推出新梢。收果后恢复和抽梢时可以用；催花前约一个月起改用纯海藻精，催花期间全部暂停，见到花蕾再说。',
+  'For durian: a blend carries nitrogen, which can push a new flush. Use it during recovery and flushing after harvest; from about a month before flower induction switch to plain seaweed, and pause all sprays during induction until buds show.',
+  'Untuk durian: produk campuran membawa nitrogen, yang boleh menolak pucuk baharu. Guna semasa pemulihan dan pucuk selepas tuai; mulai kira-kira sebulan sebelum aruhan bunga tukar kepada rumpai laut tulen, dan henti semua semburan semasa aruhan sehingga putik kelihatan.');
 
 /* ---------- App logic ---------- */
 var $ = function(s){ return document.querySelector(s); };
@@ -608,8 +651,8 @@ function chip(group, val, label, on, extra){
 /* ---------- HOME ---------- */
 function renderHome(){
   var s='<p class="lead">'+T('海藻精是什么、在榴莲哪个时期用、什么时候不要用、和什么不能混——给马来西亚的农友，离线也能看。',
-    'What seaweed extract is, when to use it through the durian year, when not to, and what not to mix it with, for Malaysian farmers. Works offline.',
-    'Apa itu ekstrak rumpai laut, bila menggunakannya sepanjang tahun durian, bila tidak, dan apa yang tidak boleh dicampur, untuk petani Malaysia. Boleh guna luar talian.')+'</p>';
+    'What seaweed extract is, when to use it in each durian season, when not to, and what not to mix it with, for Malaysian farmers. Works offline.',
+    'Apa itu ekstrak rumpai laut, bila menggunakannya dalam setiap musim durian, bila tidak, dan apa yang tidak boleh dicampur, untuk petani Malaysia. Boleh guna luar talian.')+'</p>';
   /* 1. what it is */
   s+='<h2>'+T('海藻精是什么','What seaweed extract is','Apa itu ekstrak rumpai laut')+'</h2>';
   s+='<p>'+T('海藻精是从海藻（大多是褐藻）提取的“生物刺激剂”。它不是靠养分含量起作用，而是刺激植物本身：帮助吸收养分，抗旱、抗热、抗盐，提高品质。',
@@ -621,9 +664,10 @@ function renderHome(){
       'It is <b>not a plant growth regulator</b> (PGR, such as paclobutrazol): seaweed carries only tiny natural amounts of auxin- and cytokinin-like substances, and works mainly through its sugars (alginate, laminarin, fucoidan), betaines and polyphenols.',
       'Ia <b>bukan pengawal atur tumbesaran tumbuhan</b> (PGR, seperti paklobutrazol): rumpai laut hanya membawa jumlah semula jadi yang sangat kecil bahan seperti auksin dan sitokinin, dan bekerja terutamanya melalui gulanya (alginat, laminarin, fukoidan), betain dan polifenol.')+'</li><li>'+
     T('不同产品差别很大：先在几棵树上试。海藻从哪里来、怎么做，在“认识”里。','Products differ a lot: try one on a few trees first. Where seaweed comes from and how extract is made are under Learn.','Produk sangat berbeza: cuba pada beberapa pokok dahulu. Asal rumpai laut dan cara ekstrak dibuat ada di bahagian Belajar.')+'</li></ul>'+srcBox([22,1,2]);
-  /* 2. durian year */
-  s+='<h2>'+T('榴莲一年：什么时候用、什么时候不用','The durian year: when to use it and when not to','Tahun durian: bila guna dan bila tidak')+'</h2>';
+  /* 2. one durian crop cycle */
+  s+='<h2>'+T('榴莲一季：什么时候用、什么时候不用','One durian season: when to use it and when not to','Satu musim durian: bila guna dan bila tidak')+'</h2>';
   s+=durianWheel();
+  s+='<p class="small">'+L(TWICE)+'</p>'+srcBox([9]);
   s+='<div class="chips" style="gap:.6rem">';
   ['go','reduce','pause','skip'].forEach(function(v){ s+='<span class="vtag t-'+v+'">'+L(U.v[v])+'</span>'; });
   s+='</div>';
@@ -658,16 +702,17 @@ function renderHome(){
 
 /* ---------- STAGES ---------- */
 function renderStage(){
-  var s='<h2 style="margin-top:.3rem">'+T('榴莲一年九个时期','Durian: nine stages through the year','Durian: sembilan peringkat sepanjang tahun')+'</h2>';
+  var s='<h2 style="margin-top:.3rem">'+T('榴莲一季九个时期','Durian: nine stages in one season','Durian: sembilan peringkat dalam satu musim')+'</h2>';
   s+='<p class="small">'+T('点开每个时期看做法和原因。','Open each stage for what to do and why.','Buka setiap peringkat untuk apa yang perlu dibuat dan sebabnya.')+'</p>';
   for (var i=0;i<DSTAGE.length;i++){
     var d=DSTAGE[i];
     s+='<details><summary>'+IC[d.icon]+'<span>'+(i+1)+'. '+L(d.name)+'<br><span class="vtag t-'+d.v+'" style="margin:0">'+L(U.v[d.v])+'</span></span></summary><div class="in">'+
       verdictCard(d.v, L(d.name), L(d.when), L(d.doo), L(d.why), d.src)+'</div></details>';
   }
-  s+='<p class="note">'+T('马来西亚雨季不规律，每年时期不一定一样。看树，不看日历。',
-    'Malaysian rains are irregular, so the stages shift from year to year. Go by the tree, not the calendar.',
-    'Hujan di Malaysia tidak menentu, jadi peringkat berubah setiap tahun. Ikut pokok, bukan kalendar.')+srcBox([9])+'</p>';
+  s+='<p class="note">'+T('马来西亚雨季不规律，每季的时期不一定一样。看树，不看日历。',
+    'Malaysian rains are irregular, so the stages shift from season to season. Go by the tree, not the calendar.',
+    'Hujan di Malaysia tidak menentu, jadi peringkat berubah setiap musim. Ikut pokok, bukan kalendar.')+srcBox([9])+'</p>';
+  s+='<h2>'+L(SECOND.h)+'</h2><div class="mix m-amber">'+IC.induce+'<div>'+L(SECOND.t)+'</div></div>'+srcBox([9,11]);
   s+='<h2>'+T('遇到逆境时','When stress is coming','Bila tekanan akan datang')+'</h2>';
   for (var j=0;j<STRESS.length;j++){
     var t=STRESS[j];
@@ -865,6 +910,9 @@ function renderLearn(){
   s+='</ul>'+srcBox([12,21,23,18])+'</div></details>';
   /* label reader */
   var v=labelVals();
+  s+='<h2>'+T('为什么海藻精常和氨基酸、多肽混在一起？','Why is seaweed extract so often blended with amino acids and peptides?','Kenapa ekstrak rumpai laut selalu dicampur dengan asid amino dan peptida?')+'</h2>'+blendFig();
+  WHYBLEND.forEach(function(w){ s+='<div class="species">'+IC[w.icon]+'<div><b>'+L(w.name)+'</b><p>'+L(w.t)+'</p>'+srcBox(w.src)+'</div></div>'; });
+  s+='<div class="mix m-amber">'+IC.induce+'<div><p style="margin:0">'+L(BLENDDURIAN)+'</p>'+srcBox([11,9])+'</div></div>';
   s+='<h2>'+T('怎么读混配产品的标签','Reading a seaweed blend label','Membaca label campuran rumpai laut')+'</h2>';
   s+='<p>'+T('很多产品不是纯海藻精，而是海藻精加氨基酸、多肽或微量元素。看标签时注意：','Many products are not plain seaweed extract but seaweed with added amino acids, peptides or trace elements. On the label, look for:','Banyak produk bukan ekstrak rumpai laut tulen tetapi rumpai laut dengan asid amino, peptida atau unsur surih tambahan. Pada label, lihat:')+'</p><ul class="clean">';
   BLEND.forEach(function(b){ s+='<li><b>'+L(b.name)+'</b>'+colon()+L(b.t)+(b.src.length?srcBox(b.src):'')+'</li>'; });
