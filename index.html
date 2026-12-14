@@ -82,7 +82,7 @@ ol.steps>li::before{content:counter(s);width:2rem;height:2rem;border-radius:50%;
 .m-red{border-color:var(--stop);background:var(--stopbg)}.m-amber{border-color:var(--warn);background:var(--warnbg)}.m-green{border-color:var(--go);background:var(--gobg)}
 .fig{display:block;width:100%;height:auto;margin:.4rem 0}
 .wheel{max-width:26rem;margin:.4rem auto}.wsl{cursor:pointer;outline:none}.wsl:focus-visible path{stroke:#14696E;stroke-width:5}
-.stnav{display:flex;justify-content:space-between;gap:.6rem;margin:.5rem 0 1rem}
+.stnav{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.5rem -.2rem 1rem;padding:.5rem .2rem;background:var(--paper);border-top:2px solid #CFC6B4}.stpos{font-weight:800;white-space:nowrap}
 .species{display:grid;grid-template-columns:60px minmax(0,1fr);gap:.7rem;align-items:start;border-top:2px dashed var(--line);padding-top:.6rem;margin-top:.6rem}
 .species svg{width:64px;height:64px}
 .labrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:center;border-bottom:2px solid var(--line);padding:.45rem 0}
@@ -110,6 +110,16 @@ nav button[aria-current="page"]{color:var(--sea2);background:#E3F0EF}
 .qr svg{width:160px;height:160px;flex:none;border:2px solid var(--line);border-radius:6px}
 .btn{max-width:100%;font-family:inherit;font-weight:800;font-size:1.05rem;border:0;background:var(--sea);color:#fff;border-radius:8px;padding:.75rem 1rem;min-height:50px;cursor:pointer}
 .btn.wa{background:#1F7A45}
+.hero{border:3px solid var(--go);background:var(--gobg);border-radius:12px;padding:.75rem;margin:.3rem 0 .8rem}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.5rem 0}
+.tile{background:#fff;border-radius:8px;padding:.55rem .4rem;text-align:center;font-weight:700;line-height:1.3}
+.tile svg{width:54px;height:54px;display:block;margin:0 auto .25rem}
+.notc{display:grid;grid-template-columns:60px minmax(0,1fr);gap:.65rem;align-items:start;padding:.65rem;border:2px solid var(--line);border-radius:10px;background:#fff;margin:.45rem 0}
+.notc .ico{position:relative;width:56px;height:56px}.notc .ico svg{width:56px;height:56px}
+.notc .ico::after{content:'✕';position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:var(--stop);color:#fff;font:900 15px/24px system-ui,sans-serif;text-align:center}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem}
+.pcard{border:2px solid var(--line);border-radius:10px;background:#fff;padding:.7rem;text-align:center}
+.pcard svg{width:64px;height:76px;display:block;margin:0 auto .3rem}.pcard p{margin:.3rem 0 0}
 .btn.ghost{background:#fff;color:var(--sea);border:2px solid var(--sea)}
 .note{border-left:6px solid var(--warn);background:var(--warnbg);padding:.6rem .8rem;border-radius:6px;margin:.6rem 0}
 .foot{margin-top:1.5rem;font-size:.95rem}
@@ -281,6 +291,28 @@ function blendFig(){
   /* blend bottle: seaweed-brown liquid with green leaf mark */
   s+='<rect x="268" y="6" width="26" height="9" rx="2" fill="#3B3B3B"/><path d="M262 18h38l6 12v52a4 4 0 0 1-4 4h-42a4 4 0 0 1-4-4V30z" fill="#FFFDF8" stroke="#2E2E2E" stroke-width="3"/>';
   s+='<path d="M259 52h46v30a4 4 0 0 1-4 4h-38a4 4 0 0 1-4-4z" fill="#7A5320"/><circle cx="273" cy="66" r="4" fill="#9BD36A"/><circle cx="289" cy="72" r="3.5" fill="#B7E27F"/><circle cx="283" cy="60" r="3" fill="#14696E"/>';
+  return svgw('0 0 320 92', s, 'fig');
+}
+
+/* home icons */
+IC.sack = svgw('0 0 64 64','<path d="M20 12h24l-4 8c8 4 12 14 12 24 0 10-8 14-20 14S12 54 12 44c0-10 4-20 12-24z" fill="#D9C7A3" stroke="#6B4A22" stroke-width="3"/><path d="M22 20h20" stroke="#6B4A22" stroke-width="3"/><text x="32" y="46" font-size="13" font-weight="800" text-anchor="middle" fill="#6B4A22" font-family="system-ui,sans-serif">NPK</text>');
+IC.flask = svgw('0 0 64 64','<path d="M25 8h14M27 8v16L13 50a6 6 0 0 0 5 9h28a6 6 0 0 0 5-9L37 24V8" fill="#fff" stroke="#2E2E2E" stroke-width="3" stroke-linejoin="round"/><path d="M18 44h28l5 7a4 4 0 0 1-4 6H17a4 4 0 0 1-4-6z" fill="#7E57C2"/><circle cx="28" cy="48" r="2.5" fill="#fff"/><circle cx="36" cy="51" r="2" fill="#fff"/>');
+function bottleSvg(blend){
+  var s='<rect x="24" y="4" width="16" height="7" rx="2" fill="#3B3B3B"/><path d="M20 13h24l5 10v44a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V23z" fill="#FFFDF8" stroke="#2E2E2E" stroke-width="3"/>';
+  s+='<path d="M17 40h30v26a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3z" fill="#7A5320"/>';
+  s+='<path d="M24 30c4-6 12-6 16 0-4 4-12 4-16 0z" fill="#3C8A3A"/>';
+  if (blend) s+='<g fill="#9BD36A"><circle cx="25" cy="52" r="3.5"/><circle cx="38" cy="58" r="3.5"/><circle cx="33" cy="47" r="3"/></g><g stroke="#B7E27F" stroke-width="2"><path d="M25 52l8-5M33 47l5 11"/></g>';
+  return svgw('0 0 64 76', s);
+}
+IC.bottleP = bottleSvg(false);
+IC.bottleB = bottleSvg(true);
+function heroFig(){
+  var inner=function(svg){ return svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''); };
+  var s='<g transform="translate(4,10) scale(1.1)">'+inner(IC.brown)+'</g>';
+  s+='<path d="M80 46h26m-8-8l8 8-8 8" fill="none" stroke="#14696E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  s+='<g transform="translate(116,6) scale(1.05)">'+inner(IC.bottleP)+'</g>';
+  s+='<path d="M194 46h26m-8-8l8 8-8 8" fill="none" stroke="#14696E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  s+='<g transform="translate(230,4) scale(1.3)">'+inner(IC.durianTree)+'</g>';
   return svgw('0 0 320 92', s, 'fig');
 }
 
@@ -654,37 +686,47 @@ function chip(group, val, label, on, extra){
 
 /* ---------- HOME ---------- */
 function renderHome(){
-  var s='<p class="lead">'+T('海藻精是什么、在榴莲哪个时期用、什么时候不要用、和什么不能混——给马来西亚的农友，离线也能看。',
-    'What seaweed extract is, when to use it in each durian season, when not to, and what not to mix it with, for Malaysian farmers. Works offline.',
-    'Apa itu ekstrak rumpai laut, bila menggunakannya dalam setiap musim durian, bila tidak, dan apa yang tidak boleh dicampur, untuk petani Malaysia. Boleh guna luar talian.')+'</p>';
+  var s='';
   /* 1. what it is */
-  s+='<h2>'+T('海藻精是什么','What seaweed extract is','Apa itu ekstrak rumpai laut')+'</h2>';
-  s+='<p>'+T('海藻精是从海藻（大多是褐藻）提取的“生物刺激剂”。它不是靠养分含量起作用，而是刺激植物本身：帮助吸收养分，抗旱、抗热、抗盐，提高品质。',
-    'Seaweed extract is a “biostimulant” made from seaweed, mostly brown seaweed. It works not through its nutrient content but by stimulating the plant itself: better nutrient uptake, better tolerance of drought, heat and salt, and better crop quality.',
-    'Ekstrak rumpai laut ialah “biostimulan” daripada rumpai laut, kebanyakannya alga perang. Ia bukan bekerja melalui kandungan nutrien tetapi dengan merangsang pokok itu sendiri: penyerapan nutrien lebih baik, lebih tahan kemarau, haba dan garam, dan kualiti hasil lebih baik.')+'</p>';
-  s+='<ul class="clean"><li>'+T('它<b>不是肥料</b>：照常施肥。','It is <b>not a fertiliser</b>: keep your normal fertiliser.','Ia <b>bukan baja</b>: teruskan baja biasa.')+'</li><li>'+
-    T('它<b>不是杀菌剂</b>：不能治病，照常防治。','It is <b>not a fungicide</b>: it does not cure disease, so keep your normal crop protection.','Ia <b>bukan racun kulat</b>: ia tidak menyembuhkan penyakit, jadi teruskan kawalan biasa.')+'</li><li>'+
-    T('它<b>不是植物生长调节剂</b>（PGR，例如多效唑）：海藻里只有很少量天然的类生长素、类细胞分裂素物质，主要靠海藻糖类（褐藻胶、昆布多糖、岩藻多糖）、甜菜碱和多酚起作用。',
-      'It is <b>not a plant growth regulator</b> (PGR, such as paclobutrazol): seaweed carries only tiny natural amounts of auxin- and cytokinin-like substances, and works mainly through its sugars (alginate, laminarin, fucoidan), betaines and polyphenols.',
-      'Ia <b>bukan pengawal atur tumbesaran tumbuhan</b> (PGR, seperti paklobutrazol): rumpai laut hanya membawa jumlah semula jadi yang sangat kecil bahan seperti auksin dan sitokinin, dan bekerja terutamanya melalui gulanya (alginat, laminarin, fukoidan), betain dan polifenol.')+'</li><li>'+
-    T('不同产品差别很大：先在几棵树上试。海藻从哪里来、怎么做，在“认识”里。','Products differ a lot: try one on a few trees first. Where seaweed comes from and how extract is made are under Learn.','Produk sangat berbeza: cuba pada beberapa pokok dahulu. Asal rumpai laut dan cara ekstrak dibuat ada di bahagian Belajar.')+'</li></ul>'+srcBox([22,1,2]);
+  s+='<div class="hero">'+heroFig();
+  s+='<h2 style="margin:.2rem 0 .3rem">'+T('海藻精：让植物自己变强','Seaweed extract helps the plant help itself','Ekstrak rumpai laut menguatkan pokok itu sendiri')+'</h2>';
+  s+='<p>'+T('从褐藻提取的“生物刺激剂”。它不靠养分含量，而是刺激植物本身：','A “biostimulant” made from brown seaweed. It works not through nutrients but by stimulating the plant itself:','“Biostimulan” daripada alga perang. Ia bukan bekerja melalui nutrien tetapi dengan merangsang pokok itu sendiri:')+'</p>';
+  s+='<div class="tiles">';
+  [['water',X('养分吸收更好','Better nutrient uptake','Serap nutrien lebih baik')],
+   ['drought',X('更耐旱、耐热','Copes better with drought and heat','Lebih tahan kemarau dan panas')],
+   ['salt',X('更耐盐','Copes better with salt','Lebih tahan garam')],
+   ['fruit',X('品质更好','Better crop quality','Kualiti hasil lebih baik')]].forEach(function(t){
+    s+='<div class="tile">'+IC[t[0]]+'<span>'+L(t[1])+'</span></div>'; });
+  s+='</div>'+srcBox([22,1,2])+'</div>';
+  /* 2. what it is not */
+  s+='<h2>'+T('它不是','What it is not','Ia bukan')+'</h2>';
+  [['sack',X('不是肥料','Not a fertiliser','Bukan baja'),X('照常施肥。','Keep your normal fertiliser.','Teruskan baja biasa.')],
+   ['disease',X('不是杀菌剂','Not a fungicide','Bukan racun kulat'),X('不能治病，照常防治。','It does not cure disease; keep your normal crop protection.','Ia tidak menyembuhkan penyakit; teruskan kawalan biasa.')],
+   ['flask',X('不是植物生长调节剂（PGR，如多效唑）','Not a plant growth regulator (PGR, such as paclobutrazol)','Bukan pengawal atur tumbesaran (PGR, seperti paklobutrazol)'),
+     X('只有极少量天然的类生长素、类细胞分裂素物质；主要靠海藻糖类（褐藻胶、昆布多糖、岩藻多糖）、甜菜碱和多酚起作用。','It has only tiny natural amounts of auxin- and cytokinin-like substances, and works mainly through its sugars (alginate, laminarin, fucoidan), betaines and polyphenols.','Ia hanya ada jumlah semula jadi yang sangat kecil bahan seperti auksin dan sitokinin, dan bekerja terutamanya melalui gulanya (alginat, laminarin, fukoidan), betain dan polifenol.')]
+  ].forEach(function(n){ s+='<div class="notc"><div class="ico">'+IC[n[0]]+'</div><div><b>'+L(n[1])+'</b><br>'+L(n[2])+'</div></div>'; });
+  s+=srcBox([22,1,2]);
+  /* 3. plain vs blend */
+  s+='<h2>'+T('纯海藻精和混配品','Plain seaweed and blends','Rumpai laut tulen dan campuran')+'</h2><div class="pair">';
+  s+='<div class="pcard">'+IC.bottleP+'<b>'+T('纯海藻精','Plain seaweed extract','Ekstrak rumpai laut tulen')+'</b><p>'+T('只有海藻，几乎不含氮。','Seaweed only, almost no nitrogen.','Rumpai laut sahaja, hampir tiada nitrogen.')+'</p></div>';
+  s+='<div class="pcard">'+IC.bottleB+'<b>'+T('混配品','Blend','Campuran')+'</b><p>'+T('加了氨基酸、多肽或微量元素，带氮或金属，用的时期不一样。','Added amino acids, peptides or trace elements; carries nitrogen or metals, so the timing differs.','Ditambah asid amino, peptida atau unsur surih; membawa nitrogen atau logam, jadi masanya berbeza.')+'</p></div>';
+  s+='</div><p class="small">'+T('为什么要混、怎么读标签，在“认识”里。产品差别很大：先在几棵树上试。','Why they are blended and how to read the label are under Learn. Products differ a lot: try one on a few trees first.','Sebab dicampur dan cara membaca label ada di bahagian Belajar. Produk sangat berbeza: cuba pada beberapa pokok dahulu.')+'</p>'+srcBox([12,18]);
+  /* 4. when not to spray */
+  s+='<h2>'+T('什么时候不要喷','When not to spray','Bila jangan sembur')+'</h2>';
+  [['heat',X('中午太阳大、超过29°C','Midday heat, above 29°C','Panas tengah hari, melebihi 29°C'),X('改在清晨或傍晚喷。','Spray early morning or late afternoon.','Sembur awal pagi atau lewat petang.')],
+   ['rain',X('快下雨前、刚下完雨','Just before or after rain','Sejurus sebelum atau selepas hujan'),X('等天气稳定再喷。','Wait for settled weather.','Tunggu cuaca stabil.')],
+   ['induce',X('榴莲干旱催花期和盛花期','Durian dry-spell induction and full bloom','Aruhan bunga musim kering dan bunga kembang penuh durian'),X('看见花蕾再开始，谢花后再喷。','Restart when buds show, and again after the petals fall.','Mula semula bila putik kelihatan, dan selepas kelopak gugur.')],
+   ['label',X('超过标签用量','Above the label rate','Melebihi kadar label'),X('量多不一定好，从低量开始。','More is not better; start at the low rate.','Lebih banyak tidak semestinya lebih baik; mula dengan kadar rendah.')]
+  ].forEach(function(r){ s+='<div class="mix m-amber">'+IC[r[0]]+'<div><b>'+L(r[1])+'</b><br>'+L(r[2])+'</div></div>'; });
+  s+=srcBox([12,9,17]);
   s+='<p class="note">'+T('榴莲每个时期该怎么用，在“时期”里。','What to do at each durian stage is under Stages.','Apa yang perlu dibuat pada setiap peringkat durian ada di bahagian Peringkat.')+'</p>';
-  /* 3. when not to spray */
-  s+='<h2>'+T('什么时候不要喷','When not to spray','Bila jangan sembur')+'</h2><ul class="clean">';
-  s+='<li>'+T('中午太阳大、超过29°C时；改在清晨或傍晚。','In the midday heat, above 29°C; spray early morning or late afternoon instead.','Waktu tengah hari yang panas, melebihi 29°C; sembur awal pagi atau lewat petang.')+'</li>';
-  s+='<li>'+L(RULES[2].t)+'</li>';
-  s+='<li>'+T('榴莲催花的干旱期和开花时；见到花蕾再开始。','During durian’s dry-spell flower induction and at full bloom; restart when buds show.','Semasa musim kering aruhan bunga durian dan ketika berbunga; mula semula bila putik kelihatan.')+'</li>';
-  s+='<li>'+T('用量不要超过标签：量多不一定好。','Above the label rate: more is not better.','Melebihi kadar label: lebih banyak tidak semestinya lebih baik.')+'</li></ul>'+srcBox([12,9,17]);
-  /* 4. what not to mix */
+  /* 5. what not to mix */
   s+='<h2>'+T('不要同桶混','Don’t put these in the same tank','Jangan campur dalam tangki yang sama')+'</h2>';
   MIX.forEach(function(m){ if (m.c!=='red') return;
     s+='<div class="mix m-red">'+IC[m.icon]+'<div><b>'+L(m.name)+'</b></div></div>'; });
   s+='<p class="small">'+T('其他农药和肥料大多可以，但先做瓶测。混配顺序和瓶测步骤在“混配”里。',
     'Most other pesticides and fertilisers are fine, but jar-test first. The mixing order and jar test steps are under Mixing.',
     'Kebanyakan racun dan baja lain boleh, tetapi uji balang dahulu. Turutan campuran dan langkah ujian balang ada di bahagian Campuran.')+'</p>'+srcBox([13,16]);
-  s+='<p class="note">'+T('有些产品是海藻精再加氨基酸、多肽或微量元素的混配品。它们带氮或金属，用法不一样：看“认识”里的“怎么读混配产品的标签”。',
-    'Some products are seaweed extract with added amino acids, peptides or trace elements. They carry nitrogen or metals, so they are used differently: see “Reading a seaweed blend label” under Learn.',
-    'Sesetengah produk ialah ekstrak rumpai laut dengan asid amino, peptida atau unsur surih tambahan. Ia membawa nitrogen atau logam, jadi cara gunanya berbeza: lihat “Membaca label campuran rumpai laut” di bahagian Belajar.')+'</p>';
   s+='<p class="small">'+T('品牌名称只作例子，不代表推荐；不同产品成分不同，先读你自己那瓶的标签。',
     'Brand names are examples only, not a recommendation; products differ, so read your own bottle’s label first.',
     'Nama jenama hanya contoh, bukan cadangan; produk berbeza, jadi baca label botol anda dahulu.')+'</p>';
@@ -693,17 +735,23 @@ function renderHome(){
 
 /* ---------- STAGES ---------- */
 function stageCard(i){
-  var d=DSTAGE[i];
-  var nav='<div class="stnav"><button type="button" class="btn ghost" data-stgo="'+((i+8)%9)+'">‹ '+T('时期 ','Stage ','Peringkat ')+(((i+8)%9)+1)+'</button>'+
-    '<button type="button" class="btn ghost" data-stgo="'+((i+1)%9)+'">'+T('时期 ','Stage ','Peringkat ')+(((i+1)%9)+1)+' ›</button></div>';
-  return verdictCard(d.v, (i+1)+'. '+L(d.name), L(d.when), L(d.doo), L(d.why), d.src)+nav;
+  var d=DSTAGE[i], p=(i+8)%9, n=(i+1)%9;
+  return '<div id="stageBody">'+verdictCard(d.v, (i+1)+'. '+L(d.name), L(d.when), L(d.doo), L(d.why), d.src)+'</div>'+
+    '<div class="stnav"><button type="button" class="btn ghost" data-stgo="'+p+'">‹ '+T('时期 ','Stage ','Peringkat ')+(p+1)+'</button>'+
+    '<span class="stpos">'+(i+1)+' / 9</span>'+
+    '<button type="button" class="btn ghost" data-stgo="'+n+'">'+T('时期 ','Stage ','Peringkat ')+(n+1)+' ›</button></div>';
 }
 function curStage(){ var n=num(store.get('dstage')); return (n>=0&&n<=8)?n:0; }
-function pickStage(i, focus){
+function pinStageNav(){ var b=document.querySelector('.stnav'), nv=$('#nav'); if (b&&nv) b.style.bottom=(nv.offsetHeight||0)+'px'; }
+function pickStage(i){
   store.set('dstage', String(i));
   $('#wheelBox').innerHTML=durianWheel(i);
   $('#stageCard').innerHTML=stageCard(i);
-  if (focus){ var c=$('#stageCard'); var r=c.getBoundingClientRect(); if (r.top<0||r.top>window.innerHeight*0.6) c.scrollIntoView({behavior:'smooth',block:'start'}); }
+  pinStageNav();
+  /* the stage buttons stay pinned above the tab bar; only if the new stage starts above the screen, bring its start to just under the header, instantly */
+  var c=$('#stageCard'), h=document.querySelector('header'), top=c.getBoundingClientRect().top, hb=h?h.getBoundingClientRect().bottom:0;
+  if (top<hb) window.scrollTo(0, window.pageYOffset+top-hb-8);
+  else if (top>window.innerHeight*0.8) window.scrollTo(0, window.pageYOffset+top-hb-8);
 }
 function renderStage(){
   var i=curStage();
@@ -714,7 +762,7 @@ function renderStage(){
   ['go','reduce','pause','skip'].forEach(function(v){ s+='<span class="vtag t-'+v+'">'+L(U.v[v])+'</span>'; });
   s+='</div>';
   s+='<p class="small">'+T('点圆盘上的时期，下面会显示做法和原因。','Tap a stage on the wheel to see what to do and why below.','Tekan satu peringkat pada roda untuk lihat apa perlu dibuat dan sebabnya di bawah.')+'</p>';
-  s+='<div id="stageCard" style="scroll-margin-top:5rem">'+stageCard(i)+'</div>';
+  s+='<div id="stageCard">'+stageCard(i)+'</div>';
   s+='<p class="note">'+T('马来西亚雨季不规律，每季的时期不一定一样。看树，不看日历。',
     'Malaysian rains are irregular, so the stages shift from season to season. Go by the tree, not the calendar.',
     'Hujan di Malaysia tidak menentu, jadi peringkat berubah setiap musim. Ikut pokok, bukan kalendar.')+srcBox([9])+'</p>';
@@ -729,7 +777,7 @@ function renderStage(){
     var c=CROPS[k]; if (c.id==='durian') continue; var o=OTHER[c.id];
     s+='<details><summary>'+IC[c.icon]+'<span>'+L(c.name)+'</span></summary><div class="in"><p>'+L(o.t)+'</p>'+srcBox(o.src)+'</div></details>';
   }
-  $('#tab-stage').innerHTML=s;
+  $('#tab-stage').innerHTML=s; pinStageNav();
 }
 
 /* ---------- CALCULATOR ---------- */
@@ -989,7 +1037,7 @@ function showLangPick(on){
   [document.querySelector('header'),document.querySelector('main'),$('#nav')].forEach(function(n){ n.inert=on; });
 }
 var FS=['','fs1','fs2'];
-function applyFs(){ var f=num(store.get('fs')); if(!(f>=0&&f<=2)) f=0; document.documentElement.classList.remove('fs1','fs2'); if (FS[f]) document.documentElement.classList.add(FS[f]); }
+function applyFs(){ var f=num(store.get('fs')); if(!(f>=0&&f<=2)) f=0; document.documentElement.classList.remove('fs1','fs2'); if (FS[f]) document.documentElement.classList.add(FS[f]); if (typeof pinStageNav==='function') pinStageNav(); }
 
 function onChip(e){
   var b=e.target.closest ? e.target.closest('.chip[data-g]') : null; if(!b) return;
@@ -1008,15 +1056,16 @@ function renderMixJar(){ var jt=document.getElementById('jarDose'); if (jt) jt.i
 
 function init(){
   applyFs();
+  window.addEventListener('resize', pinStageNav);
   document.addEventListener('click', onChip);
   document.addEventListener('click', function(e){
     var g=e.target.closest ? e.target.closest('[data-st],[data-stgo]') : null; if(!g) return;
-    var go=g.getAttribute('data-stgo'); pickStage(num(go!==null?go:g.getAttribute('data-st')), true);
+    var go=g.getAttribute('data-stgo'); pickStage(num(go!==null?go:g.getAttribute('data-st')));
   });
   document.addEventListener('keydown', function(e){
     if (e.key!=='Enter' && e.key!==' ') return;
     var g=e.target.closest ? e.target.closest('[data-st]') : null; if(!g) return;
-    e.preventDefault(); pickStage(num(g.getAttribute('data-st')), true);
+    e.preventDefault(); pickStage(num(g.getAttribute('data-st')));
     var n=document.querySelector('.wsl[data-st="'+g.getAttribute('data-st')+'"]'); if(n) n.focus();
   });
   $('#nav').onclick=function(e){ var b=e.target.closest('button[data-tab]'); if(b){ showTab(b.getAttribute('data-tab')); window.scrollTo(0,0); } };
