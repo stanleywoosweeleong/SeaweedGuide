@@ -354,9 +354,9 @@ var REFS = [
  ['Journal of Applied Phycology (2020) study of seaweed farming in Sabah (Semporna, Tawau, Kunak, Lahad Datu).','https://doi.org/10.1007/s10811-019-02004-3'],
  ['Eguchi A, Hassan N, Numata S (2025). Dry spells trigger durian flowering in aseasonal tropics. International Journal of Biometeorology 69:403–409. (Johor, Malaysia)','https://doi.org/10.1007/s00484-024-02819-x'],
  ['Kozai N, Higuchi H, Ogata T, et al. (2024). Effects of paclobutrazol application and soil mulching on flower induction and physiological conditions in durian trees. JARQ 58(2):121–128.','https://doi.org/10.6090/jarq.58.121'],
- ['Haifa Group. Durian crop guide: fertilization by growth stage.','https://www.haifa-group.com/crop-guide/fruit-trees/durian-fertilizers-crop-guide'],
- ['Acadian Seaplants. Acadian Organic Liquid Seaweed Concentrate (Ascophyllum nodosum) product label: directions, rates, compatibility, storage.','https://www.fbn.com/api/store/market/documents/specimen-label/acadian-organic-liquid-seaweed-concentrate.pdf'],
- ['Seasol International. Tank mix compatibility technical sheet.','https://cdn.specialistsales.com.au/wp-content/uploads/2021/01/06134934/Seasol_PastureMasta_Tank_Mix_Compatability_TechSheet.pdf'],
+ ['Fertiliser maker. Durian crop guide: fertilization by growth stage.','https://www.haifa-group.com/crop-guide/fruit-trees/durian-fertilizers-crop-guide'],
+ ['Seaweed concentrate maker. Product label, liquid Ascophyllum nodosum seaweed concentrate: directions, rates, compatibility, storage.','https://www.fbn.com/api/store/market/documents/specimen-label/acadian-organic-liquid-seaweed-concentrate.pdf'],
+ ['Seaweed concentrate maker. Tank-mix compatibility technical sheet for a liquid seaweed concentrate.','https://cdn.specialistsales.com.au/wp-content/uploads/2021/01/06134934/Seasol_PastureMasta_Tank_Mix_Compatability_TechSheet.pdf'],
  ['Brackenrich J. Proper tank mixing procedures. Penn State Extension (2026).','https://extension.psu.edu/proper-tank-mixing-procedures'],
  ['Montana State University Pesticide Safety Education Program. Compatibility test for pesticide mixtures.','https://www.montana.edu/extension/pesticides/reference/compatibility.html'],
  ['Makarova AO, Derkach SR, Khair T, et al. (2023). Ion-induced polysaccharide gelation: peculiarities of alginate egg-box association with different divalent cations. Polymers 15(5):1243.','https://doi.org/10.3390/polym15051243'],
@@ -939,7 +939,7 @@ function renderCalc(){
     s+='<label class="lbl" for="tankIn">'+(C.method==='dip'?T('桶的水量','Bucket size','Saiz baldi'):T('药桶水量','Tank size','Saiz tangki'))+'</label><div class="chips">';
     TANKS[tk].forEach(function(v){ s+=chip('tank',v,v+' L',num(C.tank)===v); });
     s+='</div><div class="row"><input type="text" inputmode="decimal" id="tankIn" name="tankIn" autocomplete="off" value="'+raw(C.tank)+'"><span class="unit">'+T('升','L','L')+'</span></div>';
-    if (tk==='drone') s+='<p class="small">'+T('DJI Agras T25 / T50 / T100 的药箱约为 20 / 40 / 75 升；以你的机型为准。','DJI Agras T25 / T50 / T100 tanks hold about 20 / 40 / 75 L; check your model.','Tangki DJI Agras T25 / T50 / T100 kira-kira 20 / 40 / 75 L; semak model anda.')+'</p>';
+    if (tk==='drone') s+='<p class="small">'+T('常见农用无人机的药箱约为 20、40 或 75 升；以你的机型为准。','Common crop-spraying drone tanks hold about 20, 40 or 75 L; check your model.','Tangki dron pertanian biasa kira-kira 20, 40 atau 75 L; semak model anda.')+'</p>';
   }
   s+='<span class="lbl">'+T('产品类型','Product type','Jenis produk')+'</span><div class="chips">'+
     chip('prod','liquid',T('液体海藻精','Liquid seaweed','Rumpai laut cecair'),C.prod==='liquid')+
