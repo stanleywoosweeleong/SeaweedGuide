@@ -779,13 +779,6 @@ function renderHome(){
   ].forEach(function(r){ s+='<div class="mix m-amber">'+IC[r[0]]+'<div><b>'+L(r[1])+'</b><br>'+L(r[2])+'</div></div>'; });
   s+=srcBox([12,9,17]);
   s+='<p class="note">'+T('榴莲每个时期该怎么用，在“时期”里。','What to do at each durian stage is under Stages.','Apa yang perlu dibuat pada setiap peringkat durian ada di bahagian Peringkat.')+'</p>';
-  /* 5. what not to mix */
-  s+='<h2>'+T('不要同桶混','Don’t put these in the same tank','Jangan campur dalam tangki yang sama')+'</h2>';
-  MIX.forEach(function(m){ if (m.c!=='red') return;
-    s+='<div class="mix m-red">'+IC[m.icon]+'<div><b>'+L(m.name)+'</b></div></div>'; });
-  s+='<p class="small">'+T('其他农药和肥料大多可以，但先做瓶测。混配顺序和瓶测步骤在“混配”里。',
-    'Most other pesticides and fertilisers are fine, but jar-test first. The mixing order and jar test steps are under Mixing.',
-    'Kebanyakan racun dan baja lain boleh, tetapi uji balang dahulu. Turutan campuran dan langkah ujian balang ada di bahagian Campuran.')+'</p>'+srcBox([13,16]);
   $('#tab-home').innerHTML=s;
 }
 
@@ -1065,9 +1058,6 @@ function renderMix(){
   s+='<ol class="steps">';
   JAR.forEach(function(o){ s+='<li><span>'+L(o)+'</span></li>'; });
   s+='</ol><p class="note" id="jarDose">'+jarText()+'</p>'+srcBox([15,14]);
-  s+='<h2>'+T('什么时候喷','When to spray','Bila hendak sembur')+'</h2>';
-  s+=IC.clock.replace('aria-hidden="true"','aria-hidden="true" class="fig" style="max-width:320px"');
-  s+='<p>'+L(RULES[1].t)+'</p><p>'+L(RULES[2].t)+'</p>'+srcBox([12]);
   $('#tab-mix').innerHTML=s;
 }
 
