@@ -62,6 +62,10 @@ check("0 tanks: no total", r && r.total === undefined);
 /* drone: per acre, per litre of finished spray */
 r = calc({ method: "foliar", sprayer: "drone", prod: "liquid", tank: "40", rate: "400", water: "4" });
 check("drone 40 L, 400 mL/acre in 4 L/acre = 4,000 mL", r && near(r.perTank, 4000) && near(r.acres, 10));
+r = calc({ method: "foliar", sprayer: "drone", prod: "liquid", tank: "40", rate: "400", water: "4", n: "3" });
+check("3 drone tanks cover 30 acres", r && near(r.totalAcres, 30) && near(r.total, 12000));
+r = calc(w(knap, { tank: "16", dose: "2", n: "3" }));
+check("no acres for a knapsack", r && r.totalAcres === undefined);
 
 /* safety flags */
 r = calc({ method: "foliar", sprayer: "drone", prod: "liquid", tank: "40", rate: "2840", water: "2" });
@@ -78,6 +82,14 @@ check("no method", calc({ prod: "liquid", sprayer: "knap", tank: "16", dose: "2"
 check("unknown method", calc({ method: "spray", prod: "liquid", sprayer: "knap", tank: "16", dose: "2" }) === null);
 check("no product", calc({ method: "drench", tank: "16", dose: "2" }) === null);
 check("foliar without sprayer", calc({ method: "foliar", prod: "liquid", tank: "16", dose: "2" }) === null);
+/* names that every object inherits are not valid choices */
+["toString", "constructor", "hasOwnProperty", "__proto__"].forEach(function (k) {
+  check("method " + k, calc({ method: k, prod: "liquid", sprayer: "knap", tank: "16", dose: "2" }) === null);
+  check("product " + k, calc({ method: "drench", prod: k, tank: "16", dose: "2" }) === null);
+  check("sprayer " + k, calc({ method: "foliar", prod: "liquid", sprayer: k, tank: "16", dose: "2" }) === null);
+});
+check("unknown dilution mode", calc(w(knap, { tank: "16", dose: "2", dunit: "percent" })) === null);
+check("dilution mode perL", calc(w(knap, { tank: "16", dose: "2", dunit: "perL" })) !== null);
 
 console.log(fails ? fails + " of " + count + " failed" : "all " + count + " calculator tests passed");
 process.exit(fails ? 1 : 0);

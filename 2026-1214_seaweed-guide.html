@@ -726,6 +726,7 @@ function icard(cls, ic, title, body, src){
 var S = { tab: store.get('tab') || 'home' };
 var C = {};
 try { C = JSON.parse(store.get('calc') || '{}') || {}; } catch(e){ C = {}; }
+if (typeof C!=='object' || Array.isArray(C)) C = {};
 function saveC(){ store.set('calc', JSON.stringify(C)); }
 /* dot = decimal mark; comma only as a thousands separator (1,000 or 2,840.5). Anything else, like 2,5, is not guessed at. */
 function num(v){
@@ -927,7 +928,15 @@ function doseChips(){
   return [[2.3,X('低 2.3','Low 2.3','Rendah 2.3')],[3.9,X('高 3.9','High 3.9','Tinggi 3.9')]];
 }
 function unitP(){ return C.prod==='powder' ? T('克','g','g') : T('毫升','mL','mL'); }
-function tankKey(){ return C.method==='foliar' ? (C.sprayer||'') : (C.method||''); }
+function tankKey(){ var k=(C.method==='foliar') ? C.sprayer : C.method; return Object.prototype.hasOwnProperty.call(TANKS,k) ? k : ''; }
+/* what the volume box really holds, in the same words everywhere */
+function volLbl(){ var k=tankKey();
+  if (k==='drone') return T('每桶混好的药水量','Finished spray per tank','Semburan siap setiap tangki');
+  if (k==='dip') return T('每桶水量','Water per bucket','Air setiap baldi');
+  if (k==='drench') return T('淋根每桶水量','Water per tank for drenching','Air setiap tangki untuk siraman');
+  return T('每桶水量','Water per tank','Air setiap tangki'); }
+function acreW(v){ return T('英亩', Number(qfmt(v))===1?'acre':'acres','ekar'); }
+function lc(x){ return LANG==='zh' ? x : x.charAt(0).toLowerCase()+x.slice(1); }
 function renderCalc(){
   var s='<div class="card settings"><h2 style="margin-top:.1rem">'+T('设定','Settings','Tetapan')+'</h2>';
   s+='<span class="lbl">'+T('怎么施用？','How will you apply it?','Bagaimana anda akan guna?')+'</span><div class="chips">'+
@@ -942,7 +951,7 @@ function renderCalc(){
   }
   var tk=tankKey();
   if (TANKS[tk]){
-    s+='<label class="lbl" for="tankIn">'+(C.method==='dip'?T('桶的水量','Bucket size','Saiz baldi'):T('药桶水量','Tank size','Saiz tangki'))+'</label><div class="chips">';
+    s+='<label class="lbl" for="tankIn">'+volLbl()+'</label><div class="chips">';
     TANKS[tk].forEach(function(v){ s+=chip('tank',v,v+' L',num(C.tank)===v); });
     s+='</div><div class="row"><input type="text" inputmode="decimal" id="tankIn" name="tankIn" autocomplete="off" value="'+raw(C.tank)+'"><span class="unit">'+T('升','L','L')+'</span></div>';
     if (tk==='drone') s+='<p class="small">'+T('常见农用无人机的药箱约为 20、40 或 75 升；以你的机型为准。','Common crop-spraying drone tanks hold about 20, 40 or 75 L; check your model.','Tangki dron pertanian biasa kira-kira 20, 40 atau 75 L; semak model anda.')+'</p>';
@@ -952,13 +961,13 @@ function renderCalc(){
     chip('prod','powder',T('可溶粉','Soluble powder','Serbuk larut'),C.prod==='powder')+
     chip('prod','amino',T('氨基酸海藻混配','Amino-seaweed blend','Campuran amino-rumpai laut'),C.prod==='amino')+'</div>';
   if (tk==='drone'){
-    s+='<label class="lbl" for="rateIn">'+T('每英亩用量','Rate per acre','Kadar seekar')+'</label>'+(C.prod==='powder'?'':'<div class="chips">'+
+    s+='<label class="lbl" for="rateIn">'+T('每英亩用量','Rate per acre','Kadar seekar')+'</label>'+(C.prod!=='liquid'?'':'<div class="chips">'+
       chip('rate',950,T('果树 低 950','Fruit trees low 950','Pokok buah rendah 950'),num(C.rate)===950,' small')+
       chip('rate',2840,T('果树 高 2840','Fruit trees high 2840','Pokok buah tinggi 2840'),num(C.rate)===2840,' small')+
       chip('rate',300,T('稻米 低 300','Paddy low 300','Padi rendah 300'),num(C.rate)===300,' small')+
       chip('rate',470,T('稻米 高 470','Paddy high 470','Padi tinggi 470'),num(C.rate)===470,' small')+'</div>')+
       '<div class="row"><input type="text" inputmode="decimal" id="rateIn" name="rateIn" autocomplete="off" value="'+raw(C.rate)+'"><span class="unit">'+unitP()+' / '+T('英亩','acre','ekar')+'</span></div>'+
-      (C.prod==='powder'?'<p class="small">'+T('粉剂浓度差别很大，照包装上的每英亩用量填。','Powders differ a lot in strength; enter the per-acre rate on your packet.','Kekuatan serbuk sangat berbeza; masukkan kadar seekar pada paket anda.')+'</p>':'<p class="small">'+T('这几个数字来自一款泡叶藻液体产品的标签，换算成每英亩。你的产品以瓶上为准。','These numbers come from one rockweed liquid label, converted to per acre. Your own bottle comes first.','Nombor ini daripada label satu produk cecair Ascophyllum, ditukar kepada seekar. Botol anda didahulukan.')+srcBox([12])+'</p>')+
+      (C.prod==='powder'?'<p class="small">'+T('粉剂浓度差别很大，照包装上的每英亩用量填。','Powders differ a lot in strength; enter the per-acre rate on your packet.','Kekuatan serbuk sangat berbeza; masukkan kadar seekar pada paket anda.')+'</p>':C.prod==='amino'?'<p class="small">'+T('氨基酸海藻混配产品差别很大，请照产品标签上的每英亩用量填。','Amino-seaweed blends differ a lot; enter the per-acre rate on your product label.','Campuran amino-rumpai laut sangat berbeza; masukkan kadar seekar pada label produk anda.')+'</p>':C.prod!=='liquid'?'':'<p class="small">'+T('这几个数字来自一款泡叶藻液体产品的标签，换算成每英亩。你的产品以瓶上为准。','These numbers come from one rockweed liquid label, converted to per acre. Your own bottle comes first.','Nombor ini daripada label satu produk cecair Ascophyllum, ditukar kepada seekar. Botol anda didahulukan.')+srcBox([12])+'</p>')+
       '<label class="lbl" for="waterIn">'+T('每英亩喷多少升药水（总量）','Spray volume per acre (total mix)','Isipadu semburan seekar (jumlah campuran)')+'</label>'+
       '<div class="row"><input type="text" inputmode="decimal" id="waterIn" name="waterIn" autocomplete="off" value="'+raw(C.water)+'"><span class="unit">'+T('升 / 英亩','L / acre','L / ekar')+'</span></div>';
   } else if (C.method){
@@ -1000,12 +1009,13 @@ function syncChips(key){
   for (var i=0;i<els.length;i++) els[i].setAttribute('aria-pressed', num(els[i].getAttribute('data-v'))===num(C[key])?'true':'false');
 }
 /* pure calculation, also used by tests */
-var METHODS={foliar:1,drench:1,dip:1}, PRODS={liquid:1,powder:1,amino:1}, SPRAYERS={knap:1,pump:1,drone:1};
+var METHODS=['foliar','drench','dip'], PRODS=['liquid','powder','amino'], SPRAYERS=['knap','pump','drone'], DUNITS=[undefined,'','perL','bei'];
 function calcResult(c){
   /* the one place that decides whether there is a result: the calculator,
      the jar test and the label reader all go through here */
-  if (!c || !METHODS[c.method] || !PRODS[c.prod]) return null;
-  if (c.method==='foliar' && !SPRAYERS[c.sprayer]) return null;
+  if (!c || METHODS.indexOf(c.method)<0 || PRODS.indexOf(c.prod)<0) return null;
+  if (c.method==='foliar' && SPRAYERS.indexOf(c.sprayer)<0) return null;
+  if (DUNITS.indexOf(c.dunit)<0) return null;
   var tank=num(c.tank), n=num(c.n), r={};
   if (c.method==='foliar' && c.sprayer==='drone'){
     var rate=num(c.rate), water=num(c.water);
@@ -1024,7 +1034,7 @@ function calcResult(c){
   r.impossible = (c.prod!=='powder') && (r.perTank >= tank*1000);
   /* very strong for a seaweed spray: not impossible, but worth checking the label */
   r.strong = !r.impossible && r.perL >= 250;
-  if (n>0 && isFinite(r.perTank*n)){ r.total = r.perTank*n; }
+  if (n>0 && isFinite(r.perTank*n)){ r.total = r.perTank*n; if (r.acres) r.totalAcres = r.acres*n; }
   return r;
 }
 function calcOut(){
@@ -1055,7 +1065,7 @@ function calcOut(){
   if (C.method==='drench' && C.prod!=='powder' && r.perL>20) w+='<div class="note warn"><p>'+T('滴灌时至少要1份产品兑50份水（每升不超过20毫升）。','In fertigation, use at least 1 part product to 50 parts water (no more than 20 mL per litre).','Dalam fertigasi, guna sekurang-kurangnya 1 bahagian produk kepada 50 bahagian air (tidak lebih 20 mL seliter).')+'</p>'+srcBox([12])+'</div>';
   if (C.method==='dip' && C.prod!=='powder' && r.perL>7) w+='<div class="note warn"><p>'+T('标签上浸根的范围是每升1–7毫升。','The label range for dipping roots is 1–7 mL per litre.','Julat label untuk celup akar ialah 1–7 mL seliter.')+'</p>'+srcBox([12])+'</div>';
   var big=[];
-  if (num(C.tank)>2000) big.push(C.method==='dip'?T('桶的水量','bucket size','saiz baldi'):T('药桶水量','tank size','saiz tangki'));
+  if (num(C.tank)>2000) big.push(lc(volLbl()));
   if (num(C.n)>200) big.push(C.method==='dip'?T('桶数','number of buckets','bilangan baldi'):T('桶数','number of tanks','bilangan tangki'));
   if (document.getElementById('doseIn') && num(C.dose)>50) big.push(T('每升用量','amount per litre','jumlah seliter'));
   if (document.getElementById('beiIn') && num(C.bei)>0 && num(C.bei)<20) big.push(T('稀释倍数','dilution','cairan'));
@@ -1065,24 +1075,26 @@ function calcOut(){
   if (big.length) w+='<div class="note warn"><p><b>'+T('这些数字比平常大很多，请再看一次：','These numbers are much bigger than usual, please check them: ','Nombor ini jauh lebih besar daripada biasa, sila semak: ')+big.join(T('、',', ',', '))+T('。','.','.')+'</b></p></div>';
   var s=w+'<div class="card result"><p style="margin:0">'+(C.method==='dip'?T('每桶加','Add to each bucket','Masukkan ke setiap baldi'):T('每桶加','Add to each tank','Masukkan ke setiap tangki'))+'</p>'+
     '<p class="big">'+qfmt(r.perTank)+' '+u+'</p>';
-  if (drone) s+='<p>'+T('再加水补满到','then top up with water to','kemudian tambah air hingga')+' '+esc(String(C.tank).trim())+' '+T('升','L','L')+T('。','.','.')+'</p>';
+  if (drone) s+='<p>'+T('再加水补满到','then top up with water to','kemudian tambah air hingga')+' '+esc(String(C.tank).trim())+' '+T('升混好的药水','L of finished spray','L semburan siap')+T('。','.','.')+'</p>';
   var vv=(C.prod==='powder')?'w/v':'v/v';
   s+='<p>'+T('浓度','Strength','Kekuatan')+colon()+(r.bei?'<b>'+(LANG==='zh'?qfmt(r.bei)+'倍':'1:'+qfmt(r.bei))+'</b> = ':'')+qfmt(r.perL)+' '+u+' / '+T('升','L','L')+' ≈ '+qfmt(r.pct)+'% '+vv+'</p>';
   s+='<p class="small">'+(drone
     ? T('无人机按每升“混好的药水”计算（含产品）。','For a drone this is per litre of finished spray (product included).','Untuk dron, ini bagi setiap liter semburan siap (termasuk produk).')
     : T('按每升水计算，产品另外加进水里，和标签的稀释方法一样；百分比是近似值。','This is per litre of water, with the product added on top of the water, the way labels give dilutions; the % is approximate.','Ini bagi setiap liter air, dengan produk ditambah ke dalam air, seperti cara label memberi cairan; peratusnya anggaran.'))+'</p>';
   if (C.prod!=='powder' && r.perTank<=60) s+='<p>'+T('约等于','About','Lebih kurang')+' '+qfmt(r.perTank/5)+' '+T('茶匙（每茶匙约5毫升）。量准一点用针筒或量杯更好。','teaspoons (about 5 mL each). A syringe or measuring cup is more accurate.','sudu teh (kira-kira 5 mL setiap satu). Picagari atau cawan penyukat lebih tepat.')+'</p>';
-  if (r.acres) s+='<p>'+T('一桶喷','One tank covers','Satu tangki meliputi')+' '+qfmt(r.acres)+' '+T('英亩','acre','ekar')+'</p>';
+  if (r.acres) s+='<p>'+T('一桶喷','One tank covers','Satu tangki meliputi')+' '+qfmt(r.acres)+' '+acreW(r.acres)+'</p>';
   if (r.total===undefined && String(C.n||'').trim()!=='' && !unreadable(C.n)) s+='<p>'+(C.method==='dip'?T('桶数要大于0才能算总量。','Enter more than 0 buckets to see the total.','Masukkan lebih daripada 0 baldi untuk melihat jumlah.'):T('桶数要大于0才能算总量。','Enter more than 0 tanks to see the total.','Masukkan lebih daripada 0 tangki untuk melihat jumlah.'))+'</p>';
   if (r.total!==undefined){
     s+='<p>'+T('总共需要','Total needed','Jumlah diperlukan')+colon()+'<b>'+qfmt(r.total)+' '+u+'</b>';
     if (C.prod!=='powder') s+=' ≈ '+qfmt(r.total/1000)+' '+T('瓶（1升装）','bottles (1 L)','botol (1 L)');
     s+='</p>';
+    if (r.totalAcres && num(C.n)!==1) s+='<p>'+T('全部','All','Semua')+' '+esc(String(C.n).trim())+' '+T('桶共喷','tanks cover','tangki meliputi')+' <b>'+qfmt(r.totalAcres)+' '+acreW(r.totalAcres)+'</b></p>';
   }
   s+='</div>';
   if (drone) s+='<div class="note"><p>'+T('无人机每英亩喷的水很少，所以药水比背负式浓得多；要看的是“每英亩用量”。先确认你的产品标签允许无人机或低容量喷施。','A drone sprays little water per acre, so its mix is much stronger than a knapsack mix; what counts is the amount per acre. Check that your product label allows drone or low-volume spraying.','Dron menyembur sedikit air seekar, jadi campurannya jauh lebih pekat daripada penyembur galas; yang penting ialah jumlah seekar. Pastikan label produk anda membenarkan semburan dron atau isipadu rendah.')+'</p></div>';
-  if (r.strong) s+='<p class="small">'+T('浓度这么高时，请按产品标签上的混配顺序做，并确认产品加水的总量不超过药桶。混好当天喷完。','At this strength, follow the mixing order on your product label, and make sure the product plus water does not go over the tank size. Spray the same day.','Pada kekuatan ini, ikut turutan campuran pada label produk anda, dan pastikan produk dan air tidak melebihi saiz tangki. Sembur pada hari yang sama.')+'</p>';
-  else s+='<p class="small">'+T('先装半桶水开搅拌，再加海藻精，最后补满水。混好当天喷完。','Fill half the tank and start stirring, add the seaweed, then top up. Spray the same day.','Isi separuh tangki dan mula kacau, masukkan rumpai laut, kemudian penuhkan. Sembur pada hari yang sama.')+'</p>';
+  if (r.strong) s+='<p class="small">'+T('浓度这么高时，请按产品标签上的混配顺序做，并确认产品加水的总量不超过药桶。混好当天喷完。','At this strength, follow the mixing order on your product label, and make sure the product plus water fits in your '+(C.method==='dip'?'bucket':'tank')+'. Spray the same day.','Pada kekuatan ini, ikut turutan campuran pada label produk anda, dan pastikan produk dan air muat dalam '+(C.method==='dip'?'baldi':'tangki')+' anda. Sembur pada hari yang sama.')+'</p>';
+  else if (drone) s+='<p class="small">'+T('先装约一半的水并开搅拌，再加海藻精，最后加水补满到','Put in about half the water and start stirring, add the seaweed, then top up with water to','Masukkan kira-kira separuh air dan mula kacau, masukkan rumpai laut, kemudian tambah air hingga')+' '+esc(String(C.tank).trim())+' '+T('升混好的药水。混好当天喷完。','L of finished spray. Spray the same day.','L semburan siap. Sembur pada hari yang sama.')+'</p>';
+  else s+='<p class="small">'+T('先倒入','Pour in about half of the','Tuang kira-kira separuh daripada')+' '+esc(String(C.tank).trim())+' '+T('升水的一半并开搅拌，再加海藻精，最后倒入其余的水。','L of water and start stirring, add the seaweed, then pour in the rest of the water.','L air dan mula kacau, masukkan rumpai laut, kemudian tuang baki air.')+(C.method==='dip'?T('当天用完。','Use it the same day.','Guna pada hari yang sama.'):T('混好当天喷完。','Spray the same day.','Sembur pada hari yang sama.'))+'</p>';
   out.innerHTML=s;
   var jt=document.getElementById('jarDose'); if (jt) jt.innerHTML=jarText();
 }
