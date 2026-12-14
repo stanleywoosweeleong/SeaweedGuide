@@ -34,12 +34,13 @@ function sameBytes(a, b){
   return true;
 }
 
-/* Fetch one file past the HTTP cache and store it. Resolves true only when a
-   copy was already cached and the new one differs. Errors and non-200
-   responses leave the cache alone, so a 404/503 can never replace the app. */
+/* Fetch one file past the HTTP cache and store it. Resolves "changed" when a
+   copy was already cached and the new one differs, "same" when it was stored,
+   "fail" on any error. Errors and non-200 responses leave the cache alone, so
+   a 404/503 can never replace the app. */
 function refresh(url){
   return fetch(url, { cache: "no-cache" }).then(function(res){
-    if (!res || !res.ok) return false;
+    if (!res || !res.ok) return "fail";
     return caches.open(CACHE).then(function(c){
       return c.match(url).then(function(old){
         return Promise.all([
@@ -47,23 +48,32 @@ function refresh(url){
           res.clone().arrayBuffer()
         ]).then(function(b){
           var changed = !!b[0] && !sameBytes(b[0], b[1]);
-          return c.put(url, res).then(function(){ return changed; });
+          return c.put(url, res).then(function(){ return changed ? "changed" : "same"; });
         });
       });
     });
-  }).catch(function(){ return false; });
+  }).catch(function(){ return "fail"; });
 }
 
-function refreshShell(){
-  return Promise.all(SHELL.map(refresh)).then(function(changed){
-    return changed[SHELL.indexOf(INDEX)];
+var OTHERS = SHELL.filter(function(u){ return u !== INDEX; });
+function refreshOthers(){ return Promise.all(OTHERS.map(refresh)); }
+/* only files not yet in the cache (e.g. after an install that lost one) */
+function fillMissing(){
+  return caches.open(CACHE).then(function(c){
+    return Promise.all(OTHERS.map(function(u){ return c.match(u).then(function(hit){ return hit ? null : refresh(u); }); }));
   });
 }
 
-/* install: precache, then take over at once. Safe because the cache name is
-   stable — a new worker never strands an open page on a deleted cache. */
+/* install: the app itself must be in the cache before this worker is allowed
+   to take over; if index.html can't be fetched, installing fails and the
+   browser simply tries again on the next visit. Safe to take over at once
+   because the cache name is stable. */
 self.addEventListener("install", function(e){
-  e.waitUntil(refreshShell().then(function(){ return self.skipWaiting(); }));
+  e.waitUntil(
+    refresh(INDEX).then(function(st){
+      if (st === "fail") return fromCache(INDEX).then(function(hit){ if (!hit) throw new Error("index.html not cached"); });
+    }).then(refreshOthers).then(function(){ return self.skipWaiting(); })
+  );
 });
 
 /* activate: delete only THIS app's other caches (e.g. old versioned ones).
@@ -93,6 +103,13 @@ self.addEventListener("fetch", function(e){
   if (url.origin !== self.location.origin) return;
   if (req.url.indexOf(SCOPE) !== 0) return;
 
+  /* the app itself: the root of this folder and index.html */
+  var appPage = (req.url.split(/[?#]/)[0] === SCOPE || req.url.split(/[?#]/)[0] === SCOPE + "index.html");
+  if (req.mode === "navigate" && !appPage){
+    /* any other page in this folder (e.g. the dated copy): network, then its own saved copy */
+    e.respondWith(fetch(req).catch(function(){ return fromCache(req).then(function(hit){ return hit || fromCache(INDEX); }); }));
+    return;
+  }
   if (req.mode === "navigate"){
     e.respondWith(
       fromCache(INDEX).then(function(hit){
@@ -123,15 +140,18 @@ self.addEventListener("fetch", function(e){
   );
 });
 
-/* "check" from a page: refresh the shell and, if index.html changed, tell
-   every open window so each can offer a reload. */
+/* "check" from a page: fetch only index.html. If it changed, refresh the
+   other shell files too (a new deploy) and tell every open window so each can
+   offer a reload; otherwise just fill in any file missing from the cache. */
 self.addEventListener("message", function(e){
   if (e.data !== "check") return;
   e.waitUntil(
-    refreshShell().then(function(changed){
-      if (!changed) return;
-      return self.clients.matchAll({ type: "window" }).then(function(list){
-        list.forEach(function(c){ c.postMessage("updated"); });
+    refresh(INDEX).then(function(st){
+      if (st !== "changed") return fillMissing();
+      return refreshOthers().then(function(){
+        return self.clients.matchAll({ type: "window" }).then(function(list){
+          list.forEach(function(c){ c.postMessage("updated"); });
+        });
       });
     })
   );

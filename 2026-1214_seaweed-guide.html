@@ -2,6 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>海藻精通 · Seaweed Extract Guide · Panduan Ekstrak Rumpai Laut</title>
 <meta name="description" content="海藻精怎么用：来源、制法、榴莲各时期用法、何时暂停、混药禁忌与瓶测。Seaweed extract guide for Malaysian farmers: sources, how it is made, use by growth stage, when to pause, tank-mix rules. By Woo Brothers.">
@@ -699,10 +700,11 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 var APPURL = 'https://stanleywoosweeleong.github.io/SeaweedGuide/';
 
 /* sources: small inline collapsible list */
-function refLi(n){ var r=REFS[n]; return '<li><span class="rn">'+n+'.</span><span>'+esc(r[0])+' <a href="'+r[1]+'" target="_blank" rel="noopener">'+T('打开','Open','Buka')+'</a></span></li>'; }
+function refLi(n){ var r=REFS[n]; if (!r) return ''; return '<li><span class="rn">'+n+'.</span><span>'+esc(r[0])+' <a href="'+r[1]+'" target="_blank" rel="noopener">'+T('打开','Open','Buka')+'</a></span></li>'; }
 function srcBox(arr){
   if (!arr || !arr.length) return '';
-  var a=[]; arr.forEach(function(n){ if (a.indexOf(n)<0) a.push(n); }); a.sort(function(x,y){ return x-y; });
+  var a=[]; arr.forEach(function(n){ if (REFS[n] && a.indexOf(n)<0) a.push(n); }); a.sort(function(x,y){ return x-y; });
+  if (!a.length) return '';
   var s='<details class="srcd"><summary>'+L(U.src)+' '+a.join(' · ')+'</summary><ol class="rl">';
   for (var i=0;i<a.length;i++) s+=refLi(a[i]);
   return s+'</ol></details>';
@@ -733,6 +735,8 @@ function num(v){
 function raw(v){ return (v===undefined||v===null)?'':esc(v); }
 function unreadable(v){ return v!==undefined && v!==null && String(v).trim()!=='' && !isFinite(num(v)); }
 function badNumMsg(){ return T('有个数字看不懂。小数请用点，例如 2.5，不要用逗号。','A number can’t be read. Use a dot for decimals, for example 2.5, not a comma.','Satu nombor tidak dapat dibaca. Guna titik untuk perpuluhan, contohnya 2.5, bukan koma.'); }
+/* amounts: whole numbers from 10 up, one decimal from 1, two significant figures below 1 (0.04 stays 0.04) */
+function qfmt(n){ if(!isFinite(n)) return '–'; var a=Math.abs(n); if (a>=1000) return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); if (a>=10) return fmt(n,0); if (a>=1) return fmt(n,1); if (a===0) return '0'; return String(Number(n.toPrecision(2))); }
 function fmt(n,d){ if(!isFinite(n)) return '–'; var p=Math.pow(10,d===undefined?1:d); var r=Math.round(n*p)/p; return String(r); }
 
 function chip(group, val, label, on, extra){
@@ -994,8 +998,9 @@ function calcResult(c){
     if (!(tank>0 && dose>0)) return null;
     r.perTank = dose*tank; r.perL = dose;
   }
+  if (!isFinite(r.perTank) || !isFinite(r.perL)) return null;
   r.pct = r.perL/10;
-  if (n>0){ r.total = r.perTank*n; }
+  if (n>0 && isFinite(r.perTank*n)){ r.total = r.perTank*n; }
   return r;
 }
 function calcOut(){
@@ -1008,20 +1013,27 @@ function calcOut(){
     return;
   }
   var s='<div class="card result"><p style="margin:0">'+(C.method==='dip'?T('每桶加','Add to each bucket','Masukkan ke setiap baldi'):T('每桶加','Add to each tank','Masukkan ke setiap tangki'))+'</p>'+
-    '<p class="big">'+fmt(r.perTank, r.perTank<10?1:0)+' '+u+'</p>';
-  s+='<p>'+T('浓度','Strength','Kekuatan')+colon()+fmt(r.perL,2)+' '+u+' / '+T('升','L','L')+' ≈ '+fmt(r.pct,2)+'%</p>';
-  if (C.prod!=='powder' && r.perTank<=60) s+='<p>'+T('约等于','About','Lebih kurang')+' '+fmt(r.perTank/5,1)+' '+T('茶匙（每茶匙约5毫升）。量准一点用针筒或量杯更好。','teaspoons (about 5 mL each). A syringe or measuring cup is more accurate.','sudu teh (kira-kira 5 mL setiap satu). Picagari atau cawan penyukat lebih tepat.')+'</p>';
-  if (r.acres) s+='<p>'+T('一桶喷','One tank covers','Satu tangki meliputi')+' '+fmt(r.acres,2)+' '+T('英亩','acre','ekar')+'</p>';
+    '<p class="big">'+qfmt(r.perTank)+' '+u+'</p>';
+  s+='<p>'+T('浓度','Strength','Kekuatan')+colon()+qfmt(r.perL)+' '+u+' / '+T('升','L','L')+' ≈ '+qfmt(r.pct)+'%</p>';
+  if (C.prod!=='powder' && r.perTank<=60) s+='<p>'+T('约等于','About','Lebih kurang')+' '+qfmt(r.perTank/5)+' '+T('茶匙（每茶匙约5毫升）。量准一点用针筒或量杯更好。','teaspoons (about 5 mL each). A syringe or measuring cup is more accurate.','sudu teh (kira-kira 5 mL setiap satu). Picagari atau cawan penyukat lebih tepat.')+'</p>';
+  if (r.acres) s+='<p>'+T('一桶喷','One tank covers','Satu tangki meliputi')+' '+qfmt(r.acres)+' '+T('英亩','acre','ekar')+'</p>';
   if (r.total!==undefined){
-    s+='<p>'+T('总共需要','Total needed','Jumlah diperlukan')+colon()+'<b>'+fmt(r.total, r.total<10?1:0)+' '+u+'</b>';
-    if (C.prod!=='powder') s+=' ≈ '+fmt(r.total/1000,2)+' '+T('瓶（1升装）','bottles (1 L)','botol (1 L)');
+    s+='<p>'+T('总共需要','Total needed','Jumlah diperlukan')+colon()+'<b>'+qfmt(r.total)+' '+u+'</b>';
+    if (C.prod!=='powder') s+=' ≈ '+qfmt(r.total/1000)+' '+T('瓶（1升装）','bottles (1 L)','botol (1 L)');
     s+='</p>';
   }
   s+='</div>';
   if (C.method==='foliar' && C.sprayer==='drone') s+='<div class="note"><p>'+T('无人机每英亩喷的水很少，所以药水比背负式浓得多；要看的是“每英亩用量”。先确认你的产品标签允许无人机或低容量喷施。','A drone sprays little water per acre, so its mix is much stronger than a knapsack mix; what counts is the amount per acre. Check that your product label allows drone or low-volume spraying.','Dron menyembur sedikit air seekar, jadi campurannya jauh lebih pekat daripada penyembur galas; yang penting ialah jumlah seekar. Pastikan label produk anda membenarkan semburan dron atau isipadu rendah.')+'</p></div>';
-  else if (C.method==='foliar' && r.perL>5) s+='<div class="note"><p>'+T('这比多数标签的叶面用量浓。多用不等于更好，浓度太高反而可能抑制生长或伤叶。','This is stronger than most labels’ foliar rates. More is not better: too strong can hold growth back or harm leaves.','Ini lebih pekat daripada kadar semburan daun kebanyakan label. Lebih banyak tidak semestinya lebih baik: terlalu pekat boleh menyekat pertumbuhan atau merosakkan daun.')+'</p>'+srcBox([17,18,12])+'</div>';
-  if (C.method==='drench' && r.perL>20) s+='<div class="note"><p>'+T('滴灌时至少要1份产品兑50份水（每升不超过20毫升）。','In fertigation, use at least 1 part product to 50 parts water (no more than 20 mL per litre).','Dalam fertigasi, guna sekurang-kurangnya 1 bahagian produk kepada 50 bahagian air (tidak lebih 20 mL seliter).')+'</p>'+srcBox([12])+'</div>';
-  if (C.method==='dip' && r.perL>7) s+='<div class="note"><p>'+T('标签上浸根的范围是每升1–7毫升。','The label range for dipping roots is 1–7 mL per litre.','Julat label untuk celup akar ialah 1–7 mL seliter.')+'</p>'+srcBox([12])+'</div>';
+  else if (C.method==='foliar' && C.prod!=='powder' && r.perL>5) s+='<div class="note"><p>'+T('这比多数标签的叶面用量浓。多用不等于更好，浓度太高反而可能抑制生长或伤叶。','This is stronger than most labels’ foliar rates. More is not better: too strong can hold growth back or harm leaves.','Ini lebih pekat daripada kadar semburan daun kebanyakan label. Lebih banyak tidak semestinya lebih baik: terlalu pekat boleh menyekat pertumbuhan atau merosakkan daun.')+'</p>'+srcBox([17,18,12])+'</div>';
+  if (C.method==='drench' && C.prod!=='powder' && r.perL>20) s+='<div class="note"><p>'+T('滴灌时至少要1份产品兑50份水（每升不超过20毫升）。','In fertigation, use at least 1 part product to 50 parts water (no more than 20 mL per litre).','Dalam fertigasi, guna sekurang-kurangnya 1 bahagian produk kepada 50 bahagian air (tidak lebih 20 mL seliter).')+'</p>'+srcBox([12])+'</div>';
+  if (C.method==='dip' && C.prod!=='powder' && r.perL>7) s+='<div class="note"><p>'+T('标签上浸根的范围是每升1–7毫升。','The label range for dipping roots is 1–7 mL per litre.','Julat label untuk celup akar ialah 1–7 mL seliter.')+'</p>'+srcBox([12])+'</div>';
+  var big=[];
+  if (num(C.tank)>2000) big.push(C.method==='dip'?T('桶的水量','bucket size','saiz baldi'):T('药桶水量','tank size','saiz tangki'));
+  if (num(C.n)>200) big.push(C.method==='dip'?T('桶数','number of buckets','bilangan baldi'):T('桶数','number of tanks','bilangan tangki'));
+  if (document.getElementById('doseIn') && num(C.dose)>50) big.push(T('每升用量','amount per litre','jumlah seliter'));
+  if (document.getElementById('rateIn') && num(C.rate)>10000) big.push(T('每英亩用量','rate per acre','kadar seekar'));
+  if (document.getElementById('waterIn') && num(C.water)>200) big.push(T('每英亩水量','water per acre','air seekar'));
+  if (big.length) s+='<div class="note"><p><b>'+T('这些数字比平常大很多，请再看一次：','These numbers are much bigger than usual, please check them: ','Nombor ini jauh lebih besar daripada biasa, sila semak: ')+big.join(T('、',', ',', '))+T('。','.','.')+'</b></p></div>';
   s+='<p class="small">'+T('先装半桶水开搅拌，再加海藻精，最后补满水。混好当天喷完。','Fill half the tank and start stirring, add the seaweed, then top up. Spray the same day.','Isi separuh tangki dan mula kacau, masukkan rumpai laut, kemudian penuhkan. Sembur pada hari yang sama.')+'</p>';
   out.innerHTML=s;
   var jt=document.getElementById('jarDose'); if (jt) jt.innerHTML=jarText();
@@ -1031,7 +1043,7 @@ function calcOut(){
 function jarText(){
   var r=calcResult(C);
   if (!r || !C.prod) return T('在“计算”里填好用量，这里会告诉你1升水该放多少。','Fill in the amount under Dose, and this shows how much goes in the 1 L bottle.','Isi jumlah di bahagian Dos, dan ini menunjukkan berapa masuk ke botol 1 L.');
-  return T('照你在“计算”里的设定：1升水里放','With your Dose settings: put','Ikut tetapan Dos anda: masukkan')+' <b>'+fmt(r.perL,2)+' '+unitP()+'</b> '+T('海藻精，其他产品也按每升用量放。','seaweed in the 1 L bottle, and the other products at their rate per litre too.','rumpai laut ke dalam botol 1 L, dan produk lain juga ikut kadar seliter.');
+  return T('照你在“计算”里的设定：1升水里放','With your Dose settings: put','Ikut tetapan Dos anda: masukkan')+' <b>'+qfmt(r.perL)+' '+unitP()+'</b> '+T('海藻精，其他产品也按每升用量放。','seaweed in the 1 L bottle, and the other products at their rate per litre too.','rumpai laut ke dalam botol 1 L, dan produk lain juga ikut kadar seliter.');
 }
 function renderMix(){
   var s='<h2 style="margin-top:.3rem">'+T('能不能和海藻精同桶？','Can it go in the same tank as seaweed?','Boleh dicampur dalam tangki yang sama?')+'</h2>';
@@ -1063,8 +1075,8 @@ function labelAnalysis(v, c){
   if (g('on')>0) out.push(T('有机氮','Organic nitrogen','Nitrogen organik')+' '+fmt(g('on'),0)+' '+T('克/升 × 6.25 ≈','g/L × 6.25 ≈','g/L × 6.25 ≈')+' '+fmt(g('on')*6.25,0)+' '+T('克/升蛋白质','g/L protein','g/L protein')+(g('pep')>0?T('，标签写','; the label says','; label menyatakan')+' '+fmt(g('pep'),0)+T('，大致吻合。',', roughly consistent.',', lebih kurang sepadan.'):T('。','.','.')));
   if (g('om')>0 && g('pep')>0 && g('om')<g('pep')) out.push(T('注意：有机质','Note: organic matter','Perhatian: bahan organik')+' '+fmt(g('om'),0)+' '+T('比蛋白多肽','is lower than protein peptide','lebih rendah daripada peptida protein')+' '+fmt(g('pep'),0)+T('还低，看起来不太合理，可能是用不同方法测的。可以问供应商用的是什么方法。','. That looks odd and may come from different test methods; you could ask the supplier which method they used.','. Ini kelihatan pelik dan mungkin daripada kaedah ujian berbeza; anda boleh tanya pembekal kaedah apa yang digunakan.'));
   if (isFinite(perL)){
-    ['mn','zn'].forEach(function(k){ if (g(k)>0) out.push((k==='mn'?T('锰','Manganese','Mangan'):T('锌','Zinc','Zink'))+colon()+fmt(g(k)*perL,1)+' '+T('毫克/升喷液','mg per litre of spray','mg seliter semburan')+T('（按你“计算”里的',' (at your Dose setting of',' (pada tetapan Dos')+' '+fmt(perL,2)+' mL/L'+T('）',')',')')); });
-    if (g('on')>0 && tank>0) out.push(T('每桶带入有机氮约','Each tank carries about','Setiap tangki membawa kira-kira')+' '+fmt(g('on')*perL*tank/1000, g('on')*perL*tank/1000<1?2:1)+' '+T('克。这是氮，所以催花前一个月起停用。','g of organic nitrogen. That is nitrogen, so stop this product from a month before flower induction.','g nitrogen organik. Itu nitrogen, jadi hentikan produk ini mulai sebulan sebelum aruhan bunga.'));
+    ['mn','zn'].forEach(function(k){ if (g(k)>0) out.push((k==='mn'?T('锰','Manganese','Mangan'):T('锌','Zinc','Zink'))+colon()+qfmt(g(k)*perL)+' '+T('毫克/升喷液','mg per litre of spray','mg seliter semburan')+T('（按你“计算”里的',' (at your Dose setting of',' (pada tetapan Dos')+' '+qfmt(perL)+' mL/L'+T('）',')',')')); });
+    if (g('on')>0 && tank>0) out.push(T('每桶带入有机氮约','Each tank carries about','Setiap tangki membawa kira-kira')+' '+qfmt(g('on')*perL*tank/1000)+' '+T('克。这是氮，所以催花前一个月起停用。','g of organic nitrogen. That is nitrogen, so stop this product from a month before flower induction.','g nitrogen organik. Itu nitrogen, jadi hentikan produk ini mulai sebulan sebelum aruhan bunga.'));
   }
   return out;
 }
@@ -1188,8 +1200,8 @@ function applyFs(){ var f=num(store.get('fs')); if(!(f>=0&&f<=2)) f=0; document.
 function onChip(e){
   var b=e.target.closest ? e.target.closest('.chip[data-g]') : null; if(!b) return;
   var g=b.getAttribute('data-g'), v=b.getAttribute('data-v');
-  if (g==='method'){ if (C.method!==v){ C.method=v; C.tank=''; C.dose=''; if (v!=='foliar') C.sprayer=''; } }
-  else if (g==='sprayer'){ if (C.sprayer!==v){ C.sprayer=v; C.tank=''; } }
+  if (g==='method'){ if (C.method!==v){ C.method=v; C.tank=''; C.dose=''; C.rate=''; C.water=''; if (v!=='foliar') C.sprayer=''; } }
+  else if (g==='sprayer'){ if (C.sprayer!==v){ C.sprayer=v; C.tank=''; C.rate=''; C.water=''; } }
   else if (g==='prod'){ if (C.prod!==v){ C.prod=v; C.dose=''; C.rate=''; } }
   else if (g==='tank'||g==='dose'||g==='rate'){ C[g]=v; }
   else return;
@@ -1226,13 +1238,16 @@ function init(){
   applyLang();
   if (FIRST_LAUNCH){ showLangPick(true); $('#langpick').focus(); }
   if ('serviceWorker' in navigator && location.protocol!=='file:'){
-    var askForUpdate=function(){
+    var lastAsk=0;
+    var askForUpdate=function(force){
       if (navigator.onLine===false) return;
+      var now=Date.now(); if (force!==true && now-lastAsk<600000) return; lastAsk=now;
       navigator.serviceWorker.ready.then(function(reg){ if (reg.active) reg.active.postMessage('check'); }).catch(function(){});
     };
     navigator.serviceWorker.addEventListener('message', function(e){ if (e.data==='updated') $('#toast').hidden=false; });
-    window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').then(askForUpdate).catch(function(){}); });
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').then(function(){ askForUpdate(true); }).catch(function(){}); });
     document.addEventListener('visibilitychange', function(){ if (document.visibilityState==='visible') askForUpdate(); });
+    window.addEventListener('online', function(){ askForUpdate(); });
   }
 }
 init();
