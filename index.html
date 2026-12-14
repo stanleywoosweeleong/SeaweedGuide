@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>海藻精通 · Seaweed Extract Guide · Panduan Ekstrak Rumpai Laut</title>
-<meta name="description" content="海藻精怎么用：来源、制法、榴莲各时期用法、何时暂停、混药禁忌与瓶测。Seaweed extract guide for Malaysian farmers: sources, how it is made, use by growth stage, when to pause, tank-mix rules.">
+<meta name="description" content="海藻精怎么用：来源、制法、榴莲各时期用法、何时暂停、混药禁忌与瓶测。Seaweed extract guide for Malaysian farmers: sources, how it is made, use by growth stage, when to pause, tank-mix rules. By Woo Brothers.">
 <meta name="theme-color" content="#14696E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="海藻精通 · Seaweed Extract Guide">
@@ -129,6 +129,9 @@ li>a[target]{white-space:nowrap}
 /* a source line that belongs to a group of cards sits right under the last card */
 .icard+details.srcd,.note+details.srcd{margin-top:-.3rem}
 .foot{margin-top:1.5rem;font-size:.95rem}
+.wb-row{margin:.5rem 0 .6rem;font-size:1rem;font-weight:600;color:var(--ink)}.wb-link{font-weight:800;color:var(--sea2);white-space:nowrap}
+.shbtns{display:grid;gap:.5rem;margin:.6rem 0 .2rem}.shbtns .btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;width:100%}
+.shst{min-height:1.4em;margin:.2rem 0;color:#1F7A45;font-weight:700}.shst.err{color:var(--stop)}
 a{color:var(--sea2)}
 p.small,.small{font-size:.95rem}
 details.srcd{border:0;background:none;margin:.25rem 0 0;border-radius:0}
@@ -156,6 +159,7 @@ ol.rl .rn{text-align:right;font-variant-numeric:tabular-nums}
   <section class="tab" id="tab-calc" hidden></section>
   <section class="tab" id="tab-mix" hidden></section>
   <section class="tab" id="tab-learn" hidden></section>
+  <p class="wb-row" id="wbrow"><span class="wb-more">更多应用：</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
 </main>
 <nav id="nav"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
@@ -1099,20 +1103,34 @@ function renderLearn(){
   s+='</ol></div></details>';
   /* share */
   s+='<h2>'+T('分享给农友','Share with other farmers','Kongsi dengan petani lain')+'</h2><div class="qr">'+$('#qrsvg').innerHTML+'<div><p>'+T('扫码打开，或用 WhatsApp 分享。可以先改下面的文字。','Scan to open, or share on WhatsApp. You can edit the text below first.','Imbas untuk buka, atau kongsi di WhatsApp. Anda boleh ubah teks di bawah dahulu.')+'</p></div></div>'+
-    '<textarea id="shareTxt" aria-label="share">'+esc(T('海藻精通：海藻精怎么用、什么时候不能用、和什么不能混。离线也能用。','Seaweed Extract Guide: how to use seaweed extract, when not to, and what not to mix it with. Works offline.','Panduan Ekstrak Rumpai Laut: cara guna ekstrak rumpai laut, bila tidak boleh, dan apa yang tidak boleh dicampur. Boleh guna luar talian.')+'\n'+APPURL)+'</textarea>'+
-    '<p><button type="button" class="btn wa" id="shareWa">WhatsApp</button></p>';
+    '<div id="wbslot"></div>'+
+    '<textarea id="shareTxt" aria-label="share">'+esc(shareDefault())+'</textarea>'+
+    '<div class="shbtns"><a class="btn wa" id="shareWa" href="https://wa.me/?text='+encodeURIComponent(shareDefault())+'" target="_blank" rel="noopener">'+T('分享到 WhatsApp','Share on WhatsApp','Kongsi di WhatsApp')+'</a>'+
+    '<button type="button" class="btn ghost" id="shareCopy">'+T('复制链接','Copy link','Salin pautan')+'</button></div>'+
+    '<p id="shareStatus" class="small shst" role="status" aria-live="polite"></p>';
   var d=new Date(document.lastModified), pad=function(n){return (n<10?'0':'')+n;};
   var ds=isNaN(d)?'':d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
   s+='<p class="foot">'+L(U.updated)+colon()+ds+'</p>';
+  parkWb();
   $('#tab-learn').innerHTML=s;
+  placeWb();
   var ins=document.querySelectorAll('#tab-learn input[data-lab]');
   for (var j=0;j<ins.length;j++) ins[j].oninput=function(){ var vv=labelVals(); vv[this.getAttribute('data-lab')]=this.value; store.set('label',JSON.stringify(vv)); renderLabelOut(); };
   $('#labelClr').onclick=function(){ store.set('label','{}'); renderLearnKeepScroll(); };
-  $('#shareWa').onclick=function(){ window.open('https://wa.me/?text='+encodeURIComponent($('#shareTxt').value),'_blank'); };
-  $('#shareTxt').addEventListener('input', fitShare);
+  $('#shareTxt').addEventListener('input', function(){ $('#shareWa').href='https://wa.me/?text='+encodeURIComponent(this.value); fitShare(); });
+  $('#shareCopy').onclick=function(){
+    var ok=T('链接已复制','Link copied','Pautan disalin'), no=T('无法自动复制。请长按下面的链接手动复制。','Couldn’t copy automatically. Press and hold the link in the box above to copy it.','Tidak dapat menyalin secara automatik. Tekan lama pautan dalam kotak di atas untuk menyalinnya.');
+    var fb=function(){ var t=$('#shareTxt'), v=t.value, k=v.indexOf(APPURL); t.focus(); if(k>=0) t.setSelectionRange(k,k+APPURL.length); else t.select(); var done=false; try{ done=document.execCommand('copy'); }catch(e){} sayShare(done?ok:no,!done); };
+    try { navigator.clipboard.writeText(APPURL).then(function(){ sayShare(ok); }, fb); } catch(e){ fb(); }
+  };
   fitShare();
   renderLabelOut();
 }
+function shareDefault(){ return T('海藻精通：海藻精怎么用、什么时候不能用、和什么不能混。离线也能用。','Seaweed Extract Guide: how to use seaweed extract, when not to, and what not to mix it with. Works offline.','Panduan Ekstrak Rumpai Laut: cara guna ekstrak rumpai laut, bila tidak boleh, dan apa yang tidak boleh dicampur. Boleh guna luar talian.')+'\n'+APPURL; }
+/* Woo Brothers row: a plain link that is in the page's HTML before any script runs; moved into the share box */
+function placeWb(){ var w=document.getElementById('wbrow'), slot=document.getElementById('wbslot'); if(!w) return; var m=w.querySelector('.wb-more'); if(m){ m.textContent=T('更多应用：','More apps:','Lagi aplikasi:'); var sp=m.nextSibling; if(sp&&sp.nodeType===3) sp.nodeValue=T('',' ',' '); } if(slot) slot.appendChild(w); }
+function parkWb(){ var w=document.getElementById('wbrow'); if(w && w.parentNode && w.parentNode.id==='wbslot') document.querySelector('main').appendChild(w); }
+function sayShare(m, err){ var p=document.getElementById('shareStatus'); if(!p) return; p.className='small shst'+(err?' err':''); p.textContent=m; }
 /* share box grows to show all its text, including the whole link */
 function fitShare(){ var t=document.getElementById('shareTxt'); if(!t||!t.offsetParent) return; t.style.height='auto'; t.style.height=(t.scrollHeight+4)+'px'; }
 function renderLearnKeepScroll(){ var y=window.scrollY; renderLearn(); window.scrollTo(0,y); }
