@@ -71,6 +71,29 @@ function lastFull(){
   return caches.open(CACHE).then(function(c){ return c.match(STAMP); })
     .then(function(r){ return r ? r.text().then(Number) : 0; }).catch(function(){ return 0; });
 }
+/* An install that brought a new index.html leaves this marker, so that once
+   the new worker is active it can still tell open windows to offer a reload
+   (the worker may be stopped between install and activate, so it is kept in
+   the cache, not in a variable). */
+var PENDING = new URL("./__pending-update", self.registration.scope).href;
+function setPending(){
+  return caches.open(CACHE).then(function(c){ return c.put(PENDING, new Response("1")); }).catch(function(){});
+}
+function takePending(){
+  return caches.open(CACHE).then(function(c){
+    return c.match(PENDING).then(function(hit){ return hit ? c.delete(PENDING).then(function(){ return true; }) : false; });
+  }).catch(function(){ return false; });
+}
+function tellWindows(){
+  return self.clients.matchAll({ type: "window" }).then(function(list){
+    list.forEach(function(c){ c.postMessage("updated"); });
+  });
+}
+/* store a copy in our cache and keep the event alive until it is written */
+function keep(e, key, res){
+  e.waitUntil(caches.open(CACHE).then(function(c){ return c.put(key, res); }).catch(function(){}));
+}
+
 function markFull(ok){
   if (!ok) return;
   return caches.open(CACHE).then(function(c){ return c.put(STAMP, new Response(String(Date.now()))); });
@@ -101,6 +124,7 @@ function fillMissing(){
 self.addEventListener("install", function(e){
   e.waitUntil(
     refresh(INDEX).then(function(st){
+      if (st === "changed") return setPending();
       if (st === "fail") return fromCache(INDEX).then(function(hit){ if (!hit) throw new Error("index.html not cached"); });
     }).then(refreshOthers).then(markFull).then(function(){ return self.skipWaiting(); })
   );
@@ -116,6 +140,7 @@ self.addEventListener("activate", function(e){
         return (k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE) ? caches.delete(k) : null;
       }));
     }).then(function(){ return self.clients.claim(); })
+      .then(takePending).then(function(had){ if (had) return tellWindows(); })
   );
 });
 
@@ -140,10 +165,7 @@ self.addEventListener("fetch", function(e){
        good copy), then its own saved copy, then a short offline message */
     e.respondWith(
       fetch(req).then(function(res){
-        if (res && res.ok && res.type === "basic"){
-          var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put(req.url.split(/[?#]/)[0], copy); });
-        }
+        if (res && res.ok && res.type === "basic") keep(e, req.url.split(/[?#]/)[0], res.clone());
         return res;
       }).catch(function(){
         return fromCache(req.url.split(/[?#]/)[0]).then(function(hit){ return hit || offlinePage(); });
@@ -156,10 +178,7 @@ self.addEventListener("fetch", function(e){
       fromCache(INDEX).then(function(hit){
         if (hit) return hit;
         return fetch(req).then(function(res){
-          if (res.ok){
-            var copy = res.clone();
-            caches.open(CACHE).then(function(c){ c.put(INDEX, copy); });
-          }
+          if (res.ok) keep(e, INDEX, res.clone());
           return res;
         });
       })
@@ -171,10 +190,7 @@ self.addEventListener("fetch", function(e){
     fromCache(req).then(function(hit){
       if (hit) return hit;
       return fetch(req).then(function(res){
-        if (res && res.status === 200 && res.type === "basic"){
-          var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put(req, copy); });
-        }
+        if (res && res.status === 200 && res.type === "basic") keep(e, req, res.clone());
         return res;
       });
     })
@@ -190,11 +206,7 @@ var running = null;
 function check(){
   return refresh(INDEX).then(function(st){
     if (st === "changed"){
-      return refreshOthers().then(markFull).then(function(){
-        return self.clients.matchAll({ type: "window" }).then(function(list){
-          list.forEach(function(c){ c.postMessage("updated"); });
-        });
-      });
+      return refreshOthers().then(markFull).then(tellWindows);
     }
     return lastFull().then(function(t){
       if (Date.now() - t > DAY) return refreshOthers().then(markFull);

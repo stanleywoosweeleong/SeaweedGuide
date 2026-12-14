@@ -68,6 +68,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .result{border-color:var(--go);background:var(--gobg)}
 .result.empty{border-color:var(--line);background:var(--card)}
 .result.stop{border-color:var(--stop);background:var(--stopbg)}
+.note.strong{border-color:var(--stop);background:var(--stopbg)}.note.strong>p+p{margin-top:.4rem}
 .verdict .ich h3{margin:.1rem 0 0}.verdict .vtag{margin:0}
 .v-go{border-color:var(--go);background:var(--gobg)}.v-reduce{border-color:var(--warn);background:var(--warnbg)}.v-pause{border-color:var(--stop);background:var(--stopbg)}.v-skip{border-color:var(--skip);background:var(--skipbg)}
 .vtag{display:inline-block;font-weight:700;max-width:100%;padding:.1rem .5rem;border-radius:4px;color:#fff;margin-bottom:.25rem}
@@ -737,7 +738,7 @@ function raw(v){ return (v===undefined||v===null)?'':esc(v); }
 function unreadable(v){ return v!==undefined && v!==null && String(v).trim()!=='' && !isFinite(num(v)); }
 function badNumMsg(){ return T('有个数字看不懂。小数请用点，例如 2.5，不要用逗号。','A number can’t be read. Use a dot for decimals, for example 2.5, not a comma.','Satu nombor tidak dapat dibaca. Guna titik untuk perpuluhan, contohnya 2.5, bukan koma.'); }
 /* amounts: whole numbers from 10 up, one decimal from 1, two significant figures below 1 (0.04 stays 0.04) */
-function qfmt(n){ if(!isFinite(n)) return '–'; if (n===0) return '0'; if (Math.abs(n)<0.001) return '<0.001'; var v=Number(n.toPrecision(3)); if (Math.abs(v)>=1000) return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return String(v); }
+function qfmt(n){ if(!isFinite(n)) return '–'; if (n===0) return '0'; if (Math.abs(n)<0.001) return '<0.001'; var v=Number(n.toPrecision(4)); if (Math.abs(v)>=1000) return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return String(v); }
 function fmt(n,d){ if(!isFinite(n)) return '–'; var p=Math.pow(10,d===undefined?1:d); var r=Math.round(n*p)/p; return String(r); }
 
 function chip(group, val, label, on, extra){
@@ -1013,8 +1014,11 @@ function calcResult(c){
   }
   if (!isFinite(r.perTank) || !isFinite(r.perL)) return null;
   r.pct = r.perL/10;
-  /* product alone fills the tank, or stronger than 1 part to 4: no real seaweed label asks for this */
-  r.impossible = (r.perTank >= tank*1000) || (r.perL >= 250);
+  /* a liquid product (mL) that alone fills the tank (L x 1000) cannot be mixed;
+     powder is weighed in grams, so it is never compared with the tank's litres */
+  r.impossible = (c.prod!=='powder') && (r.perTank >= tank*1000);
+  /* very strong for a seaweed spray: not impossible, but worth checking the label */
+  r.strong = !r.impossible && r.perL >= 250;
   if (n>0 && isFinite(r.perTank*n)){ r.total = r.perTank*n; }
   return r;
 }
@@ -1029,9 +1033,7 @@ function calcOut(){
   }
   var drone=(C.method==='foliar' && C.sprayer==='drone');
   if (r.impossible){
-    var why=(r.perTank>=num(C.tank)*1000)
-      ? T('按这些数字，单是产品就比整个药桶还多，这不可能。','With these numbers the product alone would be more than the whole tank holds, which is impossible.','Dengan nombor ini, produk sahaja melebihi isi penuh tangki, dan itu mustahil.')
-      : T('按这些数字，每4份水就要放1份以上的产品，比任何海藻精标签都浓得多。','With these numbers it would be more than 1 part product to 4 parts water, far stronger than any seaweed label.','Dengan nombor ini, ia lebih daripada 1 bahagian produk kepada 4 bahagian air, jauh lebih pekat daripada mana-mana label rumpai laut.');
+    var why=T('按这些数字，单是产品就比整个药桶还多，这不可能。','With these numbers the product alone would be more than the whole tank holds, which is impossible.','Dengan nombor ini, produk sahaja melebihi isi penuh tangki, dan itu mustahil.');
     var chk=drone
       ? T('请检查“每英亩用量”和“每英亩喷多少升药水”。','Check the rate per acre and the spray volume per acre.','Semak kadar seekar dan isipadu semburan seekar.')
       : (C.dunit==='bei' ? T('请检查稀释倍数。','Check the dilution.','Semak cairan.') : T('请检查每升用量。','Check the amount per litre.','Semak jumlah seliter.'));
@@ -1041,6 +1043,7 @@ function calcOut(){
   }
   /* warnings come first, so they are read before the amount */
   var w='';
+  if (r.strong) w+='<div class="note strong" role="alert"><p><b>'+T('这个浓度很高','This mix is very strong','Campuran ini sangat pekat')+colon()+qfmt(r.perL)+' '+u+' / '+T('升','L','L')+T('。','.','.')+'</b></p><p>'+T('配之前请再看一次你的产品标签，确认真的是这个用量。','Before you mix, check your product label again to make sure this really is the rate.','Sebelum mencampur, semak label produk anda sekali lagi untuk pastikan ini memang kadarnya.')+'</p></div>';
   if (!drone && C.method==='foliar' && C.prod!=='powder' && r.perL>5) w+='<div class="note warn"><p>'+T('这比多数标签的叶面用量浓。多用不等于更好，浓度太高反而可能抑制生长或伤叶。','This is stronger than most labels’ foliar rates. More is not better: too strong can hold growth back or harm leaves.','Ini lebih pekat daripada kadar semburan daun kebanyakan label. Lebih banyak tidak semestinya lebih baik: terlalu pekat boleh menyekat pertumbuhan atau merosakkan daun.')+'</p>'+srcBox([17,18,12])+'</div>';
   if (C.method==='drench' && C.prod!=='powder' && r.perL>20) w+='<div class="note warn"><p>'+T('滴灌时至少要1份产品兑50份水（每升不超过20毫升）。','In fertigation, use at least 1 part product to 50 parts water (no more than 20 mL per litre).','Dalam fertigasi, guna sekurang-kurangnya 1 bahagian produk kepada 50 bahagian air (tidak lebih 20 mL seliter).')+'</p>'+srcBox([12])+'</div>';
   if (C.method==='dip' && C.prod!=='powder' && r.perL>7) w+='<div class="note warn"><p>'+T('标签上浸根的范围是每升1–7毫升。','The label range for dipping roots is 1–7 mL per litre.','Julat label untuk celup akar ialah 1–7 mL seliter.')+'</p>'+srcBox([12])+'</div>';
@@ -1051,14 +1054,16 @@ function calcOut(){
   if (document.getElementById('beiIn') && num(C.bei)>0 && num(C.bei)<20) big.push(T('稀释倍数','dilution','cairan'));
   if (document.getElementById('rateIn') && num(C.rate)>10000) big.push(T('每英亩用量','rate per acre','kadar seekar'));
   if (document.getElementById('waterIn') && num(C.water)>200) big.push(T('每英亩药水量','spray volume per acre','isipadu semburan seekar'));
-  if (drone && r.perL>100) big.push(T('药水浓度','strength of the mix','kekuatan campuran'));
+  if (drone && r.perL>100 && !r.strong) big.push(T('药水浓度','strength of the mix','kekuatan campuran'));
   if (big.length) w+='<div class="note warn"><p><b>'+T('这些数字比平常大很多，请再看一次：','These numbers are much bigger than usual, please check them: ','Nombor ini jauh lebih besar daripada biasa, sila semak: ')+big.join(T('、',', ',', '))+T('。','.','.')+'</b></p></div>';
   var s=w+'<div class="card result"><p style="margin:0">'+(C.method==='dip'?T('每桶加','Add to each bucket','Masukkan ke setiap baldi'):T('每桶加','Add to each tank','Masukkan ke setiap tangki'))+'</p>'+
     '<p class="big">'+qfmt(r.perTank)+' '+u+'</p>';
-  if (drone) s+='<p>'+T('再加水补满到','then top up with water to','kemudian tambah air hingga')+' '+qfmt(num(C.tank))+' '+T('升','L','L')+T('。','.','.')+'</p>';
+  if (drone) s+='<p>'+T('再加水补满到','then top up with water to','kemudian tambah air hingga')+' '+esc(String(C.tank).trim())+' '+T('升','L','L')+T('。','.','.')+'</p>';
   var vv=(C.prod==='powder')?'w/v':'v/v';
   s+='<p>'+T('浓度','Strength','Kekuatan')+colon()+(r.bei?'<b>'+(LANG==='zh'?qfmt(r.bei)+'倍':'1:'+qfmt(r.bei))+'</b> = ':'')+qfmt(r.perL)+' '+u+' / '+T('升','L','L')+' ≈ '+qfmt(r.pct)+'% '+vv+'</p>';
-  s+='<p class="small">'+T('百分比是按每升水估算的，不是按混好后的总量。','The % is an estimate per litre of water, not of the finished mix.','Peratus ini anggaran bagi setiap liter air, bukan bagi jumlah campuran siap.')+'</p>';
+  s+='<p class="small">'+(drone
+    ? T('无人机按每升“混好的药水”计算（含产品）。','For a drone this is per litre of finished spray (product included).','Untuk dron, ini bagi setiap liter semburan siap (termasuk produk).')
+    : T('按每升水计算，和标签的稀释方法一样；百分比是近似值。','This is per litre of water, the way labels give dilutions; the % is approximate.','Ini bagi setiap liter air, seperti cara label memberi cairan; peratusnya anggaran.'))+'</p>';
   if (C.prod!=='powder' && r.perTank<=60) s+='<p>'+T('约等于','About','Lebih kurang')+' '+qfmt(r.perTank/5)+' '+T('茶匙（每茶匙约5毫升）。量准一点用针筒或量杯更好。','teaspoons (about 5 mL each). A syringe or measuring cup is more accurate.','sudu teh (kira-kira 5 mL setiap satu). Picagari atau cawan penyukat lebih tepat.')+'</p>';
   if (r.acres) s+='<p>'+T('一桶喷','One tank covers','Satu tangki meliputi')+' '+qfmt(r.acres)+' '+T('英亩','acre','ekar')+'</p>';
   if (r.total!==undefined){
@@ -1077,6 +1082,8 @@ function calcOut(){
 function jarText(){
   var r=calcResult(C);
   if (!r || !C.prod || r.impossible) return T('在“计算”里填好用量，这里会告诉你1升水该放多少。','Fill in the amount under Dose, and this shows how much goes in the 1 L bottle.','Isi jumlah di bahagian Dos, dan ini menunjukkan berapa masuk ke botol 1 L.');
+  if (C.method==='foliar' && C.sprayer==='drone')
+    return T('无人机药水：先在瓶里放','For a drone mix: first put','Untuk campuran dron: masukkan dahulu')+' <b>'+qfmt(r.perL)+' '+unitP()+'</b> '+T('海藻精（其他产品也按同样比例），再加水补满到1升混好的药水。','seaweed in the bottle (and the other products in the same proportion), then top up with water to 1 L of finished mix.','rumpai laut ke dalam botol (dan produk lain mengikut nisbah yang sama), kemudian tambah air hingga 1 L campuran siap.');
   return T('照你在“计算”里的设定：1升水里放','With your Dose settings: put','Ikut tetapan Dos anda: masukkan')+' <b>'+qfmt(r.perL)+' '+unitP()+'</b> '+T('海藻精，其他产品也按每升用量放。','seaweed in the 1 L bottle, and the other products at their rate per litre too.','rumpai laut ke dalam botol 1 L, dan produk lain juga ikut kadar seliter.');
 }
 function renderMix(){
@@ -1106,7 +1113,17 @@ function labelAnalysis(v, c){
   if (g('sw')>0) out.push(T('海藻提取物','Seaweed extract','Ekstrak rumpai laut')+' '+fmt(g('sw'),0)+' '+T('克/升','g/L','g/L')+' = '+fmt(g('sw')/10,1)+'% '+T('（每100毫升有','(','(')+fmt(g('sw')/10,1)+T('克）',' g in every 100 mL)',' g dalam setiap 100 mL)'));
   if (g('taa')>0 && g('faa')>g('taa')) out.push(T('注意：游离氨基酸','Note: free amino acids','Perhatian: asid amino bebas')+' '+fmt(g('faa'),0)+' '+T('比总氨基酸','are higher than total amino acids','lebih tinggi daripada jumlah asid amino')+' '+fmt(g('taa'),0)+T('还高，不可能。请再看一次标签。','. That isn’t possible; please check the label again.','. Itu tidak mungkin; sila semak label semula.'));
   else if (g('taa')>0 && g('faa')>=0 && isFinite(g('faa'))) out.push(T('游离氨基酸占总氨基酸的','Free amino acids are','Asid amino bebas ialah')+' '+fmt(g('faa')/g('taa')*100,0)+'%'+T('，其余在多肽里。',' of the total; the rest is in peptides.',' daripada jumlah; selebihnya dalam peptida.'));
-  if (g('on')>0) out.push(T('有机氮','Organic nitrogen','Nitrogen organik')+' '+fmt(g('on'),0)+' '+T('克/升 × 6.25 ≈','g/L × 6.25 ≈','g/L × 6.25 ≈')+' '+fmt(g('on')*6.25,0)+' '+T('克/升蛋白质','g/L protein','g/L protein')+(g('pep')>0?T('，标签写','; the label says','; label menyatakan')+' '+fmt(g('pep'),0)+T('，大致吻合。',', roughly consistent.',', lebih kurang sepadan.'):T('。','.','.')));
+  if (g('on')>0){
+    var cp=g('on')*6.25, pep=g('pep'), line=T('有机氮','Organic nitrogen','Nitrogen organik')+' '+qfmt(g('on'))+' '+T('克/升 × 6.25 ≈','g/L × 6.25 ≈','g/L × 6.25 ≈')+' '+qfmt(cp)+' '+T('克/升（估算的粗蛋白当量）','g/L (an estimated crude protein equivalent)','g/L (anggaran setara protein kasar)');
+    if (pep>0){
+      line+=T('，标签写','; the label says','; label menyatakan')+' '+qfmt(pep)+T('克/升',' g/L',' g/L');
+      line+=(pep>=cp*0.75 && pep<=cp*1.25)
+        ? T('，大致吻合。',', roughly consistent.',', lebih kurang sepadan.')
+        : T('，两者相差很大。可以问供应商用的是什么检测方法。',', and the two differ a lot. You could ask the supplier which test method they used.',', dan kedua-duanya jauh berbeza. Anda boleh tanya pembekal kaedah ujian apa yang digunakan.');
+    } else line+=T('。','.','.');
+    line+=' '+T('6.25 是一般蛋白的换算系数，用在海藻精、氨基酸和水解蛋白上只是近似。','6.25 is the usual factor for protein, so for seaweed extracts, amino acids and hydrolysed protein it is only an approximation.','6.25 ialah faktor biasa untuk protein, jadi bagi ekstrak rumpai laut, asid amino dan protein terhidrolisis ia hanya anggaran.');
+    out.push(line);
+  }
   if (g('om')>0 && g('pep')>0 && g('om')<g('pep')) out.push(T('注意：有机质','Note: organic matter','Perhatian: bahan organik')+' '+fmt(g('om'),0)+' '+T('比蛋白多肽','is lower than protein peptide','lebih rendah daripada peptida protein')+' '+fmt(g('pep'),0)+T('还低，看起来不太合理，可能是用不同方法测的。可以问供应商用的是什么方法。','. That looks odd and may come from different test methods; you could ask the supplier which method they used.','. Ini kelihatan pelik dan mungkin daripada kaedah ujian berbeza; anda boleh tanya pembekal kaedah apa yang digunakan.'));
   if (isFinite(perL)){
     ['mn','zn'].forEach(function(k){ if (g(k)>0) out.push((k==='mn'?T('锰','Manganese','Mangan'):T('锌','Zinc','Zink'))+colon()+qfmt(g(k)*perL)+' '+T('毫克/升喷液','mg per litre of spray','mg seliter semburan')+T('（按你“计算”里的',' (at your Dose setting of',' (pada tetapan Dos')+' '+qfmt(perL)+' mL/L'+T('）',')',')')); });
