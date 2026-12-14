@@ -294,7 +294,8 @@ var REFS = [
  ['Mokhtaruddin MD, Abd Razak NA, Zainal Abidin AA, et al. (2025). Application of seaweed extracts in oil palm seedlings subjected to water deficit. Journal of Oil Palm Research 37(1):53–63. (MPOB)','https://jopr.mpob.gov.my/application-of-seaweed-extracts-in-oil-palm-ielaeis-guineensisi-seedlings-subjected-to-water-deficit-physiological-biochemical-and-enzymatic-responses/'],
  ['Das N, De C, Ali T, et al. (2026). Impact of seaweed biostimulant on growth and productivity of indigenous rice grown in Indian Sundarbans. Journal of the Indian Society of Coastal Agricultural Research 44(1):88–98.','https://epubs.icar.org.in/index.php/JISCAR/article/view/177007'],
  ['AHDB (UK). Biostimulant product types and regulation (with the EU 2019/1009 definition).','https://ahdb.org.uk/knowledge-library/biostimulant-product-types-and-regulation'],
- ['Chemical and Biological Technologies in Agriculture (2024). Converting Kappaphycus alvarezii seaweed biomass enriched with fulvic acid into a foliar biostimulant for rice.','https://doaj.org/article/d22780c81f48410bb02e56cf5b3d0a46']
+ ['Chemical and Biological Technologies in Agriculture (2024). Converting Kappaphycus alvarezii seaweed biomass enriched with fulvic acid into a foliar biostimulant for rice.','https://doaj.org/article/d22780c81f48410bb02e56cf5b3d0a46'],
+ ['Zainal Abidin M, Abd. Rahman M (1986). Fruiting behaviour of durian clones in the MARDI collection (major and minor seasons, MARDI Serdang). Proceedings of the National Fruit Symposium, MARDI.','https://mail.rfcarchives.org.au/Next/Fruits/Durian/DurianFruiting11-90.htm']
 ];
 
 /* UI strings */
@@ -608,8 +609,8 @@ function chip(group, val, label, on, extra){
 /* ---------- HOME ---------- */
 function renderHome(){
   var s='<p class="lead">'+T('海藻精是什么、在榴莲哪个时期用、什么时候不要用、和什么不能混——给马来西亚的农友，离线也能看。',
-    'What seaweed extract is, when to use it through the durian year, when not to, and what not to mix it with, for Malaysian farmers. Works offline.',
-    'Apa itu ekstrak rumpai laut, bila menggunakannya sepanjang tahun durian, bila tidak, dan apa yang tidak boleh dicampur, untuk petani Malaysia. Boleh guna luar talian.')+'</p>';
+    'What seaweed extract is, when to use it in each durian season, when not to, and what not to mix it with, for Malaysian farmers. Works offline.',
+    'Apa itu ekstrak rumpai laut, bila menggunakannya dalam setiap musim durian, bila tidak, dan apa yang tidak boleh dicampur, untuk petani Malaysia. Boleh guna luar talian.')+'</p>';
   /* 1. what it is */
   s+='<h2>'+T('海藻精是什么','What seaweed extract is','Apa itu ekstrak rumpai laut')+'</h2>';
   s+='<p>'+T('海藻精是从海藻（大多是褐藻）提取的“生物刺激素”。它不是靠养分含量起作用，而是刺激植物本身：帮助吸收养分，抗旱、抗热、抗盐，提高品质。',
@@ -618,8 +619,11 @@ function renderHome(){
   s+='<ul class="clean"><li>'+T('它<b>不是肥料</b>：照常施肥。','It is <b>not a fertiliser</b>: keep your normal fertiliser.','Ia <b>bukan baja</b>: teruskan baja biasa.')+'</li><li>'+
     T('它<b>不是杀菌剂</b>：不能治病，照常防治。','It is <b>not a fungicide</b>: it does not cure disease, so keep your normal crop protection.','Ia <b>bukan racun kulat</b>: ia tidak menyembuhkan penyakit, jadi teruskan kawalan biasa.')+'</li><li>'+
     T('不同产品差别很大：先在几棵树上试。海藻从哪里来、怎么做，在“认识”里。','Products differ a lot: try one on a few trees first. Where seaweed comes from and how extract is made are under Learn.','Produk sangat berbeza: cuba pada beberapa pokok dahulu. Asal rumpai laut dan cara ekstrak dibuat ada di bahagian Belajar.')+'</li></ul>'+srcBox([22,1]);
-  /* 2. durian year */
-  s+='<h2>'+T('榴莲一年：什么时候用、什么时候不用','The durian year: when to use it and when not to','Tahun durian: bila guna dan bila tidak')+'</h2>';
+  /* 2. durian season */
+  s+='<h2>'+T('榴莲每一季：什么时候用、什么时候不用','Each durian season: when to use it and when not to','Setiap musim durian: bila guna dan bila tidak')+'</h2>';
+  s+='<p>'+T('马来西亚的榴莲一年有两季：一个大季，一个小季。下面九个时期每一季走一轮，大季、小季都照着做。',
+    'Durian in Malaysia has two seasons a year: a main season and a smaller season. The nine stages below run once in each season, so follow them for both.',
+    'Durian di Malaysia ada dua musim setahun: satu musim besar dan satu musim kecil. Sembilan peringkat di bawah berulang dalam setiap musim, jadi ikut untuk kedua-dua musim.')+'</p>';
   s+=durianWheel();
   s+='<div class="chips" style="gap:.6rem">';
   ['go','reduce','pause','skip'].forEach(function(v){ s+='<span class="vtag t-'+v+'">'+L(U.v[v])+'</span>'; });
@@ -655,16 +659,16 @@ function renderHome(){
 
 /* ---------- STAGES ---------- */
 function renderStage(){
-  var s='<h2 style="margin-top:.3rem">'+T('榴莲一年九个时期','Durian: nine stages through the year','Durian: sembilan peringkat sepanjang tahun')+'</h2>';
-  s+='<p class="small">'+T('点开每个时期看做法和原因。','Open each stage for what to do and why.','Buka setiap peringkat untuk apa yang perlu dibuat dan sebabnya.')+'</p>';
+  var s='<h2 style="margin-top:.3rem">'+T('榴莲每季九个时期','Durian: nine stages each season','Durian: sembilan peringkat setiap musim')+'</h2>';
+  s+='<p class="small">'+T('一年有大季和小季两季，每一季都从第1期走到第9期。点开每个时期看做法和原因。','There are two seasons a year, a main one and a smaller one, and each season runs from stage 1 to stage 9. Open each stage for what to do and why.','Setahun ada dua musim, satu musim besar dan satu musim kecil, dan setiap musim bermula dari peringkat 1 hingga peringkat 9. Buka setiap peringkat untuk apa yang perlu dibuat dan sebabnya.')+'</p>';
   for (var i=0;i<DSTAGE.length;i++){
     var d=DSTAGE[i];
     s+='<details><summary>'+IC[d.icon]+'<span>'+(i+1)+'. '+L(d.name)+'<br><span class="vtag t-'+d.v+'" style="margin:0">'+L(U.v[d.v])+'</span></span></summary><div class="in">'+
       verdictCard(d.v, L(d.name), L(d.when), L(d.doo), L(d.why), d.src)+'</div></details>';
   }
-  s+='<p class="note">'+T('马来西亚雨季不规律，每年时期不一定一样。看树，不看日历。',
-    'Malaysian rains are irregular, so the stages shift from year to year. Go by the tree, not the calendar.',
-    'Hujan di Malaysia tidak menentu, jadi peringkat berubah setiap tahun. Ikut pokok, bukan kalendar.')+srcBox([9])+'</p>';
+  s+='<p class="note">'+T('两季在哪几个月，各地区不同，也跟着天气变。小季比较容易受天气影响，有时很弱。看树，不看日历。',
+    'Which months the two seasons fall in differs from place to place and shifts with the weather. The smaller season is more easily upset by weather and is sometimes weak. Go by the tree, not the calendar.',
+    'Bulan bagi kedua-dua musim berbeza ikut tempat dan berubah ikut cuaca. Musim kecil lebih mudah terganggu oleh cuaca dan kadang-kadang lemah. Ikut pokok, bukan kalendar.')+srcBox([9,24])+'</p>';
   s+='<h2>'+T('遇到逆境时','When stress is coming','Bila tekanan akan datang')+'</h2>';
   for (var j=0;j<STRESS.length;j++){
     var t=STRESS[j];
