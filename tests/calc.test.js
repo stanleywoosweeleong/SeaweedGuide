@@ -66,6 +66,9 @@ r = calc({ method: "foliar", sprayer: "drone", prod: "liquid", tank: "40", rate:
 check("3 drone tanks cover 30 acres", r && near(r.totalAcres, 30) && near(r.total, 12000));
 r = calc(w(knap, { tank: "16", dose: "2", n: "3" }));
 check("no acres for a knapsack", r && r.totalAcres === undefined);
+r = calc({ method: "foliar", sprayer: "drone", prod: "liquid", tank: "1000000000", water: "0.0000000001",
+  rate: "0.00000000000000000001", n: "1" + new Array(291).join("0") });
+check("total acres too big to count is left out", r && isFinite(r.total) && r.totalAcres === undefined);
 
 /* safety flags */
 r = calc({ method: "foliar", sprayer: "drone", prod: "liquid", tank: "40", rate: "2840", water: "2" });
