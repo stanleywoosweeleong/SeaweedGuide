@@ -7,7 +7,8 @@ Live: https://stanleywoosweeleong.github.io/SeaweedGuide/
 ## Files
 - `index.html` – the whole app (text, drawings, logic)
 - `sw.js` – offline cache that updates itself
-- `manifest.webmanifest`, `icons/`, `og.png` – install icon and WhatsApp preview picture
+- `manifest.webmanifest` (own id `/SeaweedGuide/`), `icons/seaweed-guide-*`, `screenshots/`, `og.png` – install icons, install screenshots and WhatsApp preview picture
+- `sw.js` – offline copy; looks only in its own cache (`seaweedguide-shell`) and its own folder, so it never touches the other apps on this address
 - `2026-1214_seaweed-guide.html` – dated copy of this version
 
 ## After every change

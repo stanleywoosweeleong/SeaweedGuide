@@ -1,29 +1,24 @@
 {
+  "id": "/SeaweedGuide/",
   "name": "海藻精通 · Seaweed Extract Guide",
   "short_name": "海藻精通",
-  "description": "Seaweed extract guide for farmers: stages, doses, mixing. 中文 / English / Malay.",
+  "description": "Seaweed extract guide for farmers: stages, doses, mixing. 中文 / English / Malay. By Woo Brothers.",
   "lang": "zh-Hans",
-  "start_url": "./index.html",
+  "dir": "ltr",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#FBF8F1",
   "theme_color": "#14696E",
+  "categories": ["education", "agriculture"],
   "icons": [
-    {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    {"src": "icons/seaweed-guide-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/seaweed-guide-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/seaweed-guide-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "screenshots/seaweed-guide-narrow.png", "sizes": "880x1760", "type": "image/png", "form_factor": "narrow", "label": "海藻精通 home screen"},
+    {"src": "screenshots/seaweed-guide-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "海藻精通 on a computer"}
   ]
 }

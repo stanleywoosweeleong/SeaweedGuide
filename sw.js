@@ -15,11 +15,17 @@ var INDEX = "./index.html";
 var SHELL = [
   INDEX,
   "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/apple-touch-icon.png",
+  "./icons/seaweed-guide-icon-192.png",
+  "./icons/seaweed-guide-icon-512.png",
+  "./icons/seaweed-guide-icon-maskable-512.png",
+  "./icons/seaweed-guide-apple-touch-icon.png",
   "./og.png"
 ];
+
+/* Only this app's own folder and own cache: several apps share the
+   stanleywoosweeleong.github.io origin, and a plain cache lookup would search all of them. */
+var SCOPE = self.registration.scope;
+function fromCache(req){ return caches.open(CACHE).then(function(c){ return c.match(req); }); }
 
 function sameBytes(a, b){
   if (a.byteLength !== b.byteLength) return false;
@@ -85,10 +91,11 @@ self.addEventListener("fetch", function(e){
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
+  if (req.url.indexOf(SCOPE) !== 0) return;
 
   if (req.mode === "navigate"){
     e.respondWith(
-      caches.match(INDEX).then(function(hit){
+      fromCache(INDEX).then(function(hit){
         if (hit) return hit;
         return fetch(req).then(function(res){
           if (res.ok){
@@ -103,7 +110,7 @@ self.addEventListener("fetch", function(e){
   }
 
   e.respondWith(
-    caches.match(req).then(function(hit){
+    fromCache(req).then(function(hit){
       if (hit) return hit;
       return fetch(req).then(function(res){
         if (res && res.status === 200 && res.type === "basic"){
