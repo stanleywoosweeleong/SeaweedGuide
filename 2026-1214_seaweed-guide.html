@@ -33,12 +33,19 @@ main{max-width:760px;margin:0 auto;padding:.9rem max(.95rem,env(safe-area-inset-
 main *{min-width:0}
 img,svg,video,canvas{max-width:100%}
 section.tab[hidden]{display:none}
-h2,h3,.tile span,.act,summary span,.mix b{text-wrap:balance}
+h2,h3,.tile span,.act,summary span{text-wrap:balance}
 p,li{text-wrap:pretty}
 h2{font-size:1.3rem;font-weight:700;margin:1.2rem 0 .5rem;line-height:1.3;color:var(--sea2)}
 h3{font-size:1.12rem;font-weight:700;margin:1rem 0 .4rem;line-height:1.35}
 p{margin:.45rem 0}
-.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:.8rem .8rem;margin:.7rem 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:.8rem;margin:.6rem 0}
+/* one card pattern everywhere: icon and title in a row on top, text full width below, sources inside the card */
+.icard{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:.8rem;margin:.6rem 0}
+.icard .ich{display:flex;align-items:center;gap:.7rem;margin:0 0 .4rem}
+.icard .ich>svg,.icard .ich .ico,.icard .ich .ico svg{width:48px;height:48px;flex:none}
+.icard .ich>b,.icard .ich>div{flex:1 1 auto;font-size:1.05rem;font-weight:700;line-height:1.35;text-wrap:balance}
+.icard .icb>p{margin:.4rem 0}.icard .icb>p:first-child{margin-top:0}.icard .icb>p:last-child{margin-bottom:0}
+.icard details.srcd{margin-top:.5rem}
 .lead{font-size:1.05rem}
 .src{font-size:.92em;color:var(--ink2);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .7rem}
@@ -46,7 +53,7 @@ p{margin:.45rem 0}
 .chip[aria-pressed="true"]{background:var(--sea);color:#fff}
 .chip svg{width:28px;height:28px;flex:none}
 .chip.small{min-height:44px;padding:.45rem .6rem;font-size:.9rem}
-.settings{border:3px solid var(--sea);background:#F2F8F7}
+.settings{border-color:var(--sea);background:#F2F8F7}
 .settings h3{margin-top:.2rem}
 .lbl{display:block;font-weight:700;margin:.6rem 0 .25rem}
 input[type=number],input[type=text],textarea{font-family:inherit;font-weight:600;font-size:1.1rem;line-height:1.3;color:var(--ink);background:#fff;border:2px solid #8C8472;border-radius:6px;padding:.55rem .65rem;width:100%;max-width:12rem}
@@ -57,36 +64,28 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .row{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem}
 .row input{flex:1 1 7rem;width:auto}
 .big{font-size:1.8rem;font-weight:800;line-height:1.2;color:var(--sea2)}
-.result{border:3px solid var(--go);background:var(--gobg)}
+.result{border-color:var(--go);background:var(--gobg)}
 .result.empty{border-color:var(--line);background:var(--card)}
-.verdict{display:flex;gap:.6rem;align-items:flex-start;border-radius:10px;padding:.75rem;border:3px solid;margin:.7rem 0}
-.verdict svg.vi{width:46px;height:46px;flex:none}
-.verdict>div{flex:1 1 auto}
+.verdict .ich h3{margin:.1rem 0 0}.verdict .vtag{margin:0}
 .v-go{border-color:var(--go);background:var(--gobg)}.v-reduce{border-color:var(--warn);background:var(--warnbg)}.v-pause{border-color:var(--stop);background:var(--stopbg)}.v-skip{border-color:var(--skip);background:var(--skipbg)}
 .vtag{display:inline-block;font-weight:700;max-width:100%;padding:.1rem .5rem;border-radius:4px;color:#fff;margin-bottom:.25rem}
 .t-go{background:var(--go)}.t-reduce{background:var(--warn)}.t-pause{background:var(--stop)}.t-skip{background:var(--skip)}
 details{background:var(--card);border:2px solid var(--line);border-radius:10px;margin:.6rem 0}
-details>summary{cursor:pointer;list-style:none;padding:.7rem .8rem;font-weight:700;display:flex;align-items:center;gap:.6rem;min-height:52px}
+details>summary{cursor:pointer;list-style:none;padding:.8rem;font-weight:700;font-size:1.05rem;line-height:1.35;display:flex;align-items:center;gap:.7rem;min-height:52px}
 details>summary::-webkit-details-marker{display:none}
 details>summary::after{content:"+";margin-left:auto;font-size:1.4rem;font-weight:800;color:var(--sea)}
 details[open]>summary::after{content:"−"}
-details>summary svg{width:44px;height:44px;flex:none}
-details .in{padding:0 .8rem .8rem}
+details>summary svg{width:48px;height:48px;flex:none}
+details .in{padding:0 .8rem .8rem}details .in>p:first-child{margin-top:0}
 details>summary>span{flex:1 1 auto}
-.stage{display:grid;grid-template-columns:76px minmax(0,1fr);gap:.7rem;align-items:start}
-.stage svg{width:76px;height:76px}
 ul.clean{padding-left:1.2rem;margin:.3rem 0}ul.clean li{margin:.25rem 0}
 ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:.4rem 0}
 ol.steps>li{counter-increment:s;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.6rem;align-items:start;margin:.55rem 0}
 ol.steps>li::before{content:counter(s);width:2rem;height:2rem;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.mix{display:grid;grid-template-columns:58px minmax(0,1fr);gap:.6rem;align-items:start;padding:.65rem;border-radius:8px;margin:.45rem 0;border:2px solid}
-.mix svg{width:58px;height:58px}
 .m-red{border-color:var(--stop);background:var(--stopbg)}.m-amber{border-color:var(--warn);background:var(--warnbg)}.m-green{border-color:var(--go);background:var(--gobg)}
 .fig{display:block;width:100%;height:auto;margin:.4rem 0}
 .wheel{max-width:26rem;margin:.4rem auto}.wsl{cursor:pointer;outline:none}.wsl:focus-visible path{stroke:#14696E;stroke-width:5}
 .stnav{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.5rem -.2rem 1rem;padding:.5rem .2rem;background:var(--paper);border-top:2px solid #CFC6B4}.stpos{font-weight:800;white-space:nowrap}
-.species{display:grid;grid-template-columns:60px minmax(0,1fr);gap:.7rem;align-items:start;border-top:2px dashed var(--line);padding-top:.6rem;margin-top:.6rem}
-.species svg{width:64px;height:64px}
 .labrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:center;border-bottom:2px solid var(--line);padding:.45rem 0}
 .labrow .labin{display:flex;align-items:center;gap:.3rem;white-space:nowrap}
 .labrow input{width:5.2rem;max-width:5.2rem;padding:.4rem .45rem}
@@ -114,20 +113,21 @@ nav button[aria-current="page"]{color:var(--sea2);background:#E3F0EF}
 .btn.wa{background:#1F7A45}
 .hero h2{font-size:1.2rem}
 li>a[target]{white-space:nowrap}
-.hero{border:3px solid var(--go);background:var(--gobg);border-radius:12px;padding:.75rem;margin:.3rem 0 .8rem}
+.hero{border:2px solid var(--go);background:var(--gobg);border-radius:10px;padding:.8rem;margin:.3rem 0 .6rem}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.5rem 0}
 .tile{background:#fff;border-radius:8px;padding:.55rem .4rem;text-align:center;font-weight:700;line-height:1.3}
 .tile svg{width:54px;height:54px;display:block;margin:0 auto .25rem}
-.notc{display:grid;grid-template-columns:60px minmax(0,1fr);gap:.65rem;align-items:start;padding:.65rem;border:2px solid var(--line);border-radius:10px;background:#fff;margin:.45rem 0}
-.notc .ico{position:relative;width:56px;height:56px}.notc .ico svg{width:56px;height:56px}
+.notc .ico{position:relative}
 .notc .ico::after{content:'✕';position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:var(--stop);color:#fff;font:900 15px/24px system-ui,sans-serif;text-align:center}
-.pairbox{border:2px solid var(--line);border-radius:10px;background:#fff;padding:.6rem .75rem .2rem}
+.pairbox{border:2px solid var(--line);border-radius:10px;background:var(--card);padding:.8rem;margin:.6rem 0}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
 .pcard{text-align:center;padding:.2rem 0}
 .pcard svg{width:64px;height:76px;display:block;margin:0 auto .3rem}.pcard p{margin:.3rem 0 0}
 .act{font-weight:800;font-size:1.12rem;line-height:1.4;margin:.2rem 0 .5rem;padding:.45rem .6rem;background:#fff;border-radius:6px}
 .btn.ghost{background:#fff;color:var(--sea);border:2px solid var(--sea)}
-.note{border-left:6px solid var(--warn);background:var(--warnbg);padding:.6rem .8rem;border-radius:6px;margin:.6rem 0}
+.note{border:2px solid var(--warn);border-left-width:6px;background:var(--warnbg);padding:.8rem;border-radius:10px;margin:.6rem 0}.note>p{margin:0}
+/* a source line that belongs to a group of cards sits right under the last card */
+.icard+details.srcd,.note+details.srcd{margin-top:-.3rem}
 .foot{margin-top:1.5rem;font-size:.95rem}
 a{color:var(--sea2)}
 p.small,.small{font-size:.95rem}
@@ -140,9 +140,6 @@ ol.rl{list-style:none;padding-left:0!important}
 ol.rl li{display:grid;grid-template-columns:1.9em 1fr;column-gap:.35em}
 ol.rl .rn{text-align:right;font-variant-numeric:tabular-nums}
 .verdict h3{color:var(--ink)}
-.srow{display:flex;min-width:0;gap:.65rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--line)}
-.srow>svg{width:46px;height:46px;flex:none}
-.srow .vtag{margin:.2rem .3rem 0 0}
 </style>
 </head>
 
@@ -475,6 +472,7 @@ var TWICE = X('这九个时期是一季的周期。马来西亚半岛的榴莲�
  'Sembilan peringkat ini ialah satu kitaran musim. Di Semenanjung Malaysia durian dituai dari Mei hingga Ogos dan dari November hingga Disember, jadi banyak kebun melalui kitaran ini dua kali setahun. Pokok juga boleh berbunga beberapa kali setahun, dan bukan setiap pembungaan menjadi buah.');
 var SECOND = {
  h: X('一年两季的果园','Orchards with two seasons a year','Kebun dua musim setahun'),
+ k: X('收果后很快又要干旱','When a dry spell comes soon after harvest','Bila musim kering tiba sejurus selepas tuai'),
  t: X('一年两季的果园，收果后离下一次干旱催花可能不远。如果收果后很快又要进入干旱期，就不要再用含氮的氨基酸海藻产品去推新梢，以免新梢和花争养分：收果后直接按第3期做，只用纯海藻精、低量；到干旱催花期照样暂停，看见花蕾再开始。',
    'In a two-season orchard, the next dry spell can come soon after harvest. If a dry spell is near after harvest, don’t push a new flush with nitrogen-carrying amino-seaweed blends, so new shoots don’t compete with flowers: after harvest go straight to stage 3, plain seaweed only at the low rate, then pause at the dry spell as usual and restart when buds show.',
    'Di kebun dua musim, musim kering seterusnya boleh tiba tidak lama selepas tuai. Jika musim kering sudah dekat selepas tuai, jangan tolak pucuk baharu dengan campuran amino-rumpai laut yang ada nitrogen, supaya pucuk tidak bersaing dengan bunga: selepas tuai terus ikut peringkat 3, rumpai laut tulen sahaja pada kadar rendah, kemudian berhenti semasa musim kering seperti biasa dan mula semula bila putik kelihatan.')
@@ -679,9 +677,9 @@ var WHYBLEND = [
       'The amino acids and peptides are made by breaking down protein by-products of plant or animal origin, such as legume seeds, alfalfa and leftovers from vegetable processing.',
       'Asid amino dan peptida dibuat dengan memecahkan hasil sampingan protein daripada tumbuhan atau haiwan, seperti biji kekacang, alfalfa dan sisa pemprosesan sayur.'), src:[18]}
 ];
-var BLENDDURIAN = X('榴莲要注意：混配产品带氮，可能推出新梢。收果后恢复和抽梢时可以用；催花前约一个月起改用纯海藻精，催花期间全部暂停，见到花蕾再说。',
-  'For durian: a blend carries nitrogen, which can push a new flush. Use it during recovery and flushing after harvest; from about a month before flower induction switch to plain seaweed, and pause all sprays during induction until buds show.',
-  'Untuk durian: produk campuran membawa nitrogen, yang boleh menolak pucuk baharu. Guna semasa pemulihan dan pucuk selepas tuai; mulai kira-kira sebulan sebelum aruhan bunga tukar kepada rumpai laut tulen, dan henti semua semburan semasa aruhan sehingga putik kelihatan.');
+var BLENDDURIAN = X('混配产品带氮，可能推出新梢。收果后恢复和抽梢时可以用；催花前约一个月起改用纯海藻精，催花期间全部暂停，见到花蕾再说。',
+  'A blend carries nitrogen, which can push a new flush. Use it during recovery and flushing after harvest; from about a month before flower induction switch to plain seaweed, and pause all sprays during induction until buds show.',
+  'Produk campuran membawa nitrogen, yang boleh menolak pucuk baharu. Guna semasa pemulihan dan pucuk selepas tuai; mulai kira-kira sebulan sebelum aruhan bunga tukar kepada rumpai laut tulen, dan henti semua semburan semasa aruhan sehingga putik kelihatan.');
 
 /* brand foliar rates (mL per litre), each from its own published directions */
 var BRANDS = [
@@ -722,12 +720,15 @@ function srcBox(arr){
   return s+'</ol></details>';
 }
 function verdictCard(v, title, when, doo, why, src, act){
-  return '<div class="verdict v-'+v+'">'+IC[v]+'<div><span class="vtag t-'+v+'">'+L(U.v[v])+'</span>'+
-    '<h3 style="margin:.15rem 0 .3rem">'+title+'</h3>'+(act?'<p class="act">'+act+'</p>':'')+(when?'<p>'+when+'</p>':'')+
+  return '<div class="icard verdict v-'+v+'"><div class="ich">'+IC[v]+'<div><span class="vtag t-'+v+'">'+L(U.v[v])+'</span>'+
+    '<h3>'+title+'</h3></div></div><div class="icb">'+(act?'<p class="act">'+act+'</p>':'')+(when?'<p>'+when+'</p>':'')+
     '<p><b>'+L(U.doL)+colon()+'</b>'+doo+'</p>'+
-    (why?'<p><b>'+L(U.whyL)+colon()+'</b>'+why+'</p>':'')+srcBox(src)+'</div></div>';
+    (why?'<p><b>'+L(U.whyL)+colon()+'</b>'+why+'</p>':'')+'</div>'+srcBox(src)+'</div>';
 }
 function colon(){ return LANG==='zh'?'：':': '; }
+function icard(cls, ic, title, body, src){
+  return '<div class="icard '+(cls||'')+'"><div class="ich">'+ic+(title?'<b>'+title+'</b>':'')+'</div>'+(body?'<div class="icb">'+body+'</div>':'')+srcBox(src)+'</div>';
+}
 
 /* ---------- state ---------- */
 var S = { tab: store.get('tab') || 'home' };
@@ -761,7 +762,7 @@ function renderHome(){
    ['disease',X('不是杀菌剂','Not a fungicide','Bukan racun kulat'),X('不能治病，照常防治。','It does not cure disease; keep your normal crop protection.','Ia tidak menyembuhkan penyakit; teruskan kawalan biasa.')],
    ['flask',X('不是植物生长调节剂（PGR，如多效唑）','Not a plant growth regulator (PGR, such as paclobutrazol)','Bukan pengawal atur tumbesaran (PGR, seperti paklobutrazol)'),
      X('只有极少量天然的类生长素、类细胞分裂素物质；主要靠海藻糖类（褐藻胶、昆布多糖、岩藻多糖）、甜菜碱和多酚起作用。','It has only tiny natural amounts of auxin- and cytokinin-like substances, and works mainly through its sugars (alginate, laminarin, fucoidan), betaines and polyphenols.','Ia hanya ada jumlah semula jadi yang sangat kecil bahan seperti auksin dan sitokinin, dan bekerja terutamanya melalui gulanya (alginat, laminarin, fukoidan), betain dan polifenol.')]
-  ].forEach(function(n){ s+='<div class="notc"><div class="ico">'+IC[n[0]]+'</div><div><b>'+L(n[1])+'</b><br>'+L(n[2])+'</div></div>'; });
+  ].forEach(function(n){ s+=icard('notc','<div class="ico">'+IC[n[0]]+'</div>',L(n[1]),'<p>'+L(n[2])+'</p>'); });
   s+=srcBox([22,1,2]);
   /* 3. plain vs blend */
   s+='<h2>'+T('纯海藻精和混配品','Plain seaweed and blends','Rumpai laut tulen dan campuran')+'</h2><div class="pairbox"><div class="pair">';
@@ -776,9 +777,9 @@ function renderHome(){
    ['rain',X('快下雨前、刚下完雨','Just before or after rain','Sejurus sebelum atau selepas hujan'),X('等天气稳定再喷。','Wait for settled weather.','Tunggu cuaca stabil.')],
    ['induce',X('榴莲干旱催花期和盛花期','Durian dry-spell induction and full bloom','Aruhan bunga musim kering dan bunga kembang penuh durian'),X('等见到花蕾，或谢花后再喷。','Restart when buds show, and again after the petals fall.','Mula semula bila putik kelihatan, dan selepas kelopak gugur.')],
    ['label',X('超过标签用量','Above the label rate','Melebihi kadar label'),X('量多不一定好，从低量开始。','More is not better; start at the low rate.','Lebih banyak tidak semestinya lebih baik; mula dengan kadar rendah.')]
-  ].forEach(function(r){ s+='<div class="mix m-amber">'+IC[r[0]]+'<div><b>'+L(r[1])+'</b><br>'+L(r[2])+'</div></div>'; });
+  ].forEach(function(r){ s+=icard('m-amber',IC[r[0]],L(r[1]),'<p>'+L(r[2])+'</p>'); });
   s+=srcBox([12,9,17]);
-  s+='<p class="note">'+T('榴莲每个时期该怎么用，在“时期”里。','What to do at each durian stage is under Stages.','Apa yang perlu dibuat pada setiap peringkat durian ada di bahagian Peringkat.')+'</p>';
+  s+='<div class="note"><p>'+T('榴莲每个时期该怎么用，在“时期”里。','What to do at each durian stage is under Stages.','Apa yang perlu dibuat pada setiap peringkat durian ada di bahagian Peringkat.')+'</p></div>';
   $('#tab-home').innerHTML=s;
 }
 
@@ -896,10 +897,10 @@ function renderStage(){
   s+='</div>';
   s+='<p class="small">'+T('点圆盘上的时期，下面会显示做法和原因。','Tap a stage on the wheel to see what to do and why below.','Tekan satu peringkat pada roda untuk lihat apa perlu dibuat dan sebabnya di bawah.')+'</p>';
   s+='<div id="stageCard">'+stageCard(i)+'</div>';
-  s+='<p class="note">'+T('马来西亚雨季不规律，每季的时期不一定一样。看树，不看日历。',
+  s+='<div class="note"><p>'+T('马来西亚雨季不规律，每季的时期不一定一样。看树，不看日历。',
     'Malaysian rains are irregular, so the stages shift from season to season. Go by the tree, not the calendar.',
-    'Hujan di Malaysia tidak menentu, jadi peringkat berubah setiap musim. Ikut pokok, bukan kalendar.')+srcBox([9])+'</p>';
-  s+='<h2>'+L(SECOND.h)+'</h2><div class="mix m-amber">'+IC.induce+'<div>'+L(SECOND.t)+'</div></div>'+srcBox([9,11]);
+    'Hujan di Malaysia tidak menentu, jadi peringkat berubah setiap musim. Ikut pokok, bukan kalendar.')+'</p>'+srcBox([9])+'</div>';
+  s+='<h2>'+L(SECOND.h)+'</h2>'+icard('m-amber',IC.induce,L(SECOND.k),'<p>'+L(SECOND.t)+'</p>',[9,11]);
   s+='<h2>'+T('遇到逆境时','When stress is coming','Bila tekanan akan datang')+'</h2>';
   for (var j=0;j<STRESS.length;j++){
     var t=STRESS[j];
@@ -1027,10 +1028,10 @@ function calcOut(){
     s+='</p>';
   }
   s+='</div>';
-  if (C.method==='foliar' && C.sprayer==='drone') s+='<p class="note">'+T('无人机每英亩喷的水很少，所以药水比背负式浓得多；要看的是“每英亩用量”。先确认你的产品标签允许无人机或低容量喷施。','A drone sprays little water per acre, so its mix is much stronger than a knapsack mix; what counts is the amount per acre. Check that your product label allows drone or low-volume spraying.','Dron menyembur sedikit air seekar, jadi campurannya jauh lebih pekat daripada penyembur galas; yang penting ialah jumlah seekar. Pastikan label produk anda membenarkan semburan dron atau isipadu rendah.')+'</p>';
-  else if (C.method==='foliar' && r.perL>foliarMax()) s+='<p class="note">'+T('这比多数标签的叶面用量浓。多用不等于更好，浓度太高反而可能抑制生长或伤叶。','This is stronger than most labels’ foliar rates. More is not better: too strong can hold growth back or harm leaves.','Ini lebih pekat daripada kadar semburan daun kebanyakan label. Lebih banyak tidak semestinya lebih baik: terlalu pekat boleh menyekat pertumbuhan atau merosakkan daun.')+srcBox([17,18,12])+'</p>';
-  if (C.method==='drench' && r.perL>20) s+='<p class="note">'+T('滴灌时至少要1份产品兑50份水（每升不超过20毫升）。','In fertigation, use at least 1 part product to 50 parts water (no more than 20 mL per litre).','Dalam fertigasi, guna sekurang-kurangnya 1 bahagian produk kepada 50 bahagian air (tidak lebih 20 mL seliter).')+srcBox([12])+'</p>';
-  if (C.method==='dip' && r.perL>7) s+='<p class="note">'+T('标签上浸根的范围是每升1–7毫升。','The label range for dipping roots is 1–7 mL per litre.','Julat label untuk celup akar ialah 1–7 mL seliter.')+srcBox([12])+'</p>';
+  if (C.method==='foliar' && C.sprayer==='drone') s+='<div class="note"><p>'+T('无人机每英亩喷的水很少，所以药水比背负式浓得多；要看的是“每英亩用量”。先确认你的产品标签允许无人机或低容量喷施。','A drone sprays little water per acre, so its mix is much stronger than a knapsack mix; what counts is the amount per acre. Check that your product label allows drone or low-volume spraying.','Dron menyembur sedikit air seekar, jadi campurannya jauh lebih pekat daripada penyembur galas; yang penting ialah jumlah seekar. Pastikan label produk anda membenarkan semburan dron atau isipadu rendah.')+'</p></div>';
+  else if (C.method==='foliar' && r.perL>foliarMax()) s+='<div class="note"><p>'+T('这比多数标签的叶面用量浓。多用不等于更好，浓度太高反而可能抑制生长或伤叶。','This is stronger than most labels’ foliar rates. More is not better: too strong can hold growth back or harm leaves.','Ini lebih pekat daripada kadar semburan daun kebanyakan label. Lebih banyak tidak semestinya lebih baik: terlalu pekat boleh menyekat pertumbuhan atau merosakkan daun.')+'</p>'+srcBox([17,18,12])+'</div>';
+  if (C.method==='drench' && r.perL>20) s+='<div class="note"><p>'+T('滴灌时至少要1份产品兑50份水（每升不超过20毫升）。','In fertigation, use at least 1 part product to 50 parts water (no more than 20 mL per litre).','Dalam fertigasi, guna sekurang-kurangnya 1 bahagian produk kepada 50 bahagian air (tidak lebih 20 mL seliter).')+'</p>'+srcBox([12])+'</div>';
+  if (C.method==='dip' && r.perL>7) s+='<div class="note"><p>'+T('标签上浸根的范围是每升1–7毫升。','The label range for dipping roots is 1–7 mL per litre.','Julat label untuk celup akar ialah 1–7 mL seliter.')+'</p>'+srcBox([12])+'</div>';
   s+='<p class="small">'+T('先装半桶水开搅拌，再加海藻精，最后补满水。混好当天喷完。','Fill half the tank and start stirring, add the seaweed, then top up. Spray the same day.','Isi separuh tangki dan mula kacau, masukkan rumpai laut, kemudian penuhkan. Sembur pada hari yang sama.')+'</p>';
   out.innerHTML=s;
   var jt=document.getElementById('jarDose'); if (jt) jt.innerHTML=jarText();
@@ -1048,7 +1049,7 @@ function renderMix(){
   groups.forEach(function(g){
     s+='<h3>'+g[1]+'</h3>';
     MIX.forEach(function(m){ if (m.c!==g[0]) return;
-      s+='<div class="mix m-'+m.c+'">'+IC[m.icon]+'<div><b>'+L(m.name)+'</b><p style="margin:.2rem 0 0">'+L(m.t)+'</p>'+srcBox(m.src)+'</div></div>'; });
+      s+=icard('m-'+m.c,IC[m.icon],L(m.name),'<p>'+L(m.t)+'</p>',m.src); });
   });
   s+='<h2>'+T('混配顺序','Mixing order','Turutan campuran')+'</h2><ol class="steps">';
   ORDER.forEach(function(o){ s+='<li><span>'+L(o)+'</span></li>'; });
@@ -1057,7 +1058,7 @@ function renderMix(){
   s+='<div class="row" style="gap:.6rem">'+IC.gel.replace('aria-hidden="true"','aria-hidden="true" style="width:70px;height:70px"')+IC.jarok.replace('aria-hidden="true"','aria-hidden="true" style="width:70px;height:70px"')+'</div>';
   s+='<ol class="steps">';
   JAR.forEach(function(o){ s+='<li><span>'+L(o)+'</span></li>'; });
-  s+='</ol><p class="note" id="jarDose">'+jarText()+'</p>'+srcBox([15,14]);
+  s+='</ol><div class="note"><p id="jarDose">'+jarText()+'</p>'+srcBox([15,14])+'</div>';
   $('#tab-mix').innerHTML=s;
 }
 
@@ -1090,11 +1091,11 @@ function renderLearn(){
     s+='<span class="row" style="gap:.4rem;font-weight:800">'+IC[g[0]].replace('aria-hidden="true"','aria-hidden="true" style="width:48px;height:48px"')+g[1]+'</span>'; });
   s+='</div><p>'+T('褐藻是最常用的，尤其是泡叶藻。','Brown seaweeds are used most, especially rockweed (Ascophyllum).','Alga perang paling banyak digunakan, terutama Ascophyllum.')+'</p>'+srcBox([1]);
   s+='<details><summary>'+IC.brown+'<span>'+T('主要海藻品种（点开）','Main seaweed species (tap to open)','Spesies rumpai laut utama (tekan untuk buka)')+'</span></summary><div class="in">';
-  SPECIES.forEach(function(sp){ s+='<div class="species">'+IC[sp.icon]+'<div><b>'+L(sp.name)+'</b><p>'+L(sp.t)+'</p>'+srcBox(sp.src)+'</div></div>'; });
+  SPECIES.forEach(function(sp){ s+=icard('',IC[sp.icon],L(sp.name),'<p>'+L(sp.t)+'</p>',sp.src); });
   s+='<p class="small">'+T('品牌名称只作例子，不代表推荐。','Brand names are examples only, not a recommendation.','Nama jenama hanya contoh, bukan cadangan.')+'</p></div></details>';
   s+='<h2>'+T('海藻精是怎么做出来的','How seaweed extract is made','Bagaimana ekstrak rumpai laut dibuat')+'</h2>'+makeFlow()+'<ol class="steps">';
   MAKE.forEach(function(m){ s+='<li><span><b>'+L(m.name)+'</b><br>'+L(m.t)+srcBox(m.src)+'</span></li>'; });
-  s+='</ol><p class="note">'+L(WHYMETHOD)+srcBox([1,13,4])+'</p>';
+  s+='</ol><div class="note"><p>'+L(WHYMETHOD)+'</p>'+srcBox([1,13,4])+'</div>';
   s+='<details><summary>'+IC.molecule+'<span>'+T('里面有什么','What is inside','Apa di dalamnya')+'</span></summary><div class="in"><p>'+T('以泡叶藻干重计：','By rockweed dry weight:','Mengikut berat kering Ascophyllum:')+'</p><ul class="clean">';
   PARTS.forEach(function(p){ s+='<li><b>'+L(p.name)+'</b>'+colon()+L(p.t)+'</li>'; });
   s+='</ul>'+srcBox([2,1,3,4,5,13,16])+'</div></details>';
@@ -1104,8 +1105,8 @@ function renderLearn(){
   /* label reader */
   var v=labelVals();
   s+='<h2>'+T('为什么海藻精常和氨基酸、多肽混在一起？','Why is seaweed extract so often blended with amino acids and peptides?','Kenapa ekstrak rumpai laut selalu dicampur dengan asid amino dan peptida?')+'</h2>'+blendFig();
-  WHYBLEND.forEach(function(w){ s+='<div class="species">'+IC[w.icon]+'<div><b>'+L(w.name)+'</b><p>'+L(w.t)+'</p>'+srcBox(w.src)+'</div></div>'; });
-  s+='<div class="mix m-amber">'+IC.induce+'<div><p style="margin:0">'+L(BLENDDURIAN)+'</p>'+srcBox([11,9])+'</div></div>';
+  WHYBLEND.forEach(function(w){ s+=icard('',IC[w.icon],L(w.name),'<p>'+L(w.t)+'</p>',w.src); });
+  s+=icard('m-amber',IC.induce,T('榴莲要注意','For durian','Untuk durian'),'<p>'+L(BLENDDURIAN)+'</p>',[11,9]);
   s+='<h2>'+T('怎么读混配产品的标签','Reading a seaweed blend label','Membaca label campuran rumpai laut')+'</h2>';
   s+='<p>'+T('很多产品不是纯海藻精，而是海藻精加氨基酸、多肽或微量元素。看标签时注意：','Many products are not plain seaweed extract but seaweed with added amino acids, peptides or trace elements. On the label, look for:','Banyak produk bukan ekstrak rumpai laut tulen tetapi rumpai laut dengan asid amino, peptida atau unsur surih tambahan. Pada label, lihat:')+'</p><ul class="clean">';
   BLEND.forEach(function(b){ s+='<li><b>'+L(b.name)+'</b>'+colon()+L(b.t)+(b.src.length?srcBox(b.src):'')+'</li>'; });
