@@ -33,6 +33,8 @@ main{max-width:760px;margin:0 auto;padding:.9rem max(.95rem,env(safe-area-inset-
 main *{min-width:0}
 img,svg,video,canvas{max-width:100%}
 section.tab[hidden]{display:none}
+h2,h3,.tile span,.act,summary span{text-wrap:balance}
+p,li{text-wrap:pretty}
 h2{font-size:1.3rem;font-weight:700;margin:1.2rem 0 .5rem;line-height:1.3;color:var(--sea2)}
 h3{font-size:1.12rem;font-weight:700;margin:1rem 0 .4rem;line-height:1.35}
 p{margin:.45rem 0}
@@ -110,6 +112,8 @@ nav button[aria-current="page"]{color:var(--sea2);background:#E3F0EF}
 .qr svg{width:160px;height:160px;flex:none;border:2px solid var(--line);border-radius:6px}
 .btn{max-width:100%;font-family:inherit;font-weight:800;font-size:1.05rem;border:0;background:var(--sea);color:#fff;border-radius:8px;padding:.75rem 1rem;min-height:50px;cursor:pointer}
 .btn.wa{background:#1F7A45}
+.hero h2{font-size:1.2rem}
+li>a[target]{white-space:nowrap}
 .hero{border:3px solid var(--go);background:var(--gobg);border-radius:12px;padding:.75rem;margin:.3rem 0 .8rem}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.5rem 0}
 .tile{background:#fff;border-radius:8px;padding:.55rem .4rem;text-align:center;font-weight:700;line-height:1.3}
@@ -117,8 +121,9 @@ nav button[aria-current="page"]{color:var(--sea2);background:#E3F0EF}
 .notc{display:grid;grid-template-columns:60px minmax(0,1fr);gap:.65rem;align-items:start;padding:.65rem;border:2px solid var(--line);border-radius:10px;background:#fff;margin:.45rem 0}
 .notc .ico{position:relative;width:56px;height:56px}.notc .ico svg{width:56px;height:56px}
 .notc .ico::after{content:'✕';position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:var(--stop);color:#fff;font:900 15px/24px system-ui,sans-serif;text-align:center}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem}
-.pcard{border:2px solid var(--line);border-radius:10px;background:#fff;padding:.7rem;text-align:center}
+.pairbox{border:2px solid var(--line);border-radius:10px;background:#fff;padding:.6rem .75rem .2rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.pcard{text-align:center;padding:.2rem 0}
 .pcard svg{width:64px;height:76px;display:block;margin:0 auto .3rem}.pcard p{margin:.3rem 0 0}
 .act{font-weight:800;font-size:1.12rem;line-height:1.4;margin:.2rem 0 .5rem;padding:.45rem .6rem;background:#fff;border-radius:6px}
 .btn.ghost{background:#fff;color:var(--sea);border:2px solid var(--sea)}
@@ -361,6 +366,9 @@ var REFS = [
  ['Jacomassi LM, Viveiros JDO, Oliveira MP, et al. (2022). A seaweed extract-based biostimulant mitigates drought stress in sugarcane. Frontiers in Plant Science 13:865291. (Field trials, Brazil)','https://doi.org/10.3389/fpls.2022.865291'],
  ['Ali O, Farrell AD, Ramsubhag A, Jayaraman J (2024). Beneficial effects of an Ascophyllum nodosum extract on tomato during water stress. Journal of Applied Phycology 36:385–397. (Greenhouse and field)','https://doi.org/10.1007/s10811-023-03156-z'],
  ['Carmody N, Goñi O, Łangowski Ł, O’Connell S (2020). Ascophyllum nodosum extract biostimulant processing and its impact on enhancing heat stress tolerance during tomato fruit set. Frontiers in Plant Science 11:807. (Growth chamber)','https://doi.org/10.3389/fpls.2020.00807']
+ ,['European Union (2019). Regulation (EU) 2019/1009 on EU fertilising products, Annex I, PFC 6 plant biostimulant: contaminant limits (inorganic arsenic 40 mg/kg, cadmium 1.5 mg/kg dry matter).','https://www.legislation.gov.uk/eur/2019/1009/annex/I/part/II/division/37']
+ ,['Taylor VF, Jackson BP (2016). Concentrations and speciation of arsenic in New England seaweed species harvested for food and agriculture. Chemosphere 163. (Total arsenic 4 to 106 mg/kg; some kelp samples high in inorganic arsenic)','https://pubmed.ncbi.nlm.nih.gov/27517127/']
+ ,['Shaughnessy BK, Jackson BP, Byrnes JEK (2023). Evidence of elevated heavy metals concentrations in wild and farmed sugar kelp (Saccharina latissima) in New England. Scientific Reports 13:17644.','https://pmc.ncbi.nlm.nih.gov/articles/PMC10582040/']
 ];
 
 /* UI strings */
@@ -515,7 +523,7 @@ var MIX = [
   t:X('海藻胶（褐藻酸）遇钙会凝结成胶团，堵喷头。分开喷。','Seaweed alginate meets calcium and sets into gel lumps that block nozzles. Spray separately.','Alginat rumpai laut bertemu kalsium dan menjadi ketulan gel yang menyumbat muncung. Sembur berasingan.'), src:[13]},
  {c:'red', icon:'mxAcid', name:X('磷酸、强酸性产品','Phosphoric acid and strongly acidic products','Asid fosforik dan produk berasid kuat'),
   t:X('海藻精偏碱性，遇强酸海藻胶会析出沉淀；pH低于6时会起泡。','Seaweed extract is alkaline; strong acid makes the alginate drop out, and below pH 6 it foams.','Ekstrak rumpai laut beralkali; asid kuat menyebabkan alginat termendak, dan bawah pH 6 ia berbuih.'), src:[13]},
- {c:'red', icon:'mxCu', name:X('铜制剂杀菌剂；高浓度锌、锰、铁等金属盐','Copper fungicides; strong zinc, manganese, iron and other metal salts','Racun kulat tembaga; garam logam kuat seperti zink, mangan, besi'),
+ {c:'red', icon:'mxCu', name:X('铜制剂杀菌剂；高浓度锌、锰、铁等微量元素盐','Copper fungicides; strong zinc, manganese and iron salts (trace elements)','Racun kulat tembaga; garam unsur surih kuat seperti zink, mangan, besi'),
   t:X('铜、锰、锌离子会和海藻胶交联成“蛋盒”结构；微量元素超过标签浓度会沉淀。默认分开喷，除非瓶测完全没问题。如果你的海藻产品是已加了锰或锌的混配产品，同桶不要再加。','Copper, manganese and zinc ions cross-link alginate into an “egg-box” gel, and trace elements above label rates can precipitate. Default: spray separately unless a jar test is fully clear. If your seaweed product is a blend that already contains Mn or Zn, don’t add more in the same tank.','Ion tembaga, mangan dan zink memaut silang alginat menjadi gel “kotak telur”, dan unsur surih melebihi kadar label boleh termendak. Lalai: sembur berasingan kecuali ujian balang jelas. Jika produk rumpai laut anda campuran yang sudah ada Mn atau Zn, jangan tambah lagi dalam tangki sama.'), src:[16,13]},
  {c:'amber', icon:'mxCaN', name:X('硝酸钙','Calcium nitrate','Kalsium nitrat'),
   t:X('只有在水量大、先把海藻精完全搅匀再加钙、混好马上喷、一直搅拌时才行。','Only with plenty of water, seaweed fully mixed in before the calcium, sprayed right away, with constant stirring.','Hanya dengan air yang banyak, rumpai laut dicampur sepenuhnya sebelum kalsium, disembur segera, dengan kacauan berterusan.'), src:[13,12]},
@@ -637,7 +645,9 @@ var BLEND = [
  {name:X('有机氮','Organic nitrogen','Nitrogen organik'),
   t:X('有氮就会推新梢；榴莲什么时候能用，看上面的“榴莲要注意”。','Nitrogen pushes new shoots; for when durian can take it, see “For durian” above.','Nitrogen menolak pucuk baharu; untuk bila durian boleh menerimanya, lihat “Untuk durian” di atas.'), src:[]},
  {name:X('微量元素（锰、锌、铁、铜）','Trace elements (Mn, Zn, Fe, Cu)','Unsur surih (Mn, Zn, Fe, Cu)'),
-  t:X('不要再和微量元素叶面肥叠加。金属离子会和海藻胶结合，同桶混别的产品前先做瓶测。','Don’t stack them with a trace-element foliar feed. Metal ions bind seaweed alginate, so jar-test before adding other products to the same tank.','Jangan tindih dengan baja daun unsur surih. Ion logam mengikat alginat rumpai laut, jadi buat ujian balang sebelum menambah produk lain dalam tangki sama.'), src:[16,13]},
+  t:X('这些是作物需要的微量养分，常做成螯合形式，不是重金属。不要再和微量元素叶面肥叠加。锌、锰、铁等微量元素离子会和海藻胶结合，同桶混别的产品前先做瓶测。','These are trace-element nutrients the crop needs, often in chelated form, not heavy metals. Don’t stack them with a trace-element foliar feed. Trace-element ions such as zinc, manganese and iron bind seaweed alginate, so jar-test before adding other products to the same tank.','Ini nutrien unsur surih yang diperlukan tanaman, selalunya dalam bentuk kelat, bukan logam berat. Jangan tindih dengan baja daun unsur surih. Ion unsur surih seperti zink, mangan dan besi mengikat alginat rumpai laut, jadi buat ujian balang sebelum menambah produk lain dalam tangki sama.'), src:[16,13]},
+ {name:X('重金属','Heavy metals','Logam berat'),
+  t:X('这和上面的微量元素是两回事。褐藻会从海水里自然吸收砷和镉，含量因海藻和产地而不同。欧盟规定，生物刺激剂每公斤干物质无机砷不超过40毫克、镉不超过1.5毫克。尽量选厂家能出示重金属检测报告的产品。','This is a different matter from the trace elements above. Brown seaweed naturally takes up arsenic and cadmium from seawater, and levels differ by seaweed and by where it grew. EU rules cap a plant biostimulant at 40 mg of inorganic arsenic and 1.5 mg of cadmium per kg of dry matter. Where you can, choose products whose maker shows a heavy-metal test.','Ini perkara berbeza daripada unsur surih di atas. Rumpai laut perang menyerap arsenik dan kadmium daripada air laut secara semula jadi, dan kandungannya berbeza mengikut rumpai laut dan tempat ia tumbuh. Peraturan EU mengehadkan biostimulan tumbuhan kepada 40 mg arsenik tak organik dan 1.5 mg kadmium bagi setiap kg bahan kering. Jika boleh, pilih produk yang pembuatnya menunjukkan ujian logam berat.'), src:[28,29,27]},
  {name:X('钾','Potassium','Kalium'),
   t:X('碱法海藻精常用氢氧化钾提取，所以标签上常有钾。','Alkaline seaweed extracts are often made with potassium hydroxide, so potassium often shows on the label.','Ekstrak rumpai laut alkali selalunya dibuat dengan kalium hidroksida, jadi kalium selalu tertera pada label.'), src:[12]},
  {name:X('用量','Dose','Dos'),
@@ -653,9 +663,9 @@ var WHYBLEND = [
       'Seaweed extract carries very little nitrogen (one rockweed liquid label lists just 0.1% N). Amino acids and peptides carry organic nitrogen and help the crop take up and use nitrogen, so leaves green up in a way farmers can see. Seaweed does a different job: stress tolerance, roots and yield.',
       'Ekstrak rumpai laut membawa sangat sedikit nitrogen (satu label cecair Ascophyllum hanya menyatakan 0.1% N). Asid amino dan peptida membawa nitrogen organik dan membantu tanaman menyerap dan menggunakan nitrogen, jadi daun menjadi lebih hijau dan petani boleh melihatnya. Rumpai laut membuat kerja lain: ketahanan tekanan, akar dan hasil.'), src:[12,18,1]},
  {icon:'molecule', name:X('帮微量元素进入作物','Helping trace elements into the crop','Membantu unsur surih masuk ke tanaman'),
-  t:X('氨基酸和多肽能和金属养分结合（络合），提高叶片和根对微量元素的吸收。所以混配产品里如果也有锰、锌，氨基酸能帮忙带进去。',
-      'Amino acids and peptides bind metal nutrients (complexing), which improves how leaves and roots take up trace elements. So when a blend also carries manganese or zinc, the amino acids help carry them in.',
-      'Asid amino dan peptida mengikat nutrien logam (pengkompleksan), yang meningkatkan penyerapan unsur surih oleh daun dan akar. Jadi bila campuran juga membawa mangan atau zink, asid amino membantu membawanya masuk.'), src:[18]},
+  t:X('氨基酸和多肽能和锌、锰、铁等微量元素结合（络合），提高叶片和根对微量元素的吸收。所以混配产品里如果也有锰、锌，氨基酸能帮忙带进去。这些是作物需要的养分，不是重金属。',
+      'Amino acids and peptides bind trace elements such as zinc, manganese and iron (complexing), which improves how leaves and roots take up trace elements. So when a blend also carries manganese or zinc, the amino acids help carry them in. These are nutrients the crop needs, not heavy metals.',
+      'Asid amino dan peptida mengikat unsur surih seperti zink, mangan dan besi (pengkompleksan), yang meningkatkan penyerapan unsur surih oleh daun dan akar. Jadi bila campuran juga membawa mangan atau zink, asid amino membantu membawanya masuk. Ini nutrien yang diperlukan tanaman, bukan logam berat.'), src:[18]},
  {icon:'factory', name:X('原料来自蛋白副产品','Made from protein by-products','Dibuat daripada hasil sampingan protein'),
   t:X('氨基酸和多肽是把植物或动物来源的蛋白质副产品水解得来的，例如豆类种子、苜蓿和蔬菜加工剩下的副产品。',
       'The amino acids and peptides are made by breaking down protein by-products of plant or animal origin, such as legume seeds, alfalfa and leftovers from vegetable processing.',
@@ -714,13 +724,13 @@ function renderHome(){
   var s='';
   /* 1. what it is */
   s+='<div class="hero">'+heroFig();
-  s+='<h2 style="margin:.2rem 0 .3rem">'+T('海藻精：让植物自己变强','Seaweed extract helps the plant help itself','Ekstrak rumpai laut menguatkan pokok itu sendiri')+'</h2>';
-  s+='<p>'+T('从褐藻提取的“生物刺激剂”。它不靠养分含量，而是刺激植物本身：','A “biostimulant” made from brown seaweed. It works not through nutrients but by stimulating the plant itself:','“Biostimulan” daripada alga perang. Ia bukan bekerja melalui nutrien tetapi dengan merangsang pokok itu sendiri:')+'</p>';
+  s+='<h2 style="margin:.2rem 0 .3rem">'+T('海藻精：帮植物自己变强','Seaweed extract: helps the plant help itself','Ekstrak rumpai laut: menguatkan pokok sendiri')+'</h2>';
+  s+='<p>'+T('从褐藻提取的生物刺激剂，靠刺激植物本身起作用：','A biostimulant from brown seaweed. It works by stimulating the plant itself:','Biostimulan daripada alga perang. Ia bekerja dengan merangsang pokok itu sendiri:')+'</p>';
   s+='<div class="tiles">';
-  [['water',X('养分吸收更好','Better nutrient uptake','Serap nutrien lebih baik')],
-   ['drought',X('更耐旱、耐热','Copes better with drought and heat','Lebih tahan kemarau dan panas')],
-   ['salt',X('更耐盐','Copes better with salt','Lebih tahan garam')],
-   ['fruit',X('品质更好','Better crop quality','Kualiti hasil lebih baik')]].forEach(function(t){
+  [['water',X('吸收更好','Better uptake','Serapan baik')],
+   ['drought',X('耐旱耐热','Drought and heat','Kemarau, panas')],
+   ['salt',X('耐盐','Salt stress','Tahan garam')],
+   ['fruit',X('品质更好','Better quality','Kualiti baik')]].forEach(function(t){
     s+='<div class="tile">'+IC[t[0]]+'<span>'+L(t[1])+'</span></div>'; });
   s+='</div>'+srcBox([22,1,2])+'</div>';
   /* 2. what it is not */
@@ -732,15 +742,17 @@ function renderHome(){
   ].forEach(function(n){ s+='<div class="notc"><div class="ico">'+IC[n[0]]+'</div><div><b>'+L(n[1])+'</b><br>'+L(n[2])+'</div></div>'; });
   s+=srcBox([22,1,2]);
   /* 3. plain vs blend */
-  s+='<h2>'+T('纯海藻精和混配品','Plain seaweed and blends','Rumpai laut tulen dan campuran')+'</h2><div class="pair">';
-  s+='<div class="pcard">'+IC.bottleP+'<b>'+T('纯海藻精','Plain seaweed extract','Ekstrak rumpai laut tulen')+'</b><p>'+T('只有海藻，几乎不含氮。','Seaweed only, almost no nitrogen.','Rumpai laut sahaja, hampir tiada nitrogen.')+'</p></div>';
-  s+='<div class="pcard">'+IC.bottleB+'<b>'+T('混配品','Blend','Campuran')+'</b><p>'+T('加了氨基酸、多肽或微量元素，带氮或金属，用的时期不一样。','Added amino acids, peptides or trace elements; carries nitrogen or metals, so the timing differs.','Ditambah asid amino, peptida atau unsur surih; membawa nitrogen atau logam, jadi masanya berbeza.')+'</p></div>';
-  s+='</div><p class="small">'+T('为什么要混、怎么读标签，在“认识”里。产品差别很大：先在几棵树上试。','Why they are blended and how to read the label are under Learn. Products differ a lot: try one on a few trees first.','Sebab dicampur dan cara membaca label ada di bahagian Belajar. Produk sangat berbeza: cuba pada beberapa pokok dahulu.')+'</p>'+srcBox([12,18]);
+  s+='<h2>'+T('纯海藻精和混配品','Plain seaweed and blends','Rumpai laut tulen dan campuran')+'</h2><div class="pairbox"><div class="pair">';
+  s+='<div class="pcard">'+IC.bottleP+'<b>'+T('纯海藻精','Plain','Tulen')+'</b></div>';
+  s+='<div class="pcard">'+IC.bottleB+'<b>'+T('混配品','Blend','Campuran')+'</b></div></div>';
+  s+='<ul class="clean"><li><b>'+T('纯海藻精','Plain seaweed','Rumpai laut tulen')+colon()+'</b>'+T('几乎不含氮。','seaweed only, almost no nitrogen.','rumpai laut sahaja, hampir tiada nitrogen.')+'</li>';
+  s+='<li><b>'+T('混配品','Blend','Campuran')+colon()+'</b>'+T('加了氨基酸、多肽（带氮）或锌、锰、铁等微量元素（养分，不是重金属），用法不同。','adds amino acids and peptides (which carry nitrogen) or trace-element nutrients such as zinc, manganese and iron (not heavy metals), so the timing differs.','ditambah asid amino dan peptida (membawa nitrogen) atau nutrien unsur surih (bukan logam berat) seperti zink, mangan dan besi, jadi masanya berbeza.')+'</li></ul></div>';
+  s+='<p class="small">'+T('为什么要混、怎么读标签，在“认识”里。产品差别很大，先在几棵树上试。','Why they are blended and how to read the label are under Learn. Products differ a lot, so try one on a few trees first.','Sebab dicampur dan cara membaca label ada di bahagian Belajar. Produk sangat berbeza, jadi cuba pada beberapa pokok dahulu.')+'</p>'+srcBox([12,18]);
   /* 4. when not to spray */
   s+='<h2>'+T('什么时候不要喷','When not to spray','Bila jangan sembur')+'</h2>';
   [['heat',X('中午太阳大、超过29°C','Midday heat, above 29°C','Panas tengah hari, melebihi 29°C'),X('改在清晨或傍晚喷。','Spray early morning or late afternoon.','Sembur awal pagi atau lewat petang.')],
    ['rain',X('快下雨前、刚下完雨','Just before or after rain','Sejurus sebelum atau selepas hujan'),X('等天气稳定再喷。','Wait for settled weather.','Tunggu cuaca stabil.')],
-   ['induce',X('榴莲干旱催花期和盛花期','Durian dry-spell induction and full bloom','Aruhan bunga musim kering dan bunga kembang penuh durian'),X('看见花蕾再开始，谢花后再喷。','Restart when buds show, and again after the petals fall.','Mula semula bila putik kelihatan, dan selepas kelopak gugur.')],
+   ['induce',X('榴莲干旱催花期和盛花期','Durian dry-spell induction and full bloom','Aruhan bunga musim kering dan bunga kembang penuh durian'),X('等见到花蕾，或谢花后再喷。','Restart when buds show, and again after the petals fall.','Mula semula bila putik kelihatan, dan selepas kelopak gugur.')],
    ['label',X('超过标签用量','Above the label rate','Melebihi kadar label'),X('量多不一定好，从低量开始。','More is not better; start at the low rate.','Lebih banyak tidak semestinya lebih baik; mula dengan kadar rendah.')]
   ].forEach(function(r){ s+='<div class="mix m-amber">'+IC[r[0]]+'<div><b>'+L(r[1])+'</b><br>'+L(r[2])+'</div></div>'; });
   s+=srcBox([12,9,17]);
