@@ -1059,8 +1059,8 @@ function labelAnalysis(v, c){
 function renderLabelOut(){
   var el=$('#labelOut'); if(!el) return;
   var a=labelAnalysis(labelVals(), C);
-  el.innerHTML = a.length ? '<ul class="clean">'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+srcBox([18]) :
-    '<p>'+T('填了数字，这里会算出含量和每桶带入多少氮、锰、锌。','Once you type numbers, this shows what they mean and how much nitrogen, manganese and zinc each tank carries.','Selepas anda masukkan nombor, ini menunjukkan maksudnya dan berapa nitrogen, mangan dan zink dalam setiap tangki.')+'</p>';
+  el.hidden = !a.length;
+  el.innerHTML = a.length ? '<ul class="clean">'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+srcBox([18]) : '';
 }
 function renderLearn(){
   var s='<h2 style="margin-top:.3rem">'+T('海藻从哪里来、是什么','Where seaweed comes from and what it is','Dari mana rumpai laut dan apa ia')+'</h2>';
@@ -1094,7 +1094,7 @@ function renderLearn(){
     '<button type="button" class="chip small" id="labelClr">'+T('清空','Clear','Kosongkan')+'</button>'+
     '<div class="labtab">';
   LABEL.forEach(function(l){ s+='<div class="labrow"><div><b>'+L(l.name)+'</b><br><span class="small">'+L(l.t)+'</span></div><div class="labin"><input type="text" inputmode="decimal" data-lab="'+l.k+'" aria-label="'+esc(L(l.name))+'" value="'+(isFinite(num(v[l.k]))?esc(v[l.k]):'')+'"> g/L</div></div>'; });
-  s+='</div></div><div class="card" id="labelOut"></div>';
+  s+='</div></div><div class="card" id="labelOut" hidden></div>';
   s+='<details><summary>'+IC.box+'<span>'+T('怎么存放','Storage','Penyimpanan')+'</span></summary><div class="in"><ul class="clean">';
   STORE.forEach(function(x){ s+='<li>'+L(x.t)+srcBox(x.src)+'</li>'; });
   s+='</ul></div></details>';
