@@ -960,13 +960,24 @@ function renderCalc(){
       '<label class="lbl" for="waterIn">'+T('每英亩喷多少升水','Water sprayed per acre','Air disembur seekar')+'</label>'+
       '<div class="row"><input type="text" inputmode="decimal" id="waterIn" name="waterIn" autocomplete="off" value="'+raw(C.water)+'"><span class="unit">'+T('升 / 英亩','L / acre','L / ekar')+'</span></div>';
   } else if (C.method){
-    var dc=doseChips();
-    s+='<label class="lbl" for="doseIn">'+T('每升水加多少','Amount per litre of water','Jumlah seliter air')+'</label>';
-    if (dc.length){ s+='<div class="chips">'; dc.forEach(function(d){ s+=chip('dose',d[0],L(d[1]),num(C.dose)===d[0],' small'); }); s+='</div>'; }
-    s+='<div class="row"><input type="text" inputmode="decimal" id="doseIn" name="doseIn" autocomplete="off" value="'+raw(C.dose)+'"><span class="unit">'+unitP()+' / '+T('升','L','L')+'</span></div>';
-    if (C.prod==='powder') s+='<p class="small">'+T('粉剂浓度差别很大，照包装上的用量填。','Powders differ a lot in strength; enter the rate on your packet.','Kekuatan serbuk sangat berbeza; masukkan kadar pada paket anda.')+'</p>';
-    else if (C.prod==='amino') s+='<p class="small">'+T('先用你那瓶标签上的用量。2.5 和 5 毫升/升是蛋白水解物研究中用过的叶面用量。','Use your bottle’s label rate first. 2.5 and 5 mL/L are foliar rates used in protein hydrolysate studies.','Guna kadar label botol anda dahulu. 2.5 dan 5 mL/L ialah kadar semburan daun dalam kajian hidrolisat protein.')+srcBox([18])+'</p>';
-    else s+='<p class="small">'+T('低和高两个数字来自一款泡叶藻液体海藻精的标签，只作一般参考。你的产品照瓶上的用量填。','The low and high figures come from one rockweed liquid label, as a general guide. For your product, type the rate on your bottle.','Angka rendah dan tinggi daripada label satu cecair Ascophyllum, sebagai panduan umum. Untuk produk anda, taip kadar pada botol anda.')+T('',' ',' ')+'<b>'+T('以瓶上为准。','Your own bottle comes first.','Botol anda didahulukan.')+'</b>'+srcBox([12])+'</p>';
+    var bei=(C.dunit==='bei');
+    s+='<span class="lbl">'+T('标签上的用量怎么写？','How does the label give the amount?','Bagaimana label memberi jumlah?')+'</span><div class="chips">'+
+      chip('dunit','perL',unitP()+' / '+T('升','L','L'),!bei)+chip('dunit','bei',T('倍（1:N）','Dilution 1:N','Cairkan 1:N'),bei)+'</div>';
+    if (bei){
+      s+='<label class="lbl" for="beiIn">'+T('稀释多少倍','Dilute 1 part in how many parts of water','Cairkan 1 bahagian dalam berapa bahagian air')+'</label>'+
+        '<div class="row"><input type="text" inputmode="decimal" id="beiIn" name="beiIn" autocomplete="off" value="'+raw(C.bei)+'"><span class="unit">'+T('倍','times (1:N)','kali (1:N)')+'</span></div>'+
+        '<p class="small">'+(C.prod==='powder'
+          ? T('500倍就是1克粉兑500毫升水，也就是每升水2克。标签写500–1000倍时：500倍较浓，1000倍较淡。','500 times means 1 g of powder in 500 mL of water, which is 2 g per litre. If the label says 500 to 1000 times: 500 is stronger and 1000 is weaker.','Cairkan 1:500 bermaksud 1 g serbuk dalam 500 mL air, iaitu 2 g seliter. Jika label tulis 1:500 hingga 1:1000: 1:500 lebih pekat dan 1:1000 lebih cair.')
+          : T('500倍就是1份产品兑500份水，也就是每升水2毫升。标签写500–1000倍时：500倍较浓，1000倍较淡。','500 times means 1 part product to 500 parts water, which is 2 mL per litre. If the label says 500 to 1000 times: 500 is stronger and 1000 is weaker.','Cairkan 1:500 bermaksud 1 bahagian produk kepada 500 bahagian air, iaitu 2 mL seliter. Jika label tulis 1:500 hingga 1:1000: 1:500 lebih pekat dan 1:1000 lebih cair.'))+T('',' ',' ')+'<b>'+T('以瓶上为准。','Your own bottle comes first.','Botol anda didahulukan.')+'</b></p>';
+    } else {
+      var dc=doseChips();
+      s+='<label class="lbl" for="doseIn">'+T('每升水加多少','Amount per litre of water','Jumlah seliter air')+'</label>';
+      if (dc.length){ s+='<div class="chips">'; dc.forEach(function(d){ s+=chip('dose',d[0],L(d[1]),num(C.dose)===d[0],' small'); }); s+='</div>'; }
+      s+='<div class="row"><input type="text" inputmode="decimal" id="doseIn" name="doseIn" autocomplete="off" value="'+raw(C.dose)+'"><span class="unit">'+unitP()+' / '+T('升','L','L')+'</span></div>';
+      if (C.prod==='powder') s+='<p class="small">'+T('粉剂浓度差别很大，照包装上的用量填。','Powders differ a lot in strength; enter the rate on your packet.','Kekuatan serbuk sangat berbeza; masukkan kadar pada paket anda.')+'</p>';
+      else if (C.prod==='amino') s+='<p class="small">'+T('先用你那瓶标签上的用量。2.5 和 5 毫升/升是蛋白水解物研究中用过的叶面用量。','Use your bottle’s label rate first. 2.5 and 5 mL/L are foliar rates used in protein hydrolysate studies.','Guna kadar label botol anda dahulu. 2.5 dan 5 mL/L ialah kadar semburan daun dalam kajian hidrolisat protein.')+srcBox([18])+'</p>';
+      else s+='<p class="small">'+T('低和高两个数字来自一款泡叶藻液体海藻精的标签，只作一般参考。你的产品照瓶上的用量填。','The low and high figures come from one rockweed liquid label, as a general guide. For your product, type the rate on your bottle.','Angka rendah dan tinggi daripada label satu cecair Ascophyllum, sebagai panduan umum. Untuk produk anda, taip kadar pada botol anda.')+T('',' ',' ')+'<b>'+T('以瓶上为准。','Your own bottle comes first.','Botol anda didahulukan.')+'</b>'+srcBox([12])+'</p>';
+    }
   }
   if (C.method){
     s+='<label class="lbl" for="nIn">'+(C.method==='dip'?T('要配几桶','How many buckets','Berapa baldi'):T('要喷几桶','How many tanks','Berapa tangki'))+'</label>'+
@@ -974,9 +985,9 @@ function renderCalc(){
   }
   s+='</div><div id="calcOut"></div>';
   $('#tab-calc').innerHTML=s;
-  ['tankIn','rateIn','waterIn','doseIn','nIn'].forEach(function(id){
+  ['tankIn','rateIn','waterIn','doseIn','beiIn','nIn'].forEach(function(id){
     var el=document.getElementById(id); if(!el) return;
-    var key={tankIn:'tank',rateIn:'rate',waterIn:'water',doseIn:'dose',nIn:'n'}[id];
+    var key={tankIn:'tank',rateIn:'rate',waterIn:'water',doseIn:'dose',beiIn:'bei',nIn:'n'}[id];
     el.oninput=function(){ C[key]=el.value; saveC(); syncChips(key); calcOut(); };
   });
   calcOut();
@@ -994,9 +1005,10 @@ function calcResult(c){
     if (!(tank>0 && rate>0 && water>0)) return null;
     r.perTank = rate*tank/water; r.perL = rate/water; r.acres = tank/water;
   } else {
-    var dose=num(c.dose);
+    var bei=num(c.bei), dose=(c.dunit==='bei') ? (bei>0 ? 1000/bei : NaN) : num(c.dose);
     if (!(tank>0 && dose>0)) return null;
     r.perTank = dose*tank; r.perL = dose;
+    if (c.dunit==='bei') r.bei = bei;
   }
   if (!isFinite(r.perTank) || !isFinite(r.perL)) return null;
   r.pct = r.perL/10;
@@ -1006,7 +1018,7 @@ function calcResult(c){
 function calcOut(){
   var out=$('#calcOut'); if(!out) return;
   var r=calcResult(C), u=unitP();
-  var bad=['tank','rate','water','dose','n'].some(function(k){ return document.getElementById(k+'In') && unreadable(C[k]); });
+  var bad=['tank','rate','water','dose','bei','n'].some(function(k){ return document.getElementById(k+'In') && unreadable(C[k]); });
   if (bad){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
   if (!C.method || !C.prod || !r){
     out.innerHTML='<div class="card result empty"><p>'+T('在上面选好方法、喷雾器、药桶和用量，这里会算出每桶要加多少。','Pick the method, sprayer, tank and amount above, and the amount per tank shows here.','Pilih kaedah, penyembur, tangki dan jumlah di atas, dan jumlah setangki akan dipaparkan di sini.')+'</p></div>';
@@ -1014,7 +1026,7 @@ function calcOut(){
   }
   var s='<div class="card result"><p style="margin:0">'+(C.method==='dip'?T('每桶加','Add to each bucket','Masukkan ke setiap baldi'):T('每桶加','Add to each tank','Masukkan ke setiap tangki'))+'</p>'+
     '<p class="big">'+qfmt(r.perTank)+' '+u+'</p>';
-  s+='<p>'+T('浓度','Strength','Kekuatan')+colon()+qfmt(r.perL)+' '+u+' / '+T('升','L','L')+' ≈ '+qfmt(r.pct)+'%</p>';
+  s+='<p>'+T('浓度','Strength','Kekuatan')+colon()+(r.bei?'<b>'+(LANG==='zh'?qfmt(r.bei)+'倍':'1:'+qfmt(r.bei))+'</b> = ':'')+qfmt(r.perL)+' '+u+' / '+T('升','L','L')+' ≈ '+qfmt(r.pct)+'%</p>';
   if (C.prod!=='powder' && r.perTank<=60) s+='<p>'+T('约等于','About','Lebih kurang')+' '+qfmt(r.perTank/5)+' '+T('茶匙（每茶匙约5毫升）。量准一点用针筒或量杯更好。','teaspoons (about 5 mL each). A syringe or measuring cup is more accurate.','sudu teh (kira-kira 5 mL setiap satu). Picagari atau cawan penyukat lebih tepat.')+'</p>';
   if (r.acres) s+='<p>'+T('一桶喷','One tank covers','Satu tangki meliputi')+' '+qfmt(r.acres)+' '+T('英亩','acre','ekar')+'</p>';
   if (r.total!==undefined){
@@ -1031,6 +1043,7 @@ function calcOut(){
   if (num(C.tank)>2000) big.push(C.method==='dip'?T('桶的水量','bucket size','saiz baldi'):T('药桶水量','tank size','saiz tangki'));
   if (num(C.n)>200) big.push(C.method==='dip'?T('桶数','number of buckets','bilangan baldi'):T('桶数','number of tanks','bilangan tangki'));
   if (document.getElementById('doseIn') && num(C.dose)>50) big.push(T('每升用量','amount per litre','jumlah seliter'));
+  if (document.getElementById('beiIn') && num(C.bei)>0 && num(C.bei)<20) big.push(T('稀释倍数','dilution','cairan'));
   if (document.getElementById('rateIn') && num(C.rate)>10000) big.push(T('每英亩用量','rate per acre','kadar seekar'));
   if (document.getElementById('waterIn') && num(C.water)>200) big.push(T('每英亩水量','water per acre','air seekar'));
   if (big.length) s+='<div class="note"><p><b>'+T('这些数字比平常大很多，请再看一次：','These numbers are much bigger than usual, please check them: ','Nombor ini jauh lebih besar daripada biasa, sila semak: ')+big.join(T('、',', ',', '))+T('。','.','.')+'</b></p></div>';
@@ -1200,9 +1213,10 @@ function applyFs(){ var f=num(store.get('fs')); if(!(f>=0&&f<=2)) f=0; document.
 function onChip(e){
   var b=e.target.closest ? e.target.closest('.chip[data-g]') : null; if(!b) return;
   var g=b.getAttribute('data-g'), v=b.getAttribute('data-v');
-  if (g==='method'){ if (C.method!==v){ C.method=v; C.tank=''; C.dose=''; C.rate=''; C.water=''; if (v!=='foliar') C.sprayer=''; } }
+  if (g==='method'){ if (C.method!==v){ C.method=v; C.tank=''; C.dose=''; C.bei=''; C.rate=''; C.water=''; if (v!=='foliar') C.sprayer=''; } }
   else if (g==='sprayer'){ if (C.sprayer!==v){ C.sprayer=v; C.tank=''; C.rate=''; C.water=''; } }
-  else if (g==='prod'){ if (C.prod!==v){ C.prod=v; C.dose=''; C.rate=''; } }
+  else if (g==='prod'){ if (C.prod!==v){ C.prod=v; C.dose=''; C.bei=''; C.rate=''; } }
+  else if (g==='dunit'){ if (C.dunit===v) return; C.dunit=v; }
   else if (g==='tank'||g==='dose'||g==='rate'){ C[g]=v; }
   else return;
   saveC();
@@ -1234,7 +1248,7 @@ function init(){
   $('#toastgo').onclick=function(){ location.reload(); };
   window.addEventListener('resize', fitShare);
   $('#toastx').onclick=function(){ $('#toast').hidden=true; };
-  document.addEventListener('input', function(e){ if (e.target && (e.target.id==='tankIn'||e.target.id==='doseIn'||e.target.id==='rateIn'||e.target.id==='waterIn')) renderMixJar(); });
+  document.addEventListener('input', function(e){ if (e.target && (e.target.id==='tankIn'||e.target.id==='doseIn'||e.target.id==='beiIn'||e.target.id==='rateIn'||e.target.id==='waterIn')) renderMixJar(); });
   applyLang();
   if (FIRST_LAUNCH){ showLangPick(true); $('#langpick').focus(); }
   if ('serviceWorker' in navigator && location.protocol!=='file:'){
