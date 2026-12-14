@@ -295,7 +295,10 @@ var REFS = [
  ['Das N, De C, Ali T, et al. (2026). Impact of seaweed biostimulant on growth and productivity of indigenous rice grown in Indian Sundarbans. Journal of the Indian Society of Coastal Agricultural Research 44(1):88–98.','https://epubs.icar.org.in/index.php/JISCAR/article/view/177007'],
  ['AHDB (UK). Biostimulant product types and regulation (with the EU 2019/1009 definition).','https://ahdb.org.uk/knowledge-library/biostimulant-product-types-and-regulation'],
  ['Chemical and Biological Technologies in Agriculture (2024). Converting Kappaphycus alvarezii seaweed biomass enriched with fulvic acid into a foliar biostimulant for rice.','https://doaj.org/article/d22780c81f48410bb02e56cf5b3d0a46'],
- ['Zainal Abidin M, Abd. Rahman M (1986). Fruiting behaviour of durian clones in the MARDI collection (major and minor seasons, MARDI Serdang). Proceedings of the National Fruit Symposium, MARDI.','https://mail.rfcarchives.org.au/Next/Fruits/Durian/DurianFruiting11-90.htm']
+ ['Zainal Abidin M, Abd. Rahman M (1986). Fruiting behaviour of durian clones in the MARDI collection (major and minor seasons, MARDI Serdang). Proceedings of the National Fruit Symposium, MARDI.','https://mail.rfcarchives.org.au/Next/Fruits/Durian/DurianFruiting11-90.htm'],
+ ['Jacomassi LM, Viveiros JDO, Oliveira MP, et al. (2022). A seaweed extract-based biostimulant mitigates drought stress in sugarcane. Frontiers in Plant Science 13:865291. (Field trials, Brazil)','https://doi.org/10.3389/fpls.2022.865291'],
+ ['Ali O, Farrell AD, Ramsubhag A, Jayaraman J (2024). Beneficial effects of an Ascophyllum nodosum extract on tomato during water stress. Journal of Applied Phycology 36:385–397. (Greenhouse and field)','https://doi.org/10.1007/s10811-023-03156-z'],
+ ['Carmody N, Goñi O, Łangowski Ł, O’Connell S (2020). Ascophyllum nodosum extract biostimulant processing and its impact on enhancing heat stress tolerance during tomato fruit set. Frontiers in Plant Science 11:807. (Growth chamber)','https://doi.org/10.3389/fpls.2020.00807']
 ];
 
 /* UI strings */
@@ -380,11 +383,11 @@ var DSTAGE = [
 /* Stress situations */
 var STRESS = [
  {icon:'drought', name:X('干旱快来了','Dry weather coming','Cuaca kering akan tiba'),
-  t:X('在预计干旱前3–5天喷一次。榴莲催花期除外（见上面第4期）。','Spray once 3–5 days before the expected dry spell. Not during durian flower induction (stage 4).','Sembur sekali 3–5 hari sebelum musim kering dijangka. Kecuali semasa aruhan bunga durian (peringkat 4).'),
-  src:[12,2]},
+  t:X('在预计干旱前3–5天喷一次。榴莲催花期除外（见上面第4期）。甘蔗和番茄的田间试验发现，海藻精能减少干旱造成的减产；还没有找到在榴莲或其他果树上的田间试验。','Spray once 3–5 days before the expected dry spell. Not during durian flower induction (stage 4). Field trials on sugarcane and tomato found seaweed extract cut drought yield losses; we found no field trial on durian or other fruit trees.','Sembur sekali 3–5 hari sebelum musim kering dijangka. Kecuali semasa aruhan bunga durian (peringkat 4). Ujian ladang pada tebu dan tomato mendapati ekstrak rumpai laut mengurangkan kehilangan hasil akibat kemarau; kami tidak menemui ujian ladang pada durian atau pokok buah lain.'),
+  src:[12,2,25,26]},
  {icon:'heat', name:X('热浪','Heat wave','Gelombang panas'),
-  t:X('热浪来之前喷，不要在树已经热到萎蔫时喷；只在凉爽时段喷。','Spray before the heat wave, not while trees are already wilting; spray only in the cool hours.','Sembur sebelum gelombang panas, bukan semasa pokok sudah layu; sembur hanya pada waktu sejuk.'),
-  src:[12,2]},
+  t:X('热浪来之前喷，不要在树已经热到萎蔫时喷；只在凉爽时段喷。耐热的证据大多来自温室里的番茄和蔬菜试验，还没有找到果树上的田间试验。','Spray before the heat wave, not while trees are already wilting; spray only in the cool hours. The evidence for heat comes mostly from greenhouse tests on tomato and vegetables; we found no field trial on fruit trees.','Sembur sebelum gelombang panas, bukan semasa pokok sudah layu; sembur hanya pada waktu sejuk. Bukti untuk haba kebanyakannya daripada ujian rumah hijau pada tomato dan sayur; kami tidak menemui ujian ladang pada pokok buah.'),
+  src:[12,2,27]},
  {icon:'salt', name:X('咸水、靠海的园','Salty water or coastal farm','Air masin atau ladang tepi laut'),
   t:X('研究中海藻精在盐分下帮助养分吸收和抗氧化，但先解决水源问题更重要。','In studies, extracts helped nutrient uptake and antioxidant defence under salt, but fixing the water source matters more.','Dalam kajian, ekstrak membantu penyerapan nutrien dan pertahanan antioksidan di bawah garam, tetapi membaiki sumber air lebih penting.'),
   src:[2]},
