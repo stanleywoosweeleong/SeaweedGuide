@@ -737,7 +737,7 @@ function num(v){
 function raw(v){ return (v===undefined||v===null)?'':esc(v); }
 function unreadable(v){ return v!==undefined && v!==null && String(v).trim()!=='' && !isFinite(num(v)); }
 function badNumMsg(){ return T('有个数字看不懂。小数请用点，例如 2.5，不要用逗号。','A number can’t be read. Use a dot for decimals, for example 2.5, not a comma.','Satu nombor tidak dapat dibaca. Guna titik untuk perpuluhan, contohnya 2.5, bukan koma.'); }
-/* amounts: whole numbers from 10 up, one decimal from 1, two significant figures below 1 (0.04 stays 0.04) */
+/* amounts: 4 significant figures (10.49, 1.25, 0.0456), commas from 1,000 up (12,350), '<0.001' below 0.001, '–' if not a number */
 function qfmt(n){ if(!isFinite(n)) return '–'; if (n===0) return '0'; if (Math.abs(n)<0.001) return '<0.001'; var v=Number(n.toPrecision(4)); if (Math.abs(v)>=1000) return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return String(v); }
 function fmt(n,d){ if(!isFinite(n)) return '–'; var p=Math.pow(10,d===undefined?1:d); var r=Math.round(n*p)/p; return String(r); }
 
@@ -1000,7 +1000,12 @@ function syncChips(key){
   for (var i=0;i<els.length;i++) els[i].setAttribute('aria-pressed', num(els[i].getAttribute('data-v'))===num(C[key])?'true':'false');
 }
 /* pure calculation, also used by tests */
+var METHODS={foliar:1,drench:1,dip:1}, PRODS={liquid:1,powder:1,amino:1}, SPRAYERS={knap:1,pump:1,drone:1};
 function calcResult(c){
+  /* the one place that decides whether there is a result: the calculator,
+     the jar test and the label reader all go through here */
+  if (!c || !METHODS[c.method] || !PRODS[c.prod]) return null;
+  if (c.method==='foliar' && !SPRAYERS[c.sprayer]) return null;
   var tank=num(c.tank), n=num(c.n), r={};
   if (c.method==='foliar' && c.sprayer==='drone'){
     var rate=num(c.rate), water=num(c.water);
@@ -1065,9 +1070,10 @@ function calcOut(){
   s+='<p>'+T('浓度','Strength','Kekuatan')+colon()+(r.bei?'<b>'+(LANG==='zh'?qfmt(r.bei)+'倍':'1:'+qfmt(r.bei))+'</b> = ':'')+qfmt(r.perL)+' '+u+' / '+T('升','L','L')+' ≈ '+qfmt(r.pct)+'% '+vv+'</p>';
   s+='<p class="small">'+(drone
     ? T('无人机按每升“混好的药水”计算（含产品）。','For a drone this is per litre of finished spray (product included).','Untuk dron, ini bagi setiap liter semburan siap (termasuk produk).')
-    : T('按每升水计算，和标签的稀释方法一样；百分比是近似值。','This is per litre of water, the way labels give dilutions; the % is approximate.','Ini bagi setiap liter air, seperti cara label memberi cairan; peratusnya anggaran.'))+'</p>';
+    : T('按每升水计算，产品另外加进水里，和标签的稀释方法一样；百分比是近似值。','This is per litre of water, with the product added on top of the water, the way labels give dilutions; the % is approximate.','Ini bagi setiap liter air, dengan produk ditambah ke dalam air, seperti cara label memberi cairan; peratusnya anggaran.'))+'</p>';
   if (C.prod!=='powder' && r.perTank<=60) s+='<p>'+T('约等于','About','Lebih kurang')+' '+qfmt(r.perTank/5)+' '+T('茶匙（每茶匙约5毫升）。量准一点用针筒或量杯更好。','teaspoons (about 5 mL each). A syringe or measuring cup is more accurate.','sudu teh (kira-kira 5 mL setiap satu). Picagari atau cawan penyukat lebih tepat.')+'</p>';
   if (r.acres) s+='<p>'+T('一桶喷','One tank covers','Satu tangki meliputi')+' '+qfmt(r.acres)+' '+T('英亩','acre','ekar')+'</p>';
+  if (r.total===undefined && String(C.n||'').trim()!=='' && !unreadable(C.n)) s+='<p>'+(C.method==='dip'?T('桶数要大于0才能算总量。','Enter more than 0 buckets to see the total.','Masukkan lebih daripada 0 baldi untuk melihat jumlah.'):T('桶数要大于0才能算总量。','Enter more than 0 tanks to see the total.','Masukkan lebih daripada 0 tangki untuk melihat jumlah.'))+'</p>';
   if (r.total!==undefined){
     s+='<p>'+T('总共需要','Total needed','Jumlah diperlukan')+colon()+'<b>'+qfmt(r.total)+' '+u+'</b>';
     if (C.prod!=='powder') s+=' ≈ '+qfmt(r.total/1000)+' '+T('瓶（1升装）','bottles (1 L)','botol (1 L)');
@@ -1131,7 +1137,7 @@ function labelAnalysis(v, c){
   }
   if (g('om')>0 && g('pep')>0 && g('om')<g('pep')) out.push(T('注意：有机质','Note: organic matter','Perhatian: bahan organik')+' '+fmt(g('om'),0)+' '+T('比蛋白多肽','is lower than protein peptide','lebih rendah daripada peptida protein')+' '+fmt(g('pep'),0)+T('还低，看起来不太合理，可能是用不同方法测的。可以问供应商用的是什么方法。','. That looks odd and may come from different test methods; you could ask the supplier which method they used.','. Ini kelihatan pelik dan mungkin daripada kaedah ujian berbeza; anda boleh tanya pembekal kaedah apa yang digunakan.'));
   if (isFinite(perL)){
-    ['mn','zn'].forEach(function(k){ if (g(k)>0) out.push((k==='mn'?T('锰','Manganese','Mangan'):T('锌','Zinc','Zink'))+colon()+qfmt(g(k)*perL)+' '+T('毫克/升喷液','mg per litre of spray','mg seliter semburan')+T('（按你“计算”里的',' (at your Dose setting of',' (pada tetapan Dos')+' '+qfmt(perL)+' mL/L'+T('）',')',')')); });
+    ['mn','zn'].forEach(function(k){ if (g(k)>0) out.push((k==='mn'?T('锰','Manganese','Mangan'):T('锌','Zinc','Zink'))+colon()+qfmt(g(k)*perL)+' '+((c.method==='foliar'&&c.sprayer==='drone')?T('毫克/升混好的药水','mg per litre of finished spray','mg seliter semburan siap'):T('毫克/升水','mg per litre of water','mg seliter air'))+T('（按你“计算”里的',' (at your Dose setting of',' (pada tetapan Dos')+' '+qfmt(perL)+' mL/L'+T('）',')',')')); });
     if (g('on')>0 && tank>0) out.push(T('每桶带入有机氮约','Each tank carries about','Setiap tangki membawa kira-kira')+' '+qfmt(g('on')*perL*tank/1000)+' '+T('克。榴莲在计划催花前约一个月，应避免过量施氮，以免抽出新梢。一个月只是参考，要按树势、叶片老熟程度和你的催花安排调整。','g of organic nitrogen. For durian, avoid too much nitrogen from about a month before planned flower induction, so the tree does not push new shoots. Treat one month as a guide and adjust it to tree vigour, leaf maturity and your flowering plan.','g nitrogen organik. Bagi durian, elakkan nitrogen berlebihan kira-kira sebulan sebelum aruhan bunga yang dirancang, supaya pokok tidak mengeluarkan pucuk baharu. Anggap sebulan sebagai panduan, dan laraskan mengikut kecergasan pokok, kematangan daun dan rancangan pembungaan anda.'));
   }
   return out;
@@ -1251,7 +1257,7 @@ function showLangPick(on){
   [document.querySelector('header'),document.querySelector('main'),$('#nav')].forEach(function(n){ n.inert=on; });
 }
 var FS=['','fs1','fs2'];
-function applyFs(){ var f=num(store.get('fs')); if(!(f>=0&&f<=2)) f=0; document.documentElement.classList.remove('fs1','fs2'); if (FS[f]) document.documentElement.classList.add(FS[f]); if (typeof pinStageNav==='function') pinStageNav(); }
+function applyFs(){ var f=num(store.get('fs')); if(!(f%1===0&&f>=0&&f<=2)) f=0; document.documentElement.classList.remove('fs1','fs2'); if (FS[f]) document.documentElement.classList.add(FS[f]); if (typeof pinStageNav==='function') pinStageNav(); }
 
 function onChip(e){
   var b=e.target.closest ? e.target.closest('.chip[data-g]') : null; if(!b) return;
@@ -1286,7 +1292,7 @@ function init(){
   });
   $('#nav').onclick=function(e){ var b=e.target.closest('button[data-tab]'); if(b){ showTab(b.getAttribute('data-tab')); window.scrollTo(0,0); } };
   $('#langbtn').onclick=function(){ var order=['zh','en','ms']; setLang(order[(order.indexOf(LANG)+1)%3]); };
-  $('#fsbtn').onclick=function(){ var f=num(store.get('fs')); if(!(f>=0&&f<=2)) f=0; store.set('fs',String((f+1)%3)); applyFs(); fitShare(); };
+  $('#fsbtn').onclick=function(){ var f=num(store.get('fs')); if(!(f%1===0&&f>=0&&f<=2)) f=0; store.set('fs',String((f+1)%3)); applyFs(); fitShare(); };
   $('#langpick').onclick=function(e){ if (setLang(e.target.getAttribute('data-lang'))){ showLangPick(false); window.scrollTo(0,0); } };
   $('#toastgo').onclick=function(){ location.reload(); };
   window.addEventListener('resize', fitShare);
@@ -1304,7 +1310,7 @@ function init(){
     navigator.serviceWorker.addEventListener('message', function(e){ if (e.data==='updated') $('#toast').hidden=false; });
     window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').then(function(){ askForUpdate(true); }).catch(function(){}); });
     document.addEventListener('visibilitychange', function(){ if (document.visibilityState==='visible') askForUpdate(); });
-    window.addEventListener('online', function(){ askForUpdate(); });
+    window.addEventListener('online', function(){ askForUpdate(true); });
   }
 }
 init();

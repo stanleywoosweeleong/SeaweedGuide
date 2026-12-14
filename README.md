@@ -10,6 +10,7 @@ Live: https://stanleywoosweeleong.github.io/SeaweedGuide/
 - `manifest.webmanifest` (own id `/SeaweedGuide/`), `icons/seaweed-guide-*`, `screenshots/`, `og.png` – install icons, install screenshots and WhatsApp preview picture
 - `sw.js` – offline copy; looks only in its own cache (`seaweedguide-shell`) and its own folder, so it never touches the other apps on this address
 - `2026-1214_seaweed-guide.html` – dated copy of this version
+- `tests/calc.test.js` – calculator checks, not part of the app; run `node tests/calc.test.js` before pushing a change to the calculator
 
 ## After every change
 Just push. There is no version number to bump. GitHub Pages takes a minute or two to publish; installed copies open instantly from the saved version and show a "new version is ready" bar with a Refresh button once the new `index.html` has been downloaded.
