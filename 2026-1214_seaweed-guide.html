@@ -48,7 +48,7 @@ p{margin:.45rem 0}
 .settings h3{margin-top:.2rem}
 .lbl{display:block;font-weight:700;margin:.6rem 0 .25rem}
 input[type=number],input[type=text],textarea{font-family:inherit;font-weight:600;font-size:1.1rem;line-height:1.3;color:var(--ink);background:#fff;border:2px solid #8C8472;border-radius:6px;padding:.55rem .65rem;width:100%;max-width:12rem}
-textarea{max-width:100%;width:100%;min-height:6rem;font-size:1rem}
+textarea{max-width:100%;width:100%;min-height:6rem;font-size:1rem;overflow-wrap:anywhere;resize:none;overflow:hidden;field-sizing:content}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .unit{font-weight:700;margin-left:.4rem}
@@ -311,7 +311,10 @@ var REFS = [
  ['Mokhtaruddin MD, Abd Razak NA, Zainal Abidin AA, et al. (2025). Application of seaweed extracts in oil palm seedlings subjected to water deficit. Journal of Oil Palm Research 37(1):53–63. (MPOB)','https://jopr.mpob.gov.my/application-of-seaweed-extracts-in-oil-palm-ielaeis-guineensisi-seedlings-subjected-to-water-deficit-physiological-biochemical-and-enzymatic-responses/'],
  ['Das N, De C, Ali T, et al. (2026). Impact of seaweed biostimulant on growth and productivity of indigenous rice grown in Indian Sundarbans. Journal of the Indian Society of Coastal Agricultural Research 44(1):88–98.','https://epubs.icar.org.in/index.php/JISCAR/article/view/177007'],
  ['AHDB (UK). Biostimulant product types and regulation (with the EU 2019/1009 definition).','https://ahdb.org.uk/knowledge-library/biostimulant-product-types-and-regulation'],
- ['Chemical and Biological Technologies in Agriculture (2024). Converting Kappaphycus alvarezii seaweed biomass enriched with fulvic acid into a foliar biostimulant for rice.','https://doaj.org/article/d22780c81f48410bb02e56cf5b3d0a46']
+ ['Chemical and Biological Technologies in Agriculture (2024). Converting Kappaphycus alvarezii seaweed biomass enriched with fulvic acid into a foliar biostimulant for rice.','https://doaj.org/article/d22780c81f48410bb02e56cf5b3d0a46'],
+ ['Jacomassi LM, Viveiros JDO, Oliveira MP, et al. (2022). A seaweed extract-based biostimulant mitigates drought stress in sugarcane. Frontiers in Plant Science 13:865291. (Field trials, Brazil)','https://doi.org/10.3389/fpls.2022.865291'],
+ ['Ali O, Farrell AD, Ramsubhag A, Jayaraman J (2024). Beneficial effects of an Ascophyllum nodosum extract on tomato during water stress. Journal of Applied Phycology 36:385–397. (Greenhouse and field)','https://doi.org/10.1007/s10811-023-03156-z'],
+ ['Carmody N, Goñi O, Łangowski Ł, O’Connell S (2020). Ascophyllum nodosum extract biostimulant processing and its impact on enhancing heat stress tolerance during tomato fruit set. Frontiers in Plant Science 11:807. (Growth chamber)','https://doi.org/10.3389/fpls.2020.00807']
 ];
 
 /* UI strings */
@@ -407,11 +410,11 @@ var SECOND = {
 /* Stress situations */
 var STRESS = [
  {icon:'drought', name:X('干旱快来了','Dry weather coming','Cuaca kering akan tiba'),
-  t:X('在预计干旱前3–5天喷一次。榴莲催花期除外（见上面第4期）。','Spray once 3–5 days before the expected dry spell. Not during durian flower induction (stage 4).','Sembur sekali 3–5 hari sebelum musim kering dijangka. Kecuali semasa aruhan bunga durian (peringkat 4).'),
-  src:[12,2]},
+  t:X('在预计干旱前3–5天喷一次。榴莲催花期除外（见上面第4期）。甘蔗和番茄的田间试验发现，海藻精能减少干旱造成的减产；还没有找到在榴莲或其他果树上的田间试验。','Spray once 3–5 days before the expected dry spell. Not during durian flower induction (stage 4). Field trials on sugarcane and tomato found seaweed extract cut drought yield losses; we found no field trial on durian or other fruit trees.','Sembur sekali 3–5 hari sebelum musim kering dijangka. Kecuali semasa aruhan bunga durian (peringkat 4). Ujian ladang pada tebu dan tomato mendapati ekstrak rumpai laut mengurangkan kehilangan hasil akibat kemarau; kami tidak menemui ujian ladang pada durian atau pokok buah lain.'),
+  src:[12,2,24,25]},
  {icon:'heat', name:X('热浪','Heat wave','Gelombang panas'),
-  t:X('热浪来之前喷，不要在树已经热到萎蔫时喷；只在凉爽时段喷。','Spray before the heat wave, not while trees are already wilting; spray only in the cool hours.','Sembur sebelum gelombang panas, bukan semasa pokok sudah layu; sembur hanya pada waktu sejuk.'),
-  src:[12,2]},
+  t:X('热浪来之前喷，不要在树已经热到萎蔫时喷；只在凉爽时段喷。耐热的证据大多来自温室里的番茄和蔬菜试验，还没有找到果树上的田间试验。','Spray before the heat wave, not while trees are already wilting; spray only in the cool hours. The evidence for heat comes mostly from greenhouse tests on tomato and vegetables; we found no field trial on fruit trees.','Sembur sebelum gelombang panas, bukan semasa pokok sudah layu; sembur hanya pada waktu sejuk. Bukti untuk haba kebanyakannya daripada ujian rumah hijau pada tomato dan sayur; kami tidak menemui ujian ladang pada pokok buah.'),
+  src:[12,2,26]},
  {icon:'salt', name:X('咸水、靠海的园','Salty water or coastal farm','Air masin atau ladang tepi laut'),
   t:X('研究中海藻精在盐分下帮助养分吸收和抗氧化，但先解决水源问题更重要。','In studies, extracts helped nutrient uptake and antioxidant defence under salt, but fixing the water source matters more.','Dalam kajian, ekstrak membantu penyerapan nutrien dan pertahanan antioksidan di bawah garam, tetapi membaiki sumber air lebih penting.'),
   src:[2]},
@@ -420,10 +423,7 @@ var STRESS = [
   src:[12]},
  {icon:'disease', name:X('病害之后','After disease','Selepas penyakit'),
   t:X('海藻精是激发植物自身的防御，不会杀死病菌。治病照样用合适的杀菌剂，海藻精分开喷（尤其是铜制剂）。','Seaweed extract switches on the plant’s own defences; it does not kill the disease. Treat with the proper fungicide and spray seaweed separately (especially from copper).','Ekstrak rumpai laut menghidupkan pertahanan pokok sendiri; ia tidak membunuh penyakit. Rawat dengan racun kulat yang betul dan sembur rumpai laut berasingan (terutama daripada tembaga).'),
-  src:[1,16]},
- {icon:'flood', name:X('水浸之后','After waterlogging','Selepas banjir'),
-  t:X('没有找到可靠研究。先排水、让根透气。','No reliable study found. Drain the water first so roots can breathe.','Tiada kajian yang boleh dipercayai ditemui. Salirkan air dahulu supaya akar boleh bernafas.'),
-  src:[]}
+  src:[1,16]}
 ];
 
 /* Other crops */
@@ -946,8 +946,12 @@ function renderLearn(){
   for (var j=0;j<ins.length;j++) ins[j].oninput=function(){ var vv=labelVals(); vv[this.getAttribute('data-lab')]=this.value; store.set('label',JSON.stringify(vv)); renderLabelOut(); };
   $('#labelClr').onclick=function(){ store.set('label','{}'); renderLearnKeepScroll(); };
   $('#shareWa').onclick=function(){ window.open('https://wa.me/?text='+encodeURIComponent($('#shareTxt').value),'_blank'); };
+  $('#shareTxt').addEventListener('input', fitShare);
+  fitShare();
   renderLabelOut();
 }
+/* share box grows to show all its text, including the whole link */
+function fitShare(){ var t=document.getElementById('shareTxt'); if(!t||!t.offsetParent) return; t.style.height='auto'; t.style.height=(t.scrollHeight+4)+'px'; }
 function renderLearnKeepScroll(){ var y=window.scrollY; renderLearn(); window.scrollTo(0,y); }
 
 /* ---------- shell ---------- */
@@ -961,6 +965,7 @@ function showTab(t){
   S.tab=t; store.set('tab',t);
   for (var i=0;i<TABS.length;i++) document.getElementById('tab-'+TABS[i]).hidden = (TABS[i]!==t);
   renderNav();
+  if (t==='learn') fitShare();
 }
 function applyLang(){
   document.documentElement.lang=LANGS[LANG];
@@ -1016,9 +1021,10 @@ function init(){
   });
   $('#nav').onclick=function(e){ var b=e.target.closest('button[data-tab]'); if(b){ showTab(b.getAttribute('data-tab')); window.scrollTo(0,0); } };
   $('#langbtn').onclick=function(){ var order=['zh','en','ms']; setLang(order[(order.indexOf(LANG)+1)%3]); };
-  $('#fsbtn').onclick=function(){ var f=num(store.get('fs')); if(!(f>=0&&f<=2)) f=0; store.set('fs',String((f+1)%3)); applyFs(); };
+  $('#fsbtn').onclick=function(){ var f=num(store.get('fs')); if(!(f>=0&&f<=2)) f=0; store.set('fs',String((f+1)%3)); applyFs(); fitShare(); };
   $('#langpick').onclick=function(e){ if (setLang(e.target.getAttribute('data-lang'))){ showLangPick(false); window.scrollTo(0,0); } };
   $('#toastgo').onclick=function(){ location.reload(); };
+  window.addEventListener('resize', fitShare);
   $('#toastx').onclick=function(){ $('#toast').hidden=true; };
   document.addEventListener('input', function(e){ if (e.target && (e.target.id==='tankIn'||e.target.id==='doseIn'||e.target.id==='rateIn'||e.target.id==='waterIn')) renderMixJar(); });
   applyLang();
