@@ -376,6 +376,9 @@ var REFS = [
  ,['European Union (2019). Regulation (EU) 2019/1009 on EU fertilising products, Annex I, PFC 6 plant biostimulant: contaminant limits (inorganic arsenic 40 mg/kg, cadmium 1.5 mg/kg dry matter).','https://www.legislation.gov.uk/eur/2019/1009/annex/I/part/II/division/37']
  ,['Taylor VF, Jackson BP (2016). Concentrations and speciation of arsenic in New England seaweed species harvested for food and agriculture. Chemosphere 163. (Total arsenic 4 to 106 mg/kg; some kelp samples high in inorganic arsenic)','https://pubmed.ncbi.nlm.nih.gov/27517127/']
  ,['Shaughnessy BK, Jackson BP, Byrnes JEK (2023). Evidence of elevated heavy metals concentrations in wild and farmed sugar kelp (Saccharina latissima) in New England. Scientific Reports 13:17644.','https://pmc.ncbi.nlm.nih.gov/articles/PMC10582040/']
+ ,['Alebidi A, Abdel-Sattar M (2024). Synergistic effect of seaweed extract and boric acid and/or calcium chloride on productivity and physico-chemical properties of Valencia orange. PeerJ 12:e17378. (Saudi Arabia; seaweed sprayed at flower bud formation and 21 days later)','https://doi.org/10.7717/peerj.17378']
+ ,['Morales-Payan JP (2012). Effects of selected biostimulants on mango fruit retention and size. American Society for Horticultural Science annual conference, poster abstract. (Puerto Rico; Ascophyllum nodosum extract)','https://ashs.confex.com/ashs/2012/webprogram/Paper11838.html']
+ ,['Reddy PVK, Singh DB. Foliar sprays of an Ascophyllum nodosum seaweed bio-fertiliser on fruit set, yield and quality of Dashehari mango. Acta Horticulturae 1066:141–145. (India)','https://ishs.org/ishs-article/1066_16/']
 ];
 
 /* UI strings */
@@ -419,46 +422,46 @@ var DSTAGE = [
   src:[1]},
  {id:'mature', icon:'mature', v:'reduce',
   act:X('只用纯海藻精、低量；停用含氮的混配品。','Plain seaweed only, low rate; stop nitrogen-carrying blends.','Rumpai laut tulen sahaja, kadar rendah; hentikan campuran yang ada nitrogen.'),
-  name:X('叶片老熟（催花前约1个月）','Leaves hardening (about 1 month before flowering)','Daun matang (kira-kira 1 bulan sebelum berbunga)'),
+  name:X('叶片老熟（干旱催花之前）','Leaves hardening (before the dry spell)','Daun matang (sebelum musim kering)'),
   when:X('最后一批新叶转深绿变硬，准备迎接旱季。','The last flush turns dark green and firm, ready for the dry spell.','Pucuk terakhir menjadi hijau tua dan keras, sedia untuk musim kering.'),
   doo:X('只用纯海藻精、低量；停用含氮的氨基酸海藻产品和尿素类叶面肥。','Use plain seaweed only, at the low rate. Stop nitrogen-carrying amino-seaweed blends and urea foliar feeds.','Guna rumpai laut tulen sahaja, kadar rendah. Hentikan campuran amino-rumpai laut yang ada nitrogen dan baja daun urea.'),
-  why:X('开花前要把养分转向磷钾、降低氮，以免新梢和花争养分。','Before flowering, nutrition should shift to P and K with less N, so new shoots don’t compete with flowers.','Sebelum berbunga, nutrien patut beralih kepada P dan K dengan kurang N, supaya pucuk baharu tidak bersaing dengan bunga.'),
-  src:[11]},
+  why:X('开花前要把养分转向磷钾、降低氮，以免新梢和花争养分。最接近的果树证据：印度荔枝试验在新叶刚老熟、开花之前喷一次0.1%或0.5%海藻精，落果减少，每株约36.5公斤，对照29.7公斤（喷硼砂的效果也一样好）。还没有在榴莲上试过。','Before flowering, nutrition should shift to P and K with less N, so new shoots don’t compete with flowers. The closest fruit-tree evidence: in an Indian litchi trial, one spray of 0.1% or 0.5% seaweed extract just after the new leaves matured, before flowering, cut fruit drop and gave about 36.5 kg per tree versus 29.7 kg untreated (a borax spray did as well). It has not been tested on durian.','Sebelum berbunga, nutrien patut beralih kepada P dan K dengan kurang N, supaya pucuk baharu tidak bersaing dengan bunga. Bukti pokok buah yang paling hampir: dalam ujian laici di India, satu semburan ekstrak rumpai laut 0.1% atau 0.5% sejurus selepas daun baharu matang, sebelum berbunga, mengurangkan buah gugur dan memberi kira-kira 36.5 kg sepokok berbanding 29.7 kg tanpa rawatan (semburan boraks sama baik). Belum diuji pada durian.'),
+  src:[11,19]},
  {id:'induce', icon:'induce', v:'pause',
   act:X('暂停所有喷施和淋根，看见花蕾再开始。','Stop all sprays and drenches until you see flower buds.','Hentikan semua semburan dan siraman sehingga putik bunga kelihatan.'),
   name:X('干旱催花期','Dry spell: flower induction','Musim kering: aruhan bunga'),
   when:X('连续少雨约两周，树在“憋花”。','About two weeks of little rain; the tree is setting up flower buds.','Kira-kira dua minggu kurang hujan; pokok sedang membentuk putik bunga.'),
   doo:X('暂停所有海藻精喷施和淋根，直到看见花蕾。也不要为了“催花”刻意盖膜制造极端干旱。','Pause all seaweed sprays and drenches until you see flower buds. Don’t force extreme drought with plastic covers either.','Hentikan semua semburan dan siraman rumpai laut sehingga putik bunga kelihatan. Jangan juga paksa kemarau melampau dengan tutupan plastik.'),
-  why:X('柔佛的研究发现：15天平均日雨量低于1毫米就诱导榴莲花芽，约50天后盛花。淋根等于加水，会打断干旱；氮和促生长成分可能引出新梢与花争夺。泰国研究则发现盖膜造成的强烈干旱反而抑制开花。目前没有研究专门测试催花期喷海藻精，这是谨慎做法。','A Johor study found that when the 15-day average rain fell below 1 mm a day, durian flower buds were induced, with peak flowering about 50 days later. A drench adds water and breaks the dry spell; nitrogen and growth-promoting compounds may push new shoots that compete with flowers. A Thai study found that strong drought under plastic mulch blocked flowering. No study has tested seaweed on durian at induction, so this is a cautious rule.','Kajian di Johor mendapati apabila purata hujan 15 hari jatuh bawah 1 mm sehari, putik bunga durian teraruh, dengan bunga paling banyak kira-kira 50 hari kemudian. Siraman menambah air dan memutuskan musim kering; nitrogen dan bahan perangsang tumbesaran boleh menolak pucuk baharu yang bersaing dengan bunga. Kajian di Thailand mendapati kemarau kuat di bawah sungkupan plastik menyekat pembungaan. Belum ada kajian menguji rumpai laut pada durian semasa aruhan, jadi ini langkah berhati-hati.'),
-  src:[9,11,1,10]},
+  why:X('柔佛的研究发现：15天平均日雨量低于1毫米就诱导榴莲花芽，约50天后盛花。淋根等于加水，会打断干旱；氮和促生长成分可能引出新梢与花争夺。泰国研究则发现盖膜造成的强烈干旱反而抑制开花。荔枝和橙在花芽形成前后喷海藻精，结果反而更多；但榴莲开花要靠干旱，催花期喷海藻精还没有人在榴莲上试过，所以这里采取谨慎做法。','A Johor study found that when the 15-day average rain fell below 1 mm a day, durian flower buds were induced, with peak flowering about 50 days later. A drench adds water and breaks the dry spell; nitrogen and growth-promoting compounds may push new shoots that compete with flowers. A Thai study found that strong drought under plastic mulch blocked flowering. In litchi and orange, seaweed sprayed around flower bud formation gave more fruit, not less; but durian flowering depends on the dry spell, and nobody has tested seaweed on durian during induction, so this is a cautious rule.','Kajian di Johor mendapati apabila purata hujan 15 hari jatuh bawah 1 mm sehari, putik bunga durian teraruh, dengan bunga paling banyak kira-kira 50 hari kemudian. Siraman menambah air dan memutuskan musim kering; nitrogen dan bahan perangsang tumbesaran boleh menolak pucuk baharu yang bersaing dengan bunga. Kajian di Thailand mendapati kemarau kuat di bawah sungkupan plastik menyekat pembungaan. Pada laici dan oren, rumpai laut yang disembur sekitar pembentukan putik bunga memberi lebih banyak buah, bukan kurang; tetapi pembungaan durian bergantung pada musim kering, dan belum ada yang menguji rumpai laut pada durian semasa aruhan, jadi ini langkah berhati-hati.'),
+  src:[9,11,1,10,19,30]},
  {id:'buds', icon:'buds', v:'reduce',
   act:X('可以喷一次低量纯海藻精；钙硼分开喷。','One low-rate plain seaweed spray; spray calcium–boron separately.','Satu semburan rumpai laut tulen kadar rendah; sembur kalsium–boron berasingan.'),
   name:X('花蕾出现','Flower buds visible','Putik bunga kelihatan'),
   when:X('枝条上冒出成簇小圆花蕾。','Clusters of small round buds appear on the branches.','Gugusan putik bulat kecil muncul pada dahan.'),
   doo:X('可恢复一次低量纯海藻精叶面喷施（花前）。若同时喷钙硼，分开喷，或先做瓶测。','You can restart with one low-rate plain seaweed foliar spray (pre-bloom). If you also spray calcium–boron, spray it separately or jar-test first.','Boleh mula semula dengan satu semburan daun rumpai laut tulen kadar rendah (sebelum kembang). Jika anda juga sembur kalsium–boron, sembur berasingan atau buat ujian balang dahulu.'),
-  why:X('果树标签把“开花前”列为施用时机；高浓度液体钙会让海藻胶凝结成团。','Fruit-tree labels list pre-bloom as a use time; concentrated liquid calcium makes seaweed alginate set into a gel.','Label pokok buah menyenaraikan sebelum kembang sebagai masa guna; kalsium cecair pekat menyebabkan alginat rumpai laut menjadi gel.'),
-  src:[12,13]},
+  why:X('果树标签把“开花前”列为施用时机；高浓度液体钙会让海藻胶凝结成团。橙的试验在花芽分化时和21天后各喷一次海藻精，产量提高；再加钙和硼效果最好。还没有在榴莲上试过。','Fruit-tree labels list pre-bloom as a use time; concentrated liquid calcium makes seaweed alginate set into a gel. In an orange trial, seaweed sprayed at flower bud formation and again 21 days later raised yield; adding calcium and boron gave the most. Not yet tested on durian.','Label pokok buah menyenaraikan sebelum kembang sebagai masa guna; kalsium cecair pekat menyebabkan alginat rumpai laut menjadi gel. Dalam ujian oren, rumpai laut disembur semasa pembentukan putik bunga dan sekali lagi 21 hari kemudian, dan hasil meningkat; tambahan kalsium dan boron memberi hasil terbaik. Belum diuji pada durian.'),
+  src:[12,13,30]},
  {id:'bloom', icon:'bloom', v:'skip',
   act:X('花开时不喷，谢花后再喷。','Don’t spray while flowers are open; spray again after petal fall.','Jangan sembur semasa bunga kembang; sembur semula selepas kelopak gugur.'),
   name:X('盛花期','Full bloom','Bunga kembang penuh'),
   when:X('花朵正在开放。','Flowers are open.','Bunga sedang kembang.'),
   doo:X('花开期间不喷，谢花后再喷。','Don’t spray while flowers are open; spray again after the petals fall.','Jangan sembur semasa bunga kembang; sembur semula selepas kelopak gugur.'),
-  why:X('果树标签列的时机是“花前”和“谢花后”，没有列盛花期。','Fruit-tree labels list pre-bloom and petal fall, not full bloom.','Label pokok buah menyenaraikan sebelum kembang dan selepas kelopak gugur, bukan semasa kembang penuh.'),
+  why:X('果树标签列的时机是“花前”和“谢花后”，没有列盛花期。还没有研究测试过在榴莲开花时喷，所以不喷是谨慎做法。','Fruit-tree labels list pre-bloom and petal fall, not full bloom. No study has tested spraying open durian flowers, so skipping them is a cautious rule.','Label pokok buah menyenaraikan sebelum kembang dan selepas kelopak gugur, bukan semasa kembang penuh. Belum ada kajian menguji semburan pada bunga durian yang kembang, jadi tidak menyembur ialah langkah berhati-hati.'),
   src:[12]},
  {id:'set', icon:'set', v:'go',
   act:X('每2–4周叶面喷一次，低至中量。','Spray every 2–4 weeks at a low to middle rate.','Sembur setiap 2–4 minggu pada kadar rendah hingga sederhana.'),
   name:X('坐果、幼果期','Fruit set & young fruit','Putik buah & buah muda'),
   when:X('谢花后，小果长出来。','Petals have fallen and small fruits form.','Kelopak gugur dan buah kecil terbentuk.'),
   doo:X('每2–4周叶面喷施一次，低至中量。','Foliar spray every 2–4 weeks at a low to middle rate.','Sembur daun setiap 2–4 minggu pada kadar rendah hingga sederhana.'),
-  why:X('标签把“坐果”列为施用时机，之后每2–4周重复。印度荔枝试验中，0.1%和0.5%海藻精减少落果，每株产量约36.5公斤，对照29.7公斤（约多23%）。','Labels list fruit set, then repeats every 2–4 weeks. In an Indian litchi trial, 0.1% and 0.5% seaweed extract cut fruit drop and gave about 36.5 kg per tree versus 29.7 kg untreated (about 23% more).','Label menyenaraikan putik buah, kemudian ulang setiap 2–4 minggu. Dalam ujian laici di India, ekstrak rumpai laut 0.1% dan 0.5% mengurangkan buah gugur dan memberi kira-kira 36.5 kg sepokok berbanding 29.7 kg tanpa rawatan (kira-kira 23% lebih).'),
-  src:[12,19]},
+  why:X('标签把“谢花后”列为施用时机，之后每2–4周重复。芒果试验：从开花起喷、3周和6周后再喷，留在树上的果更多，但果实偏小；另一项印度试验在坐果、果实膨大和采果前喷，最高用量的坐果率和产量最高。这些只是芒果的证据，还没有榴莲试验。','Labels list petal fall, then repeats every 2–4 weeks. In mango, sprays starting at flowering and repeated 3 and 6 weeks later kept more fruit on the tree, though the fruits were smaller; an Indian trial that sprayed at fruit set, during fruit growth and before picking gave the most fruit set and yield at its highest dose. This evidence is from mango only; there is no durian trial yet.','Label menyenaraikan selepas kelopak gugur, kemudian ulang setiap 2–4 minggu. Pada mangga, semburan bermula semasa berbunga dan diulang 3 dan 6 minggu kemudian mengekalkan lebih banyak buah pada pokok, walaupun buahnya lebih kecil; ujian di India yang menyembur semasa putik buah, semasa buah membesar dan sebelum petik memberi kadar putik buah dan hasil tertinggi pada dos tertingginya. Bukti ini daripada mangga sahaja; belum ada ujian pada durian.'),
+  src:[12,31,32]},
  {id:'grow', icon:'grow', v:'go',
   act:X('每2–4周喷一次，以纯海藻精为主。','Spray every 2–4 weeks, mainly plain seaweed.','Sembur setiap 2–4 minggu, kebanyakannya rumpai laut tulen.'),
   name:X('果实膨大期','Fruit growing','Buah membesar'),
   when:X('果实一天天长大。','Fruits are getting bigger week by week.','Buah semakin besar setiap minggu.'),
   doo:X('每2–4周一次，以纯海藻精为主；含氮的氨基酸产品不要加量。','Every 2–4 weeks, mainly plain seaweed; don’t raise nitrogen-carrying amino products.','Setiap 2–4 minggu, kebanyakannya rumpai laut tulen; jangan tambah produk amino yang ada nitrogen.'),
-  why:X('果实期的重点是高钾，以减少落果。','At this stage the focus is high potassium to reduce fruit drop.','Pada peringkat ini fokusnya kalium tinggi untuk mengurangkan buah gugur.'),
-  src:[11,12]},
+  why:X('榴莲施肥指南指出这时期重点是高钾，以减少落果，并避免新梢和果实争养分。标签在果实发育期每2–4周重复喷海藻精；这方面的依据来自标签和芒果试验，不是榴莲。','A durian fertiliser guide puts the focus at this stage on high potassium, to reduce fruit drop and keep new shoots from competing with fruit. Labels repeat seaweed every 2–4 weeks while fruit grows; the support for this comes from labels and mango trials, not durian.','Panduan baja durian memberi fokus pada peringkat ini kepada kalium tinggi, untuk mengurangkan buah gugur dan mengelakkan pucuk baharu bersaing dengan buah. Label mengulang rumpai laut setiap 2–4 minggu semasa buah membesar; sokongan ini daripada label dan ujian mangga, bukan durian.'),
+  src:[11,12,32]},
  {id:'preharv', icon:'preharv', v:'skip',
   act:X('不用喷，收果后再开始。','No need to spray; start again after harvest.','Tak perlu sembur; mula semula selepas tuai.'),
   name:X('收果前一个月','Last month before harvest','Sebulan sebelum tuai'),
@@ -504,9 +507,9 @@ var OTHER = {
  palm: {v:'go', t:X('苗圃里的油棕苗在缺水时：马来西亚棕油局的研究用红藻和绿藻提取物，叶片含水量保持在90%左右，红藻组叶绿素最多提高50%；60天后株高没有差别。大田成龄油棕：没有找到可靠的田间研究。',
    'Nursery seedlings under water shortage: an MPOB study with red and green seaweed extracts kept leaf water near 90%, and the red seaweed raised chlorophyll by up to 50%; height was the same after 60 days. Mature field palms: no reliable field study found.',
    'Anak benih di tapak semaian semasa kekurangan air: kajian MPOB dengan ekstrak alga merah dan hijau mengekalkan air daun hampir 90%, dan alga merah meningkatkan klorofil sehingga 50%; ketinggian sama selepas 60 hari. Sawit matang di ladang: tiada kajian ladang yang boleh dipercayai ditemui.'), src:[20]},
- fruit: {v:'go', t:X('芒果、红毛丹、荔枝等：在萌芽、开花前、谢花、坐果时喷，夏季每2–4周一次，收果后再喷。荔枝试验中0.1%和0.5%减少落果。若该果树也靠干旱催花，催花期照榴莲的做法暂停。',
-   'Mango, rambutan, litchi and others: spray at bud break, pre-bloom, petal fall and fruit set, then every 2–4 weeks, and again after harvest. In a litchi trial, 0.1% and 0.5% cut fruit drop. If the tree also needs a dry spell to flower, pause during induction as for durian.',
-   'Mangga, rambutan, laici dan lain-lain: sembur semasa bertunas, sebelum kembang, kelopak gugur dan putik buah, kemudian setiap 2–4 minggu, dan sekali lagi selepas tuai. Dalam ujian laici, 0.1% dan 0.5% mengurangkan buah gugur. Jika pokok itu juga perlu musim kering untuk berbunga, berhenti semasa aruhan seperti durian.'), src:[12,19]},
+ fruit: {v:'go', t:X('芒果、红毛丹、荔枝等：在萌芽、开花前、谢花、坐果时喷，夏季每2–4周一次，收果后再喷。荔枝试验在开花前、新叶老熟后喷一次0.1%或0.5%，减少了落果。若该果树也靠干旱催花，催花期照榴莲的做法暂停。',
+   'Mango, rambutan, litchi and others: spray at bud break, pre-bloom, petal fall and fruit set, then every 2–4 weeks, and again after harvest. In a litchi trial, one spray of 0.1% or 0.5% after the new leaves matured, before flowering, cut fruit drop. If the tree also needs a dry spell to flower, pause during induction as for durian.',
+   'Mangga, rambutan, laici dan lain-lain: sembur semasa bertunas, sebelum kembang, kelopak gugur dan putik buah, kemudian setiap 2–4 minggu, dan sekali lagi selepas tuai. Dalam ujian laici, satu semburan 0.1% atau 0.5% selepas daun baharu matang, sebelum berbunga, mengurangkan buah gugur. Jika pokok itu juga perlu musim kering untuk berbunga, berhenti semasa aruhan seperti durian.'), src:[12,19]},
  veg: {v:'go', t:X('叶菜从2–4片真叶开始；果菜（辣椒、番茄、黄瓜）从定植开始；每14–21天一次。移植前用0.1–0.7%稀释液淋根。',
    'Leafy vegetables from the 2–4 leaf stage; fruiting vegetables (chilli, tomato, cucumber) from planting; repeat every 14–21 days. Drench transplants with a 0.1–0.7% solution.',
    'Sayur daun dari peringkat 2–4 daun; sayur berbuah (cili, tomato, timun) dari tanam; ulang setiap 14–21 hari. Siram anak pindah dengan larutan 0.1–0.7%.'), src:[12]},
@@ -901,9 +904,9 @@ function renderStage(){
   s+='</div>';
   s+='<p class="small">'+T('点圆盘上的时期，下面会显示做法和原因。','Tap a stage on the wheel to see what to do and why below.','Tekan satu peringkat pada roda untuk lihat apa perlu dibuat dan sebabnya di bawah.')+'</p>';
   s+='<div id="stageCard">'+stageCard(i)+'</div>';
-  s+='<div class="note"><p>'+T('马来西亚雨季不规律，每季的时期不一定一样。看树，不看日历。',
-    'Malaysian rains are irregular, so the stages shift from season to season. Go by the tree, not the calendar.',
-    'Hujan di Malaysia tidak menentu, jadi peringkat berubah setiap musim. Ikut pokok, bukan kalendar.')+'</p>'+srcBox([9])+'</div>';
+  s+='<div class="note"><p>'+T('马来西亚雨季不规律，每季的时期不一定一样。看树，不看日历。我们还没有找到海藻精在榴莲上的田间试验；各时期的做法来自产品标签和其他果树的试验，每个时期都写明依据。',
+    'Malaysian rains are irregular, so the stages shift from season to season. Go by the tree, not the calendar. We found no published field trial of seaweed extract on durian; the timings come from product labels and trials on other fruit trees, and each stage says which.',
+    'Hujan di Malaysia tidak menentu, jadi peringkat berubah setiap musim. Ikut pokok, bukan kalendar. Kami belum menemui ujian ladang ekstrak rumpai laut pada durian yang diterbitkan; masa semburan datang daripada label produk dan ujian pada pokok buah lain, dan setiap peringkat menyatakan sumbernya.')+'</p>'+srcBox([9])+'</div>';
   s+='<h2>'+L(SECOND.h)+'</h2>'+icard('m-amber',IC.induce,L(SECOND.k),'<p>'+L(SECOND.t)+'</p>',[9,11]);
   s+='<h2>'+T('遇到逆境时','When stress is coming','Bila tekanan akan datang')+'</h2>';
   for (var j=0;j<STRESS.length;j++){
